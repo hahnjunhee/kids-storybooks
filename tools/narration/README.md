@@ -48,6 +48,9 @@ bash tools/narration/tests/run-tests.sh origin/main
 - 발견 노트·학습 카드 낭독은 구현하지 않았다(본문과 구분한 선택 낭독, 후속).
 - 이미 있는 기존 책 7권에는 적용하지 않았다(시범 승인 후 한 권씩). 책마다 구조가 달라 어댑터를 손으로 작성해야 한다(`STRUCTURE_SURVEY.md`).
 
+## 규약 밖 책(어댑터 직접 작성)
+`make_adapter.py`가 다루지 못하는 구조(장면 사이에 `article`이 끼는 등)는 어댑터 JSON을 직접 쓴다. 필수 필드는 `book_id`, `html`, `audio_dir`, `audio_url_prefix`, `container`, `sections`, `scope`, `scenes`(각 `scene_id`, `selector`, `heading`, `paragraphs`, `audio_file`)이며 `pronunciation`, `pronunciation_review`도 둔다. **`sections`에는 쪽으로 넘길 모든 요소의 선택자를 쓴다**(예: `main > section, main > article, main > .field-intro`). 빠뜨리면 페이지 모드에서 그 요소가 모든 쪽에 계속 보인다. 이 값은 빌드가 manifest JSON과 `<script>` 태그 속성(`data-sections`)에 함께 넣어, JSON이 손상돼도 쪽 선택자가 유지된다. 숫자·영문 본문은 `pronunciation_review`에 pending으로 직접 기록한다(`make_adapter.FLAG_RE`, `unit_hash` 참고).
+
 ## 신규 작품 절차 (템플릿 규약을 따르는 책)
 1. `templates/storybook.html`을 복사해 `books/<slug>.html`을 만들고 장면·본문·삽화를 채운다. 규약: `main > section#scene0, scene1, …`, 표지 `h1`, 나머지 `h2` + `.story p`, 발견 노트는 `section.activity`.
 2. 어댑터 생성: `python tools/narration/make_adapter.py --html books/<slug>.html --book-id <slug> --out tools/narration/adapters/<slug>.json` (경고가 나온 숫자·영문 문장은 어댑터의 `pronunciation`에 치환을 추가하고 `pronunciation_review`는 사람이 들은 뒤 `reviewed`로). 본문을 고친 뒤 다시 만들 때는 같은 명령에 `--update`.
@@ -61,4 +64,5 @@ bash tools/narration/tests/run-tests.sh origin/main
 | electric-eel | 낭독 완료(`approved`) | 2026-11-28 사용자 전 장면 청취 승인 |
 | sea-otter | 낭독 완료(`approved`) | 2026-11-28 사용자 승인(전 장면 청취 여부·기기는 기록 없음, `docs/reviews/narration-sea-otter-2026-11-28.md`). 어댑터 `--cover-heading h2 --paragraphs ".lead,.prose p"`. 과학 돋보기(aside)·탐구 노트(section.activity)는 낭독 제외 |
 | lulu-friends | 낭독 완료(`approved`) | 2026-11-28 사용자 승인("좋아 잘 작동해, 승인", 전 장면 청취 여부·기기는 기록 없음, `docs/reviews/narration-lulu-friends-2026-11-28.md`). 어댑터 `--cover-heading h2 --paragraphs ".prose p" --cover-paragraphs ".prose p" --exclude-class closing`. 표지에도 이야기 본문이 있어 낭독하고 마무리 대화 카드(section.closing)는 제외. 장면당 한 문단(약 300자), 음성 11분 |
-| yeongheung, craft-museum, dinosaur, blood-friends, lua-pink-bicycle | 미적용 | 구조 조사 `STRUCTURE_SURVEY.md`. 한 권씩 어댑터 작성 → 합성 → 검증 → 공개 → 사용자 청취 승인 |
+| yeongheung | 낭독 시범(`pilot_unlistened`) | **어댑터를 직접 작성**(make_adapter 규약 밖): 장면 14개 = section#scene1~12 + article.field-card 2개(짱뚱어·게 관찰 이야기)를 문서 순서대로. 쪽 선택자 `main > section, main > article, main > .field-intro`. 제목(h1)은 `main` 밖 히어로 영역이라 낭독하지 않음(scene0 없음). 발견 노트(aside)·전환 문구(.field-intro, 낭독 없는 쪽)·사진 출처(.field-credit)는 제외. 음성 11.9분. 청취 승인 대기 |
+| craft-museum, dinosaur, blood-friends, lua-pink-bicycle | 미적용 | 구조 조사 `STRUCTURE_SURVEY.md`. 한 권씩 어댑터 작성 → 합성 → 검증 → 공개 → 사용자 청취 승인 |

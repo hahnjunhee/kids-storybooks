@@ -401,7 +401,7 @@ const visibleSections = (page) => page.evaluate(() => [...document.querySelector
     const t = await open(browser);
     const raw = await t.page.evaluate(() => fetch(location.href).then((x) => x.text()));
     await t.ctx.close();
-    const MRE = /(<script type="application\/json" id="narration-manifest">)(.*?)(<\/script>)/s;
+    const MRE = /(<script type="application\/json" id="narration-manifest"[^>]*>)(.*?)(<\/script>)/s;
     const mutate = (fn) => (b) => b.replace(MRE, (m, a, j, c) => { const o = JSON.parse(j.replace(/<\\\//g, '</')); const r = fn(o); return a + (typeof r === 'string' ? r : JSON.stringify(o).replace(/<\//g, '<\\/')) + c; });
     const withRoute = (fn) => ({ route: async (p) => { await p.route('**/korean-electric-eel-storybook.html', (r) => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: fn(raw) })); } });
     // 읽기 방식이 정상인지: 낭독 UI 숨김, 세로↔페이지 전환, 쪽 이동(버튼·스와이프), 세로로 복귀

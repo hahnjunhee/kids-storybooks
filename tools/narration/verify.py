@@ -38,9 +38,13 @@ def verify_modes_only(path, max_bytes=None):
     html = open(path, encoding="utf8").read()
     check("삽입 블록은 스타일 1 + 본문 1", len(BLOCK_RE.findall(html)) == 2)
     check("중복 삽입 없음", html.count('id="narration-manifest"') == 1 and html.count("<!--narration:begin-->") == 1)
-    m = re.search(r'<script type="application/json" id="narration-manifest">(.*?)</script>', html, re.S)
-    man = json.loads(m.group(1).replace("<\\/", "</")) if m else None
+    m = re.search(r'<script type="application/json" id="narration-manifest"([^>]*)>(.*?)</script>', html, re.S)
+    man = json.loads(m.group(2).replace("<\\/", "</")) if m else None
     check("manifest 존재", man is not None)
+    if m:
+        attrs = dict(re.findall(r'data-(container|sections)="([^"]*)"', m.group(1)))
+        import html as _h
+        check("script 속성 data-container·data-sections = manifest(JSON 손상 시에도 쪽 선택자 유지)", _h.unescape(attrs.get("container", "")) == man["container"] and _h.unescape(attrs.get("sections", "")) == man["sections"])
     if man is None:
         sys.exit(1)
     check("player_version 일치", man["player_version"] == common.PLAYER_VERSION, man["player_version"])
@@ -84,8 +88,12 @@ def main():
     check("중복 삽입 없음", html.count('id="narration-manifest"') == 1 and html.count("<!--narration:begin-->") == 1)
 
     # 2. HTML 내 manifest
-    m = re.search(r'<script type="application/json" id="narration-manifest">(.*?)</script>', html, re.S)
-    emb = json.loads(m.group(1).replace("<\\/", "</")) if m else None
+    m = re.search(r'<script type="application/json" id="narration-manifest"([^>]*)>(.*?)</script>', html, re.S)
+    emb = json.loads(m.group(2).replace("<\\/", "</")) if m else None
+    if m:
+        import html as _h
+        attrs = dict(re.findall(r'data-(container|sections)="([^"]*)"', m.group(1)))
+        check("script 속성 data-container·data-sections = 어댑터(JSON 손상 시에도 쪽 선택자 유지)", _h.unescape(attrs.get("container", "")) == ad["container"] and _h.unescape(attrs.get("sections", "")) == ad["sections"])
     check("HTML 내 manifest 존재", emb is not None)
     if emb is None:
         sys.exit(1)
