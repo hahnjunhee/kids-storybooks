@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "player_version": "1.2.1",
+ "player_version": "1.2.2",
  "book_id": "sea-otter",
  "scope": "제목(표지 h2, 장 h2)과 본문 .lead,.prose p. 제외: 표지 소개 문단, 쪽 번호, 지정하지 않은 요소(학습 카드 aside, 발견 노트·탐구 section.activity 등), 푸터.",
  "engine": "MeloTTS",

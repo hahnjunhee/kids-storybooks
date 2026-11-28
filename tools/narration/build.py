@@ -10,6 +10,7 @@
 요건: beautifulsoup4(공용 모듈), Node/npx(terser로 player.js 압축)
 """
 import argparse
+import html as htmllib
 import json
 import os
 import re
@@ -77,7 +78,8 @@ def inject(html_path, man):
     h = base.lower().index("</head>")
     base = base[:h] + STYLE_BEGIN + "<style>" + css + "</style>" + STYLE_END + base[h:]
     b = base.lower().rindex("</body>")
-    block = BODY_BEGIN + '<script type="application/json" id="narration-manifest">' + mjson + "</script><script>" + js + "</script>" + BODY_END
+    attrs = " data-container=\"%s\" data-sections=\"%s\"" % (htmllib.escape(man["container"], quote=True), htmllib.escape(man["sections"], quote=True))
+    block = BODY_BEGIN + '<script type="application/json" id="narration-manifest"' + attrs + ">" + mjson + "</script><script>" + js + "</script>" + BODY_END
     base = base[:b] + block + base[b:]
     open(html_path, "w", encoding="utf8").write(base)
     orig = len(strip_blocks(raw).encode("utf8"))

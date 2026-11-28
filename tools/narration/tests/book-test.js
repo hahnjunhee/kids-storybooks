@@ -206,7 +206,8 @@ async function settle(page, max = 5000) {
       await sleep(400);
       rec(`F 마지막 쪽 표시 "${info.nSec} / ${info.nSec}"`, (await count(page)) === `${info.nSec} / ${info.nSec}`);
       await play(page); await waitPlaying(page);
-      rec('F 낭독 없는 쪽에서 듣기: 첫 장면부터', (await st(page)).scene === SC[0].id);
+      const lastNarr = SC.findIndex((x) => x.sec === info.nSec - 1); // 마지막 쪽이 낭독 장면이면 그 장면, 아니면 첫 장면부터
+      rec(`F 마지막 쪽에서 듣기: ${lastNarr >= 0 ? '그 쪽의 장면' : '첫 장면'}부터`, (await st(page)).scene === (lastNarr >= 0 ? SC[lastNarr].id : SC[0].id));
     }
     rec('F 콘솔 오류 없음', errs.length === 0, errs.join(' | ').slice(0, 200));
     await ctx.close();
@@ -263,11 +264,12 @@ async function settle(page, max = 5000) {
     const b = await open(browser, { width: 900, height: 900, url: BASELINE });
     await o.page.waitForSelector('.nar-bar');
     await o.page.click('.nar-modes [data-mode=page]'); await sleep(300);
-    await o.page.emulateMedia({ media: 'print' });
-    const pr = await o.page.evaluate((sel) => ({ bar: getComputedStyle(document.querySelector('.nar-bar')).display, pager: getComputedStyle(document.querySelector('.nar-pager')).display, all: [...document.querySelectorAll(sel)].every((s) => getComputedStyle(s).display !== 'none') }), S);
-    rec('J 인쇄 미디어: 상단바·페이지 이동 숨김, 모든 쪽 표시(페이지 모드에서도)', pr.bar === 'none' && pr.pager === 'none' && pr.all);
+    await o.page.emulateMedia({ media: 'print' }); await b.page.emulateMedia({ media: 'print' });
+    const printVis = (p) => p.evaluate((sel) => [...document.querySelectorAll(sel)].map((s) => getComputedStyle(s).display !== 'none'), S);
+    const pr = await o.page.evaluate(() => ({ bar: getComputedStyle(document.querySelector('.nar-bar')).display, pager: getComputedStyle(document.querySelector('.nar-pager')).display }));
+    const [pv1, pv0] = [await printVis(o.page), await printVis(b.page)];
+    rec('J 인쇄 미디어: 상단바·페이지 이동 숨김, 각 쪽의 인쇄 표시가 기준본과 동일(페이지 모드에서도)', pr.bar === 'none' && pr.pager === 'none' && JSON.stringify(pv1) === JSON.stringify(pv0), `숨겨진 쪽 ${pv1.filter((v) => !v).length}개(기준본 ${pv0.filter((v) => !v).length}개)`);
     const pdfCount = async (p) => { const buf = await p.pdf({ preferCSSPageSize: true, printBackground: true }); const m = buf.toString('latin1').match(/\/Type\s*\/Page(?![a-z])/g); return m ? m.length : 0; };
-    await b.page.emulateMedia({ media: 'print' });
     const [n1, n0] = [await pdfCount(o.page), await pdfCount(b.page)];
     rec('J 인쇄(PDF) 쪽 수가 기준본과 동일', n1 === n0 && n0 > 0, `적용 ${n1}쪽, 기준 ${n0}쪽`);
     await o.page.emulateMedia({ media: 'screen' }); await b.page.emulateMedia({ media: 'screen' });
@@ -294,7 +296,7 @@ async function settle(page, max = 5000) {
   // K. 본문·음성 불일치 방어, N. 장애 격리
   await guard('K·N 불일치 방어와 장애 격리', async () => {
     const withRoute = (fn) => ({ route: async (p) => { await p.route(FILE_GLOB, (r) => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: fn(raw) })); } });
-    const MRE = /(<script type="application\/json" id="narration-manifest">)(.*?)(<\/script>)/s;
+    const MRE = /(<script type="application\/json" id="narration-manifest"[^>]*>)(.*?)(<\/script>)/s;
     const mutate = (fn) => (b) => b.replace(MRE, (m, a, j, c) => { const o = JSON.parse(j.replace(/<\\\//g, '</')); fn(o); return a + JSON.stringify(o).replace(/<\//g, '<\\/') + c; });
     // 본문이 바뀐 장면은 건너뜀: 2번째 장면 제목의 마지막 글자를 바꾼다
     const t2 = SC[2].title;

@@ -10,7 +10,7 @@
  * 모든 저장소 접근은 try/catch, 오류는 UI 안내로 처리한다. */
 (function () {
   'use strict';
-  var VERSION = '1.2.1';
+  var VERSION = '1.2.2';
   if (window.__narrationLoaded) return;
   var mEl = document.getElementById('narration-manifest');
   if (!mEl) return;
@@ -24,8 +24,9 @@
   try { M = JSON.parse(mEl.textContent); } catch (e) { offReason = 'manifest를 읽지 못함'; }
   if (M && (M.schema_version !== 1 || M.player_version !== VERSION)) offReason = '플레이어·manifest 버전 불일치';
   if (M && !Array.isArray(M.scenes)) offReason = offReason || 'manifest.scenes 형식 오류';
-  var cSel = (M && typeof M.container === 'string' && M.container) || 'main';
-  var sSel = (M && typeof M.sections === 'string' && M.sections) || 'main > section';
+  // 쪽 선택자는 JSON이 손상돼도 읽히도록 script 태그 속성을 먼저 본다(없으면 manifest, 그다음 기본값)
+  var cSel = mEl.getAttribute('data-container') || (M && typeof M.container === 'string' && M.container) || 'main';
+  var sSel = mEl.getAttribute('data-sections') || (M && typeof M.sections === 'string' && M.sections) || 'main > section';
   function query(sel, fallback) { try { return [].slice.call(d.querySelectorAll(sel)); } catch (e) { return fallback ? query(fallback) : []; } }
   var sections = query(sSel, 'main > section');
   if (!sections.length) return;
