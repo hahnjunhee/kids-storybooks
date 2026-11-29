@@ -1,0 +1,121 @@
+{
+ "book_id": "craft-museum",
+ "html": "books/craft-museum-gardener.html",
+ "audio_dir": "audio/craft-museum",
+ "audio_url_prefix": "../audio/craft-museum/",
+ "container": "main",
+ "sections": "main > section",
+ "scope": "장 제목(h2)과 본문(.body p). 장면 id가 없어 main > section:nth-of-type(N) 순번 선택자로 연결하고 scene1~12로 부른다. 제외: 책 제목·소개(머리말, main 밖), 장 번호(.num), 푸터.",
+ "pronunciation": [],
+ "pronunciation_review": [],
+ "scenes": [
+  {
+   "scene_id": "scene1",
+   "selector": "main > section:nth-of-type(1)",
+   "heading": "h2",
+   "paragraphs": [
+    ".body p"
+   ],
+   "audio_file": "s00.mp3"
+  },
+  {
+   "scene_id": "scene2",
+   "selector": "main > section:nth-of-type(2)",
+   "heading": "h2",
+   "paragraphs": [
+    ".body p"
+   ],
+   "audio_file": "s01.mp3"
+  },
+  {
+   "scene_id": "scene3",
+   "selector": "main > section:nth-of-type(3)",
+   "heading": "h2",
+   "paragraphs": [
+    ".body p"
+   ],
+   "audio_file": "s02.mp3"
+  },
+  {
+   "scene_id": "scene4",
+   "selector": "main > section:nth-of-type(4)",
+   "heading": "h2",
+   "paragraphs": [
+    ".body p"
+   ],
+   "audio_file": "s03.mp3"
+  },
+  {
+   "scene_id": "scene5",
+   "selector": "main > section:nth-of-type(5)",
+   "heading": "h2",
+   "paragraphs": [
+    ".body p"
+   ],
+   "audio_file": "s04.mp3"
+  },
+  {
+   "scene_id": "scene6",
+   "selector": "main > section:nth-of-type(6)",
+   "heading": "h2",
+   "paragraphs": [
+    ".body p"
+   ],
+   "audio_file": "s05.mp3"
+  },
+  {
+   "scene_id": "scene7",
+   "selector": "main > section:nth-of-type(7)",
+   "heading": "h2",
+   "paragraphs": [
+    ".body p"
+   ],
+   "audio_file": "s06.mp3"
+  },
+  {
+   "scene_id": "scene8",
+   "selector": "main > section:nth-of-type(8)",
+   "heading": "h2",
+   "paragraphs": [
+    ".body p"
+   ],
+   "audio_file": "s07.mp3"
+  },
+  {
+   "scene_id": "scene9",
+   "selector": "main > section:nth-of-type(9)",
+   "heading": "h2",
+   "paragraphs": [
+    ".body p"
+   ],
+   "audio_file": "s08.mp3"
+  },
+  {
+   "scene_id": "scene10",
+   "selector": "main > section:nth-of-type(10)",
+   "heading": "h2",
+   "paragraphs": [
+    ".body p"
+   ],
+   "audio_file": "s09.mp3"
+  },
+  {
+   "scene_id": "scene11",
+   "selector": "main > section:nth-of-type(11)",
+   "heading": "h2",
+   "paragraphs": [
+    ".body p"
+   ],
+   "audio_file": "s10.mp3"
+  },
+  {
+   "scene_id": "scene12",
+   "selector": "main > section:nth-of-type(12)",
+   "heading": "h2",
+   "paragraphs": [
+    ".body p"
+   ],
+   "audio_file": "s11.mp3"
+  }
+ ]
+}
