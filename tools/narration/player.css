@@ -18,3 +18,6 @@
 @media screen{.nar-off{display:none!important}}
 @media (max-width:360px){.nar-bar button,.nar-bar select,.nar-pager button{padding:0 8px;font-size:13px}}
 @media print{.nar-bar,.nar-pager{display:none!important}}
+
+/* Compact reader toolbar */
+.nar-main{gap:4px;flex-wrap:nowrap}.nar-main .nar-modes{margin-left:auto;gap:2px}.nar-main button{padding:0 7px;white-space:nowrap}.nar-home{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:inherit;text-decoration:none;font-size:23px}.nar-settings{margin-top:4px}.nar-main .nar-ai{font-size:10px}@media(max-width:420px){.nar-main .nar-ai{display:none}.nar-bar[data-narration=on] .nar-panel:not([hidden])::before{content:"AI 음성";font-size:11px}.nar-main .nar-play{font-size:13px}}@media(max-width:320px){.nar-main{flex-wrap:wrap}}
