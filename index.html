@@ -21,7 +21,7 @@ main{max-width:1200px;margin:auto;padding:0 12px 24px}
 .tools{display:flex;gap:8px;padding:6px 0}.tools input,.tools select{min-height:44px;border:1px solid #eadce9;border-radius:10px;padding:0 10px;background:white}.tools input{width:100%;min-width:0}
 .filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 0 6px;white-space:nowrap}.filter{flex:none;min-height:44px;border:0;border-radius:22px;padding:0 12px;background:#f1eaf3;color:#69467b;font-size:14px;font-weight:650}.filter[aria-pressed=true]{background:#77528a;color:white}
 .books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
-.book{display:block;position:relative;text-decoration:none;color:inherit;min-width:0;text-align:center}.book img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#f3edf3;border-radius:12px}.book .content{padding:6px 2px}.book h3{font-size:15px;line-height:1.35;margin:0 0 3px;overflow-wrap:anywhere}.meta{font-size:12px;color:#6f5574}.resume{display:flex;align-items:center;gap:10px;background:#f1e8f4;border-radius:12px;padding:8px;margin:6px 0;text-decoration:none;color:inherit}.resume img{width:48px;height:40px;object-fit:cover;border-radius:6px}.resume small{display:block;font-size:11px}.resume b{font-size:14px}.empty{padding:24px;text-align:center}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}footer{text-align:center;padding:12px;font-size:12px;color:#756a78}
+.book{display:block;position:relative;text-decoration:none;color:inherit;min-width:0;text-align:center}.book img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#f3edf3;border-radius:12px}.book .content{padding:6px 2px}.book h3{font-size:15px;line-height:1.35;margin:0 0 3px;overflow-wrap:anywhere}.meta{font-size:12px;color:#6f5574}.resume{display:flex;align-items:center;gap:10px;background:#f1e8f4;border-radius:12px;padding:8px;margin:6px 0;text-decoration:none;color:inherit}.resume img{width:48px;height:40px;object-fit:cover;border-radius:6px}.resume small{display:block;font-size:11px}.resume b{font-size:14px}.empty{padding:24px;text-align:center}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}footer{text-align:center;padding:12px;font-size:12px;color:#756a78}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #77528a;outline-offset:2px}
 @media(min-width:600px){.books{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}@media(min-width:900px){.books{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:1200px){.books{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
@@ -75,7 +75,7 @@ function render(){
  list.sort((a,b)=>mode==='name'?a.title.localeCompare(b.title,'ko'):mode==='shuffle'?(rank.get(a.id)??Infinity)-(rank.get(b.id)??Infinity)||b.no-a.no:(b.publishedAt||'').localeCompare(a.publishedAt||'')||b.no-a.no);
  $('#books').innerHTML=list.map(b=>`<a class="book" href="${b.href}" data-id="${b.id}">
   
-  <img src="${b.cover}" alt="${esc(b.alt)}" width="800" height="500" loading="lazy">
+  <img src="${b.cover}" alt="${esc(b.alt)}" loading="lazy">
   <div class="content"><h3>${esc(b.title)}</h3><div class="meta">${esc(b.info)}</div></div></a>`).join('');
  $('#empty').hidden=list.length>0;
  $('#count').textContent=`그림책 ${list.length}권`;
