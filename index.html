@@ -76,7 +76,7 @@ function render(){
  $('#books').innerHTML=list.map(b=>`<a class="book" href="${b.href}" data-id="${b.id}">
   
   <img src="${b.cover}" alt="${esc(b.alt)}" loading="lazy">
-  <div class="content"><h3>${esc(b.title)}</h3><div class="meta">${esc(b.info)}</div></div></a>`).join('');
+  <div class="content"><h3>${esc(b.title)}</h3><div class="meta">${b.publishedAt?`${esc(b.publishedAt.replace(/-/g,'.'))} · `:''}${esc(b.info)}</div></div></a>`).join('');
  $('#empty').hidden=list.length>0;
  $('#count').textContent=`그림책 ${list.length}권`;
 }
