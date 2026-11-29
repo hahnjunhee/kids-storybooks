@@ -1,0 +1,248 @@
+{
+ "schema_version": 1,
+ "player_version": "1.2.2",
+ "book_id": "craft-museum",
+ "scope": "장 제목(h2)과 본문(.body p). 장면 id가 없어 main > section:nth-of-type(N) 순번 선택자로 연결하고 scene1~12로 부른다. 제외: 책 제목·소개(머리말, main 밖), 장 번호(.num), 푸터.",
+ "engine": "MeloTTS",
+ "engine_commit": "2091453",
+ "model_version": "myshell-ai/MeloTTS-Korean@0207e5adfc90129a51b6b03d89be6d84360ed323",
+ "bert_version": "kykim/bert-kor-base@1779cc0982ada0216dd6de0dd4e86fb78201926d",
+ "runtime": {
+  "torch": "2.14.1+cu130",
+  "transformers": "4.27.4"
+ },
+ "speaker": "KR",
+ "settings": {
+  "speed": 1.0,
+  "sdp_ratio": 0.2,
+  "noise_scale": 0.6,
+  "noise_scale_w": 0.8
+ },
+ "postprocess": "A-raw-concat-1",
+ "mp3": {
+  "codec": "libmp3lame",
+  "bitrate": "64k",
+  "channels": 1,
+  "sample_rate": 44100
+ },
+ "pronunciation": [],
+ "review_status": "pilot_unlistened",
+ "scenes": [
+  {
+   "scene_id": "scene1",
+   "selector": "main > section:nth-of-type(1)",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".body p"
+   ],
+   "audio_url": "../audio/craft-museum/s00.mp3",
+   "audio_file": "s00.mp3",
+   "duration": 32.836,
+   "paragraph_start_seconds": [
+    0.0,
+    2.291
+   ],
+   "text_hash": "d1830be61a0818a7c8cc77abe9d56cf0cbc69f3160feaa8a623a091f99baed0e",
+   "synthesis_hash": "002aa5477717376764a722c12355994ada06991a4610a694bdbec4bb34b4acd3",
+   "audio_hash": "3e5ba31f8161361ceff24a04e7f14db4585046b51c716335c80875c3ec40fafd"
+  },
+  {
+   "scene_id": "scene2",
+   "selector": "main > section:nth-of-type(2)",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".body p"
+   ],
+   "audio_url": "../audio/craft-museum/s01.mp3",
+   "audio_file": "s01.mp3",
+   "duration": 36.336,
+   "paragraph_start_seconds": [
+    0.0,
+    2.07
+   ],
+   "text_hash": "12e0e3727ce1c7a4cc887f3c25293ebf283448db21ead7cd25217c014ca14c5f",
+   "synthesis_hash": "4e3b610b2a8c4e3a0cb711931ed645a088918628df38e9ee4ce6fc2a600cdc50",
+   "audio_hash": "ebb42db42d68fe888e0167031f576a79c7e13a63051e50d87c146cf2ab91e2e7"
+  },
+  {
+   "scene_id": "scene3",
+   "selector": "main > section:nth-of-type(3)",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".body p"
+   ],
+   "audio_url": "../audio/craft-museum/s02.mp3",
+   "audio_file": "s02.mp3",
+   "duration": 47.334,
+   "paragraph_start_seconds": [
+    0.0,
+    3.498
+   ],
+   "text_hash": "18aa5b5d44b80a8efed31be958c84c5981ff2cf93069f49773c3f3ff29c4827a",
+   "synthesis_hash": "c578ba90c1893ca17bf5bf825695d2aed6b76e79ef7404399f5ce21333d56e98",
+   "audio_hash": "65305a38d14d2b29e262f30ddc3582394f51061d96e9f23e5e0bc06494a6004e"
+  },
+  {
+   "scene_id": "scene4",
+   "selector": "main > section:nth-of-type(4)",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".body p"
+   ],
+   "audio_url": "../audio/craft-museum/s03.mp3",
+   "audio_file": "s03.mp3",
+   "duration": 40.516,
+   "paragraph_start_seconds": [
+    0.0,
+    2.268
+   ],
+   "text_hash": "21895d039dc17facdeb36b41d3f4cd8337193704cf0dcef49e5d569b0669f6fc",
+   "synthesis_hash": "10fce235c68671d682361cea5c167f7b4096729f4b459a910131182e76740fdd",
+   "audio_hash": "523e30116f5af6cec9ce1a53aff1abd03c496f457148faeb2305d1ca0ce0b076"
+  },
+  {
+   "scene_id": "scene5",
+   "selector": "main > section:nth-of-type(5)",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".body p"
+   ],
+   "audio_url": "../audio/craft-museum/s04.mp3",
+   "audio_file": "s04.mp3",
+   "duration": 44.434,
+   "paragraph_start_seconds": [
+    0.0,
+    3.823
+   ],
+   "text_hash": "b2d7a82059002dfbb9fc3accd7b03e665f98e4ce0214c09c03ca09e48b6839a8",
+   "synthesis_hash": "12ae080dc4971762380872d759a0853bc7bbbd24e670e353c71089ac110cd114",
+   "audio_hash": "22071531601c350184f04c5b08eae3e18ce6ef6bf12d08a6feb9129da946aaae"
+  },
+  {
+   "scene_id": "scene6",
+   "selector": "main > section:nth-of-type(6)",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".body p"
+   ],
+   "audio_url": "../audio/craft-museum/s05.mp3",
+   "audio_file": "s05.mp3",
+   "duration": 39.523,
+   "paragraph_start_seconds": [
+    0.0,
+    2.639
+   ],
+   "text_hash": "1e56adb54f724addfc0f5eeb36fb4eba0fe8a0603e606981436e131b2211dabf",
+   "synthesis_hash": "c277e2e741fdde72a6975a1a1a8bedca6ab4e0deff4a7886499d1960197635fd",
+   "audio_hash": "5fc8a65269c28a9746123e658145801bba24253bf4c26ec996a1738a9be86fbe"
+  },
+  {
+   "scene_id": "scene7",
+   "selector": "main > section:nth-of-type(7)",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".body p"
+   ],
+   "audio_url": "../audio/craft-museum/s06.mp3",
+   "audio_file": "s06.mp3",
+   "duration": 36.18,
+   "paragraph_start_seconds": [
+    0.0,
+    2.732
+   ],
+   "text_hash": "5834a48acf5b54d4eebeb1eeccdb1182e2ef345b130fb00d554aa69243d96219",
+   "synthesis_hash": "4054bb0dfecdd6cc1e465f285d858c8bee8f830a93f2b5c33f99ee6416750d83",
+   "audio_hash": "1b18aa0866623611a78a5f081553b2f3682246e4d87f7d2926ea49381a8fb36a"
+  },
+  {
+   "scene_id": "scene8",
+   "selector": "main > section:nth-of-type(8)",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".body p"
+   ],
+   "audio_url": "../audio/craft-museum/s07.mp3",
+   "audio_file": "s07.mp3",
+   "duration": 34.011,
+   "paragraph_start_seconds": [
+    0.0,
+    2.685
+   ],
+   "text_hash": "70ae2814f3007035b4c104bef052eae45b9cd50da2964658d2cbd0025dafcf6a",
+   "synthesis_hash": "b59b71701e49e0c060791b4155215528143caf579cba8b664865911d9ae93f73",
+   "audio_hash": "046165785175205ce15ee4a77ef933019f06490e7796bdcae6a521fffd98055d"
+  },
+  {
+   "scene_id": "scene9",
+   "selector": "main > section:nth-of-type(9)",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".body p"
+   ],
+   "audio_url": "../audio/craft-museum/s08.mp3",
+   "audio_file": "s08.mp3",
+   "duration": 36.989,
+   "paragraph_start_seconds": [
+    0.0,
+    3.011
+   ],
+   "text_hash": "666d7f07afae26d7d2d5db9ee0f440c1bff865cbeee4cc172441ffa8168157bd",
+   "synthesis_hash": "f7a5436306fa7423c460e12a331dc5e49e203f59376e75cbf20a3b744422ec0e",
+   "audio_hash": "ff6e7558ab9e939865a6cb336867d3537e516ee9211b878a641391bfa193198f"
+  },
+  {
+   "scene_id": "scene10",
+   "selector": "main > section:nth-of-type(10)",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".body p"
+   ],
+   "audio_url": "../audio/craft-museum/s09.mp3",
+   "audio_file": "s09.mp3",
+   "duration": 34.743,
+   "paragraph_start_seconds": [
+    0.0,
+    2.651
+   ],
+   "text_hash": "497d0fd59a44519b5d346a08291699bb4ead919fc98e256a4eb64739cbebd111",
+   "synthesis_hash": "8a73905316dd9f54bbe8963102b1148d7c0457cec047a55a8ff3d09e7a484d32",
+   "audio_hash": "52a64940f98efe0cd8eff8fd552e431b58603d60a61f822b5fc3243973aad039"
+  },
+  {
+   "scene_id": "scene11",
+   "selector": "main > section:nth-of-type(11)",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".body p"
+   ],
+   "audio_url": "../audio/craft-museum/s10.mp3",
+   "audio_file": "s10.mp3",
+   "duration": 33.045,
+   "paragraph_start_seconds": [
+    0.0,
+    4.276
+   ],
+   "text_hash": "fa69ab4b55494851728a7bfe8383823a951b454d530980db08c37401bc37abbf",
+   "synthesis_hash": "9e21e6c707301e84334421562db76db53689258e5d4bdae761a310f07cc8e442",
+   "audio_hash": "4eefba5cf57e9277eb6e2683f163e4fe915d5e3d42604b79b9977f1178de9431"
+  },
+  {
+   "scene_id": "scene12",
+   "selector": "main > section:nth-of-type(12)",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".body p"
+   ],
+   "audio_url": "../audio/craft-museum/s11.mp3",
+   "audio_file": "s11.mp3",
+   "duration": 29.414,
+   "paragraph_start_seconds": [
+    0.0,
+    2.453
+   ],
+   "text_hash": "5f13b704687529011ed20d6f54508178ee0768487446d925a53af9fdb8dbffa9",
+   "synthesis_hash": "8fdaae4d038d9f84f8cd33e059da368a1beb5df0cbf9b09da28d8ff3efc7df9c",
+   "audio_hash": "1ea96c773b028b92f479e658fbfc9f95402e52534adf8ed0e82840c3bad493e1"
+  }
+ ]
+}
