@@ -10,7 +10,7 @@
  * 모든 저장소 접근은 try/catch, 오류는 UI 안내로 처리한다. */
 (function () {
   'use strict';
-  var VERSION = '1.2.2';
+  var VERSION = '1.2.3';
   if (window.__narrationLoaded) return;
   var mEl = document.getElementById('narration-manifest');
   if (!mEl) return;
@@ -44,11 +44,12 @@
   bar.setAttribute('aria-label', '낭독과 읽기 방식');
   bar.setAttribute('data-narration', 'off'); // 낭독 모듈이 정상 초기화되면 'on'
   bar.innerHTML =
-    '<div class="nar-row"><button type="button" class="nar-play" data-a="play">🔊 듣기</button>' +
+    '<div class="nar-row nar-main"><a class="nar-home" href="../index.html" aria-label="도서관 돌아가기">⌂</a><button type="button" class="nar-play" data-a="play">🔊 듣기</button>' +
     '<span class="nar-ai">AI 음성</span>' +
     '<span class="nar-modes" role="group" aria-label="읽기 방식">' +
     '<button type="button" data-mode="scroll" aria-pressed="true" aria-label="세로 스크롤로 읽기">세로</button>' +
-    '<button type="button" data-mode="page" aria-pressed="false" aria-label="페이지 넘기기로 읽기">페이지</button></span></div>' +
+    '<button type="button" data-mode="page" aria-pressed="false" aria-label="페이지 넘기기로 읽기">페이지</button></span><button type="button" data-settings aria-expanded="false" aria-label="독서 설정">⚙</button></div>' +
+    '<div class="nar-settings nar-row" hidden><button type="button" data-size="-1">글자 −</button><button type="button" data-size="1">글자 +</button><button type="button" data-size="0">기본</button><button type="button" data-print>인쇄·PDF</button></div>' +
     '<div class="nar-panel" hidden><div class="nar-row">' +
     '<button type="button" data-a="first" aria-label="처음부터 듣기">처음</button>' +
     '<button type="button" data-a="prev" aria-label="이전 장면">◀ 이전</button>' +
@@ -59,6 +60,14 @@
     '<button type="button" data-a="follow" hidden>따라가기</button></div>' +
     '<div class="nar-status" role="status" aria-live="polite"></div>' +
     '<div class="nar-err" hidden><span class="nar-errtext"></span> <button type="button" data-a="retry">다시 시도</button></div></div>';
+  var settings = bar.querySelector('.nar-settings'), sizeStep = 0;
+  var textNodes = query('main p, main li');
+  var originalSizes = textNodes.map(function (el) { return el.style.fontSize; });
+  var baseSizes = textNodes.map(function (el) { return parseFloat(window.getComputedStyle(el).fontSize); });
+  function changeSize(step) {
+    sizeStep = step === 0 ? 0 : Math.max(-2, Math.min(4, sizeStep + step));
+    textNodes.forEach(function (el, i) { el.style.fontSize = sizeStep ? (baseSizes[i] * (1 + sizeStep * 0.1)) + 'px' : originalSizes[i]; });
+  }
   var hdr = d.querySelector('header');
   if (hdr && hdr.parentNode === d.body) hdr.parentNode.insertBefore(bar, hdr.nextSibling);
   else d.body.insertBefore(bar, d.body.firstChild);
@@ -130,6 +139,9 @@
   bar.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var m = b.getAttribute('data-mode'); if (m) setMode(m);
+    if (b.hasAttribute('data-settings')) { settings.hidden = !settings.hidden; b.setAttribute('aria-expanded', String(!settings.hidden)); setBarHeight(); }
+    if (b.hasAttribute('data-size')) changeSize(Number(b.getAttribute('data-size')));
+    if (b.hasAttribute('data-print')) window.print();
   });
   pager.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
