@@ -172,6 +172,17 @@ class MakeAdapter(unittest.TestCase):
 class VerifySize(unittest.TestCase):
     TEMPLATE = os.path.join("templates", "storybook.html")
 
+    def test_existing_modes_only_blocks_can_be_replaced(self):
+        sys.path.insert(0, os.path.dirname(VERIFY))
+        from verify import unchanged_book
+        old = '<!--narration:begin-->읽기 전용<!--narration:end-->'
+        new = '<!--narration:begin-->낭독 플레이어<!--narration:end-->'
+        baseline = '<main>원고<img src="same.webp"></main>' + old
+        candidate = baseline.replace(old, new)
+        self.assertTrue(unchanged_book(candidate, baseline))
+        self.assertFalse(unchanged_book(candidate.replace('원고', '다른 원고'), baseline))
+        self.assertFalse(unchanged_book(candidate.replace('same.webp', 'other.webp'), baseline))
+
     def test_modes_only_size_budget(self):
         ok = run([VERIFY, "--modes-only", self.TEMPLATE, "--max-html-bytes", "500000"])
         self.assertEqual(ok.returncode, 0, ok.stdout)

@@ -33,6 +33,11 @@ def run(cmd):
     return subprocess.run(cmd, capture_output=True, text=True)
 
 
+def unchanged_book(html, baseline):
+    """읽기 전용판의 기존 플레이어도 교체 가능하되 블록 밖 바이트는 보존한다."""
+    return strip_blocks(html) == strip_blocks(baseline)
+
+
 def verify_modes_only(path, max_bytes=None):
     """읽기 방식만 삽입한 파일(템플릿 등) 검사: 블록 구성, manifest, 삽입된 플레이어가 현재 소스와 같은지."""
     html = open(path, encoding="utf8").read()
@@ -82,7 +87,7 @@ def main():
     # 1. 기존 본문·삽화·스크립트 무변경: 삽입 블록을 지우면 기준본과 바이트 동일
     base = run(["git", "show", f"{a.baseline}:{ad['html']}"])
     stripped = strip_blocks(html)
-    check("기존 HTML 무변경(블록 제거 시 기준본과 동일)", base.returncode == 0 and base.stdout == stripped,
+    check("기존 HTML 무변경(양쪽 플레이어 블록 제거 후 기준본과 동일)", base.returncode == 0 and unchanged_book(html, base.stdout),
           f"기준 {a.baseline}, 삽입 블록 {len(BLOCK_RE.findall(html))}개")
     check("삽입 블록은 스타일 1 + 본문 1", len(BLOCK_RE.findall(html)) == 2)
     check("중복 삽입 없음", html.count('id="narration-manifest"') == 1 and html.count("<!--narration:begin-->") == 1)

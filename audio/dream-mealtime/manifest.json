@@ -1,0 +1,322 @@
+{
+ "schema_version": 1,
+ "player_version": "1.2.3",
+ "book_id": "dream-mealtime",
+ "scope": "제목(표지 h1, 장 h2)과 본문 .story p. 제외: 표지 소개 문단, 쪽 번호(.eyebrow), 발견 노트(section.activity), 푸터.",
+ "engine": "MeloTTS",
+ "engine_commit": "2091453",
+ "model_version": "myshell-ai/MeloTTS-Korean@0207e5adfc90129a51b6b03d89be6d84360ed323",
+ "bert_version": "kykim/bert-kor-base@1779cc0982ada0216dd6de0dd4e86fb78201926d",
+ "runtime": {
+  "torch": "2.5.1+cpu",
+  "transformers": "4.27.4"
+ },
+ "speaker": "KR",
+ "settings": {
+  "speed": 1.0,
+  "sdp_ratio": 0.2,
+  "noise_scale": 0.6,
+  "noise_scale_w": 0.8
+ },
+ "postprocess": "A-raw-concat-1",
+ "mp3": {
+  "codec": "libmp3lame",
+  "bitrate": "64k",
+  "channels": 1,
+  "sample_rate": 44100
+ },
+ "pronunciation": [],
+ "review_status": "pilot_unlistened",
+ "scenes": [
+  {
+   "scene_id": "scene0",
+   "selector": "#scene0",
+   "heading_selector": "h1",
+   "paragraph_selectors": [],
+   "audio_url": "../audio/dream-mealtime/s00.mp3",
+   "audio_file": "s00.mp3",
+   "duration": 2.534,
+   "paragraph_start_seconds": [
+    0.0
+   ],
+   "text_hash": "4666bf008ec3961fc916c38201d84b8ce9d6949da9afc7d97c41c707c09bdcb3",
+   "synthesis_hash": "4034f7d0001d9edd5361297d3dc1789ea9e9364cce7b0bdb941dc79e63cc79c1",
+   "audio_hash": "1d161eb282fca619a910a3ec9616c9b5f28e7f3a6dc2dd43bbebee059f64042c"
+  },
+  {
+   "scene_id": "scene1",
+   "selector": "#scene1",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/dream-mealtime/s01.mp3",
+   "audio_file": "s01.mp3",
+   "duration": 34.064,
+   "paragraph_start_seconds": [
+    0.0,
+    1.861,
+    10.39,
+    16.918,
+    20.66,
+    25.621,
+    29.433
+   ],
+   "text_hash": "74853ffb55d7eb72e7a45cb4f079e600a9b21f63a5491dddece4ea1f28e43cf4",
+   "synthesis_hash": "5e55b68fb5b7aef2141ffe4d76b4d6afef48b8631bfbb5215d98d27e1f17e491",
+   "audio_hash": "3131273126b776a435bc226a48455189bdb9a00fe112f6b4e12ffb659654f24a"
+  },
+  {
+   "scene_id": "scene2",
+   "selector": "#scene2",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/dream-mealtime/s02.mp3",
+   "audio_file": "s02.mp3",
+   "duration": 43.363,
+   "paragraph_start_seconds": [
+    0.0,
+    1.815,
+    6.207,
+    14.62,
+    19.909,
+    24.534,
+    35.725,
+    40.256
+   ],
+   "text_hash": "af2ecd4c9ff9ec980aef9ea6fb73dab78ce1282b207e3943ddee80d0651eba84",
+   "synthesis_hash": "172859f01a7c0fa470999fbc2752e849aa77f30dbec8b1d1cb48bc309804ca9e",
+   "audio_hash": "8fa7cc82675f04ba443c44d968951ae1553a9c4173d5192436638cfaa110fa12"
+  },
+  {
+   "scene_id": "scene3",
+   "selector": "#scene3",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/dream-mealtime/s03.mp3",
+   "audio_file": "s03.mp3",
+   "duration": 37.93,
+   "paragraph_start_seconds": [
+    0.0,
+    1.919,
+    5.684,
+    16.678,
+    22.696,
+    27.343,
+    32.757
+   ],
+   "text_hash": "2a97b573c02a25b304efbf37ce92a6e9e9854ce8d165335ec523a481597cda53",
+   "synthesis_hash": "ad411bdece4d01d6351b19707ad4914f896b410869882cd79c39d02cc72334d5",
+   "audio_hash": "4f01c8b454c5e67e1761c29df4961e041a736c060c07ae84a5d93e04c0365e56"
+  },
+  {
+   "scene_id": "scene4",
+   "selector": "#scene4",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/dream-mealtime/s04.mp3",
+   "audio_file": "s04.mp3",
+   "duration": 35.448,
+   "paragraph_start_seconds": [
+    0.0,
+    2.442,
+    10.889,
+    16.562,
+    21.558,
+    27.823
+   ],
+   "text_hash": "a38022a35d4fb88eb56ca369cec93c5dabb0f66b9ab7c44003e9e82baa6968f1",
+   "synthesis_hash": "b1c82ef24632d42d27547442a8ecded8af83aa8b317c2b447789287926535f56",
+   "audio_hash": "8dfca6c9c15e70e1eba481492823bf80d684058d16faabf6aff146d5f8a4eb6d"
+  },
+  {
+   "scene_id": "scene5",
+   "selector": "#scene5",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/dream-mealtime/s05.mp3",
+   "audio_file": "s05.mp3",
+   "duration": 41.482,
+   "paragraph_start_seconds": [
+    0.0,
+    2.627,
+    5.661,
+    16.016,
+    22.316,
+    30.415,
+    34.982
+   ],
+   "text_hash": "ac5604a6fdb736c4106f62f9d21e9a9a15cc65bbd377c7a220174779a1584f29",
+   "synthesis_hash": "b5f167fc140680071f83156740ba1ff24decfb336c6639ba42115057e21b363e",
+   "audio_hash": "dc87d9768678c474ee308314d594464091d24b550b75a509758ed929d4e86b77"
+  },
+  {
+   "scene_id": "scene6",
+   "selector": "#scene6",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/dream-mealtime/s06.mp3",
+   "audio_file": "s06.mp3",
+   "duration": 37.12,
+   "paragraph_start_seconds": [
+    0.0,
+    2.14,
+    9.682,
+    17.212,
+    22.641,
+    28.848
+   ],
+   "text_hash": "27c7590343ac90437935e044d6d8fae083249dc957d5235711520e710e18cb8f",
+   "synthesis_hash": "d3f97cb6da9e9e21c8927d03a7ee4b6868f30ce558fc3c9f815f50cadfcce7b3",
+   "audio_hash": "e3a53ae1c87c7ac3f9b1c72772ba6208068440ebf96495c76f0f1f2fc1b8e213"
+  },
+  {
+   "scene_id": "scene7",
+   "selector": "#scene7",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/dream-mealtime/s07.mp3",
+   "audio_file": "s07.mp3",
+   "duration": 36.415,
+   "paragraph_start_seconds": [
+    0.0,
+    2.372,
+    10.053,
+    14.283,
+    20.374,
+    27.66,
+    32.706
+   ],
+   "text_hash": "94ff29efa41e8b1b11d470a715da5c12851e5cfc509afa81c0eb23401cbe8d95",
+   "synthesis_hash": "3afbfadbe8beb39306e05954bce4d460dd39d3089ec2fd199095cb5d6157109c",
+   "audio_hash": "23e9dc3ee658fb37b46a56d1e47305ac38075a32b3b5ba006b9ff8a4738b484a"
+  },
+  {
+   "scene_id": "scene8",
+   "selector": "#scene8",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/dream-mealtime/s08.mp3",
+   "audio_file": "s08.mp3",
+   "duration": 37.747,
+   "paragraph_start_seconds": [
+    0.0,
+    2.836,
+    12.112,
+    16.658,
+    25.063,
+    31.166
+   ],
+   "text_hash": "7dba4dacf2cef63c820bfcb2da367408d0a0098a62e4959080439baa8da821ba",
+   "synthesis_hash": "eb8c8a591e9c6b111b96f908f135d0f72fad1c6eb3d6dd6f67961bd8d710ad7b",
+   "audio_hash": "35fa3a3a4bb801d29f134b6be24c220e5a552e61721e33101cccf1707e1a5258"
+  },
+  {
+   "scene_id": "scene9",
+   "selector": "#scene9",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/dream-mealtime/s09.mp3",
+   "audio_file": "s09.mp3",
+   "duration": 39.471,
+   "paragraph_start_seconds": [
+    0.0,
+    2.848,
+    6.509,
+    13.47,
+    20.211,
+    28.752,
+    36.363
+   ],
+   "text_hash": "3a63fb3efa5e5be8adfd374f0e031cd35f1b8bcc060a5f2c2b2a04d6402f9b2d",
+   "synthesis_hash": "988068ae03bd023a1083ff752ec69af8c08e32dc3db6374b16e3303cc30f08be",
+   "audio_hash": "f9cec2a1c0387cb82cd5ba29095500aebf631be57bd9e2bd72ceeec171c474ca"
+  },
+  {
+   "scene_id": "scene10",
+   "selector": "#scene10",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/dream-mealtime/s10.mp3",
+   "audio_file": "s10.mp3",
+   "duration": 35.318,
+   "paragraph_start_seconds": [
+    0.0,
+    2.732,
+    7.871,
+    12.708,
+    21.17,
+    24.61,
+    27.807
+   ],
+   "text_hash": "7cab08d9d97edeefff187c14c930100924c70819698108ffb3376091e8c3a3fe",
+   "synthesis_hash": "5dd905ac328a267413c4ed4411a2bd8050d661ac5bdfaa1b2f47f5c0df15317a",
+   "audio_hash": "7b97862d900b9df8de28c6642f9e985a295022a4121f35dc21a41be9592b0fb2"
+  },
+  {
+   "scene_id": "scene11",
+   "selector": "#scene11",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/dream-mealtime/s11.mp3",
+   "audio_file": "s11.mp3",
+   "duration": 40.96,
+   "paragraph_start_seconds": [
+    0.0,
+    2.43,
+    10.169,
+    15.316,
+    20.242,
+    29.212,
+    35.292
+   ],
+   "text_hash": "47af6b8fb662e3e84e85a3d270dd2d9340619b6200f73987aca8f798aa46995b",
+   "synthesis_hash": "e7657ad6b2b8146b4ca71d7bb6e69e2f7f71dae569942e35534bb149fe639836",
+   "audio_hash": "5c8318fe483da85b660b2b79150a5bb694f262eb73149dd1775f9629518ac2e8"
+  },
+  {
+   "scene_id": "scene12",
+   "selector": "#scene12",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/dream-mealtime/s12.mp3",
+   "audio_file": "s12.mp3",
+   "duration": 51.409,
+   "paragraph_start_seconds": [
+    0.0,
+    2.523,
+    7.731,
+    14.995,
+    22.571,
+    31.704,
+    39.792,
+    42.884
+   ],
+   "text_hash": "0e74bfb8585a5524037444f0b4764b253beb3ca6e39ea27372a7dccfbb15e3d3",
+   "synthesis_hash": "fb55254eebaaac773636b0a4743910a015365dbee252f70d0d0716da9d18fbcb",
+   "audio_hash": "4c82f088dfb5d8da5a8f740ab4afb9d023b1f4e185c01f06559b67d0d2f01752"
+  }
+ ]
+}

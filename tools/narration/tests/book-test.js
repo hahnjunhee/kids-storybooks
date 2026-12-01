@@ -284,9 +284,9 @@ async function settle(page, max = 5000) {
     rec(`J 모든 쪽(${s1.secs.length}개)의 본문·삽화 HTML이 기준본과 동일`, JSON.stringify(s1.secs) === JSON.stringify(s0.secs) && s1.secs.length === info.nSec);
     rec('J 머리말·꼬리말·제목·lang·삽화 수 동일', s1.header === s0.header && s1.footer === s0.footer && s1.imgs === s0.imgs && s1.title === s0.title && s1.lang === s0.lang, `삽화 ${s1.imgs}`);
     // 기존 머리말 버튼 동작(글자 크기·인쇄 등)이 기준본과 같은지: 같은 순서로 눌러 결과를 비교
-    const exist = (p) => p.evaluate(() => { window.__p = 0; window.print = () => { window.__p++; }; const out = []; const btns = [...document.querySelectorAll('header button')]; for (const k of [1, 1, 0, 2]) { if (btns[k]) { btns[k].click(); out.push(btns[k].textContent.trim() + ':' + getComputedStyle(document.documentElement).getPropertyValue('--scale').trim()); } } return { out, printed: window.__p, n: btns.length }; });
+    const exist = (p) => p.evaluate(() => { window.__p = 0; window.print = () => { window.__p++; }; const out = []; const header = [...document.querySelectorAll('header button')]; const btns = header.length ? header : [...document.querySelectorAll('.nar-settings button')]; const text = document.querySelector('main p'); for (const k of [1, 1, 0, 2, 3]) { if (btns[k]) { btns[k].click(); out.push(btns[k].textContent.trim() + ':' + (text ? getComputedStyle(text).fontSize : '') + ':' + getComputedStyle(document.documentElement).getPropertyValue('--scale').trim()); } } return { out, printed: window.__p, n: btns.length }; });
     const [e1, e0] = [await exist(o.page), await exist(b.page)];
-    rec('J 기존 머리말 버튼(글자 크기·인쇄 등) 동작이 기준본과 동일', JSON.stringify(e1) === JSON.stringify(e0) && e1.n > 0, JSON.stringify(e1));
+    rec('J 기존 독서 설정(머리말 또는 공통 설정)의 글자 크기·인쇄 동작이 기준본과 동일', JSON.stringify(e1) === JSON.stringify(e0) && e1.n > 0, JSON.stringify(e1));
     const lay = (p) => p.evaluate(() => ({ w: Math.round(document.querySelector('main').getBoundingClientRect().width), sw: document.documentElement.scrollWidth }));
     rec('J 데스크톱 폭에서 본문 영역 폭이 기준본과 동일', JSON.stringify(await lay(o.page)) === JSON.stringify(await lay(b.page)));
     rec('J 콘솔 오류 없음', o.errs.length === 0 && b.errs.length === 0, [...o.errs, ...b.errs].join(' | ').slice(0, 200));
