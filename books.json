@@ -142,5 +142,20 @@
     ],
     "info": "12장면",
     "publishedAt": "2026-12-01"
+  },
+  {
+    "id": "body-secret-tunnel",
+    "title": "몸속 비밀 터널",
+    "desc": "코를 풀었는데 왜 귀가 먹먹할까? 루아가 종이배를 타고 눈물과 숨, 귀를 잇는 몸속 길을 찾아요.",
+    "series": "루아의 작은 과학 탐험",
+    "no": 1,
+    "cover": "assets/cover-body-secret-tunnel.webp",
+    "alt": "햇살 속에서 하얀 종이배를 들어 올리는 루아",
+    "href": "books/body-secret-tunnel.html",
+    "tags": [
+      "science"
+    ],
+    "info": "12장면 · 낭독 시범",
+    "publishedAt": "2026-12-09"
   }
 ]
