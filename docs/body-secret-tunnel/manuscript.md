@@ -76,7 +76,7 @@
 - [NCBI Bookshelf, Eustachian Tube Physiology and Dysfunction](https://www.ncbi.nlm.nih.gov/books/NBK555908/) — 이관 위치·압력 평형·배출·개방.
 - [Sakikawa 외, Changes in middle ear pressure in daily life](https://pubmed.ncbi.nlm.nih.gov/8523991/) — 코풀기 중 압력 전달과 근거의 범위.
 - [NCBI Bookshelf, Eye Lacrimal Duct](https://www.ncbi.nlm.nih.gov/books/NBK531487/) — 비루관 배출 경로.
-- [CHU Sainte-Justine, Nasal Hygiene](https://www.chusj.org/getmedia/8cfe44d9-70d7-4a4a-8fb4-147542490880/F-886A_Nasal-Hygien_2024_final_2024_10_29.pdf.aspx?ext=.pdf#page=11) — 한쪽씩 코 풀기.
+- [CHU Sainte-Justine, Nasal Hygiene](https://www.chusj.org/getmedia/8cfe44d9-70d7-4a4a-8fb4-147542490880/F-886A_Nasal-Hygien_2024_final_2024_10_29.pdf.aspx?ext=.pdf#page=11) — 비강 세척 안내에서 한쪽씩 코 풀기.
 
 - [Takasaki 외, Measurement of angle and length of the eustachian tube](https://pubmed.ncbi.nlm.nih.gov/17603324/) — 소아·성인 형태 차이 및 소아 연구군 비교의 한계.
 - [서울아산병원, 급성 중이염](https://pharm.amc.seoul.kr/asan/healthinfo/disease/diseaseDetail.do?contentId=32178) — 감기와 급성 중이염, 고막 안쪽의 중이.
