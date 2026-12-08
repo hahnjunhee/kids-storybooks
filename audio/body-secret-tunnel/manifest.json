@@ -232,16 +232,27 @@
    ],
    "audio_url": "../audio/body-secret-tunnel/s10.mp3",
    "audio_file": "s10.mp3",
-   "duration": 29.806,
+   "duration": 29.492,
    "paragraph_start_seconds": [
     0.0,
-    2.256,
-    11.969,
-    26.786
+    2.279,
+    11.899,
+    26.554
    ],
-   "text_hash": "e54382eb73fdc37a2d400b51d10f0eba98f5ce2aeaee0d4a32e1868fc98562f1",
-   "synthesis_hash": "f2563438da1b6c7996154be432284d0d54fb3a51f598697e028c07df4cbe3066",
-   "audio_hash": "41244aace365134fc5841fe7ec3ee9f2e63600283aa41915bf7a9d3a181ccfc0"
+   "text_hash": "8a8d9643ec31de540c9f35e18b29d93aadc147274867d4a3bc3d0ba1f3ed4d4b",
+   "synthesis_hash": "17e3543c38e3569a7cd4737e76147cde800d591b6a5086b7eac43d38a7d65be1",
+   "audio_hash": "8f513d0adf1fb200caf6bb732acc3662eac33c9063f4aad9ac88c88cc72f47d9",
+   "synthesis_provenance": {
+    "engine_commit": "2091453",
+    "model_version": "myshell-ai/MeloTTS-Korean@0207e5adfc90129a51b6b03d89be6d84360ed323",
+    "bert_version": "kykim/bert-kor-base@1779cc0982ada0216dd6de0dd4e86fb78201926d",
+    "runtime": {
+     "torch": "2.14.1+cpu",
+     "transformers": "4.27.4"
+    },
+    "synthesis_hash": "1bf1758329d4ec34454e92d54aeb7d0665563e05dcfbc434c4eedeb61dd77f1d",
+    "source_commit": "bbc09b3364dba89b8a69a0882f698b49454dfd27"
+   }
   },
   {
    "scene_id": "scene11",
