@@ -2,11 +2,11 @@
  "schema_version": 1,
  "player_version": "1.2.3",
  "book_id": "body-secret-tunnel",
- "scope": "제목(표지 h1, 장 h2)과 본문 .story p. 제외: 표지 소개 문단, 쪽 번호(.eyebrow), 발견 노트(section.activity), 푸터.",
+ "scope": "제목(표지 h1, 장 h2)과 본문 .story p. 포함: 표지 소개 문단(.story p). 제외: 쪽 번호(.eyebrow), 발견 노트(section.activity), 푸터.",
  "engine": "MeloTTS",
  "engine_commit": "2091453",
- "model_version": "myshell-ai/MeloTTS-Korean@unknown",
- "bert_version": "kykim/bert-kor-base@unknown",
+ "model_version": "myshell-ai/MeloTTS-Korean@0207e5adfc90129a51b6b03d89be6d84360ed323",
+ "bert_version": "kykim/bert-kor-base@1779cc0982ada0216dd6de0dd4e86fb78201926d",
  "runtime": {
   "torch": "2.14.1+cpu",
   "transformers": "4.27.4"
@@ -32,16 +32,19 @@
    "scene_id": "scene0",
    "selector": "#scene0",
    "heading_selector": "h1",
-   "paragraph_selectors": [],
+   "paragraph_selectors": [
+    ".story p"
+   ],
    "audio_url": "../audio/body-secret-tunnel/s00.mp3",
    "audio_file": "s00.mp3",
-   "duration": 2.403,
+   "duration": 13.845,
    "paragraph_start_seconds": [
-    0.0
+    0.0,
+    2.326
    ],
-   "text_hash": "abbf2a95ebf192d0e67ca9334e60c1627e9a4edb7802b9b1d1bf944237ed9e40",
-   "synthesis_hash": "1fd65eb36e92417d01816694e081e7b45a8f4490c8adb891fd83dd9d611a3839",
-   "audio_hash": "a8d0db5bab6bb52c0d5f2bb96c26818cd84b86629798736b9d791ebf537ddb82"
+   "text_hash": "2c3f3afbf30b8a64be7af04091e3ec0596bfa1e486f3abc9a89f05b8d8fde075",
+   "synthesis_hash": "e6ff07deb32dcd064d46c5c982ea85f7025035d90e6a68a7ef3f9a16038e3ef6",
+   "audio_hash": "ce13a239e50f363cefd54eade6f5f58cf3ea63dd51cd35dce56b93961ef989a0"
   },
   {
    "scene_id": "scene1",
@@ -52,15 +55,15 @@
    ],
    "audio_url": "../audio/body-secret-tunnel/s01.mp3",
    "audio_file": "s01.mp3",
-   "duration": 20.062,
+   "duration": 20.036,
    "paragraph_start_seconds": [
     0.0,
-    3.556,
-    13.734
+    3.568,
+    13.722
    ],
    "text_hash": "03ca04204503d58e23a291f96003ab3a276e3092398b12da52264326c1b62912",
-   "synthesis_hash": "625269a5b654889307b52cccd923d916ce00465907dc859993fbbaf18320d0fa",
-   "audio_hash": "34c8fb67ec3b289281a91cee8cbcf354f5c1b2c0b60ecff328e8975059846e25"
+   "synthesis_hash": "3d46457c0f71f914f3a47a1941d1407af725c84209a9a5fadb8162a01102a077",
+   "audio_hash": "a0fc6eda97c83f35465130348dd0267981bf077c93b6f43445b4cb98fab57152"
   },
   {
    "scene_id": "scene2",
@@ -71,16 +74,16 @@
    ],
    "audio_url": "../audio/body-secret-tunnel/s02.mp3",
    "audio_file": "s02.mp3",
-   "duration": 23.928,
+   "duration": 23.876,
    "paragraph_start_seconds": [
     0.0,
-    2.302,
-    15.003,
-    18.036
+    2.279,
+    14.921,
+    17.944
    ],
    "text_hash": "a5fce83d848cbe4fa685483f97e28248670080c1fd7e244a0ffe8258a21c7fdb",
-   "synthesis_hash": "40bc28f23c026f8001beb90796b137bb765d17d1b06c798c0ba03f147a8406b9",
-   "audio_hash": "28e4288a4d06877cf5e1f0ba5f47073c33f0e87cb44e4c71ebbcd1fcd9739bab"
+   "synthesis_hash": "1daed7c69cc4383389b52d815270fb1b04472f98a223798058bbb92c3c735ef1",
+   "audio_hash": "3d6c4447f89ae9e768108395a3a3a171dcfeb7b2b89455dbf0e80ec070a83760"
   },
   {
    "scene_id": "scene3",
@@ -91,16 +94,16 @@
    ],
    "audio_url": "../audio/body-secret-tunnel/s03.mp3",
    "audio_file": "s03.mp3",
-   "duration": 26.671,
+   "duration": 26.776,
    "paragraph_start_seconds": [
     0.0,
-    2.418,
-    15.397,
-    18.814
+    2.395,
+    15.374,
+    18.884
    ],
    "text_hash": "ba99dd6eacbdd02cfef287172247b0ff8deb873caa6085c7f1487220eb91ed0a",
-   "synthesis_hash": "e880d34c9b9da809d687515b9fee39a16232962478768a439406005832ce8ebf",
-   "audio_hash": "cf723b135c79d6e571f7ec08b043336623ad239afbeb074ef32c3709561438a2"
+   "synthesis_hash": "912d167311918a580b4d21a5335a702e82494c2fa3a269c940807ea8fcc2db0f",
+   "audio_hash": "3beee96896d1fa4480232ccc752c56c38ec2eda114f84aec4bf5763ebc09696e"
   },
   {
    "scene_id": "scene4",
@@ -111,16 +114,16 @@
    ],
    "audio_url": "../audio/body-secret-tunnel/s04.mp3",
    "audio_file": "s04.mp3",
-   "duration": 24.686,
+   "duration": 24.712,
    "paragraph_start_seconds": [
     0.0,
-    2.523,
-    8.381,
-    21.128
+    2.488,
+    8.37,
+    21.093
    ],
    "text_hash": "801103f42d03504e3d8e85009e129a128686682b69d3adaef70f990788b2cb20",
-   "synthesis_hash": "0692754e06b31ec4b2e4b8569b9f6b6f9c7d9f2f05e82530381f2127c7439b08",
-   "audio_hash": "b3ee8d215fac82b45315b973b86057181a482f533686e17befad234a389aae26"
+   "synthesis_hash": "2aaa1b217601a6314fabb7c4bdee8ecce2a7a70c84a98fab59d657cee808eb39",
+   "audio_hash": "7910beafca38c75ed4c057d9e38e20781cac5e66ae4a2c99419ab11f4e91fb9b"
   },
   {
    "scene_id": "scene5",
@@ -131,16 +134,16 @@
    ],
    "audio_url": "../audio/body-secret-tunnel/s05.mp3",
    "audio_file": "s05.mp3",
-   "duration": 30.041,
+   "duration": 29.962,
    "paragraph_start_seconds": [
     0.0,
-    2.732,
-    10.355,
-    13.772
+    2.72,
+    10.344,
+    13.702
    ],
    "text_hash": "af202a34b6c7879289ff1f2db71963571f5df88b39ecb57ea21bfa2b2f964e63",
-   "synthesis_hash": "e0e9d673fb2122671afdc5ae0ddbb532822beaaa336c3039f7b7f4ba8130ec9d",
-   "audio_hash": "88b5dbd8a2bb4faa32c2aae6b0852ee3431da29cc04d2053b2e71bc091cb1ac6"
+   "synthesis_hash": "abce566a1417f3097061dbd6a1a0d18ff34b99b9bf73decefc1eb42fcce9176f",
+   "audio_hash": "e33437edc9df3286af2d80386eefe164ae95efb24c25dd2695cf7abf9f3c7903"
   },
   {
    "scene_id": "scene6",
@@ -151,16 +154,16 @@
    ],
    "audio_url": "../audio/body-secret-tunnel/s06.mp3",
    "audio_file": "s06.mp3",
-   "duration": 25.861,
+   "duration": 25.757,
    "paragraph_start_seconds": [
     0.0,
-    2.767,
-    5.034,
-    21.569
+    2.732,
+    4.907,
+    21.465
    ],
    "text_hash": "21cffc7d2af1ee3e179082ce5ff836f339550567530a836eba28a2e4257ee26b",
-   "synthesis_hash": "77d1a3e16d5aab9a45acf8148a767ba7a5e95701ec6246177ee3ca217cfc06e9",
-   "audio_hash": "dc27650976d9547c1329000407d44e89cf4b66cb9793363a78e2a491a14930a0"
+   "synthesis_hash": "c958d8aa370c7cb13222fba8dfd1f03ffbd9fa9241997e8971e4d03d88ef18c8",
+   "audio_hash": "fabe3b81ace38dd46833859c77a834c4f2a0ac65d601c7f4de34ff554032b66a"
   },
   {
    "scene_id": "scene7",
@@ -171,16 +174,16 @@
    ],
    "audio_url": "../audio/body-secret-tunnel/s07.mp3",
    "audio_file": "s07.mp3",
-   "duration": 27.925,
+   "duration": 28.134,
    "paragraph_start_seconds": [
     0.0,
-    2.186,
+    2.163,
     11.574,
-    23.458
+    23.505
    ],
    "text_hash": "22f1062a741be029f51aa71f0ae34cc7239486d51c487bd13cef23c2d82b1cbd",
-   "synthesis_hash": "fe146b429a33e93b596cecc071ea9d235eea70bc4aba616f8e69b4ed0114ba6e",
-   "audio_hash": "2c3fb3a34eab5490f226b923a524ce075555760cf78234ec35c451a5321ac8c8"
+   "synthesis_hash": "f000b66981e45d816ebdf39f3ed8e3c1373bcbcddf5965d21ed01dfff21e8b5f",
+   "audio_hash": "e16dbba4a1fe1e498dc3d7c449859a1267d29e75ea5aa76d96261a2a5633f88d"
   },
   {
    "scene_id": "scene8",
@@ -191,17 +194,17 @@
    ],
    "audio_url": "../audio/body-secret-tunnel/s08.mp3",
    "audio_file": "s08.mp3",
-   "duration": 46.472,
+   "duration": 46.263,
    "paragraph_start_seconds": [
     0.0,
     3.324,
-    6.497,
-    26.504,
-    39.03
+    6.567,
+    26.399,
+    38.844
    ],
    "text_hash": "77931be2e15ed6e1b1afc754dcb8c2ee70c337cea8f2cdcec06280cfd656e26f",
-   "synthesis_hash": "f5825b088c4d9db5a613659dc39778a62ce530d5c9d996f3a068cd4a52f84e1a",
-   "audio_hash": "da4e2cc8c06940735cb8601ef4777c730dc63b9e8446c4d51d2e37dc1281d11e"
+   "synthesis_hash": "e8b95bf9725058b9f347a172f36cf244f77691613248fbdc2985e0620a7c0d67",
+   "audio_hash": "1e26f089fd96fa56e8792b98ba6db22251509e43b6b83e881fec2d0400873876"
   },
   {
    "scene_id": "scene9",
@@ -212,16 +215,16 @@
    ],
    "audio_url": "../audio/body-secret-tunnel/s09.mp3",
    "audio_file": "s09.mp3",
-   "duration": 29.048,
+   "duration": 29.153,
    "paragraph_start_seconds": [
     0.0,
-    3.359,
+    3.417,
     5.359,
     21.009
    ],
    "text_hash": "a433659acb99029658bfe42de083cabca003b838f6153c82f1773d82a00a4de6",
-   "synthesis_hash": "5ccdd0bced169a24275a0fb40e5e999fb18f65cd79a2855503258d45f84608cb",
-   "audio_hash": "b98526f360bf8256d763b297ef7e70e87e9583c3193f81771303ff85514b014b"
+   "synthesis_hash": "f2de3552693563783c7e4bc704c42dd3c0cc87cd2bcc6da4065a9a9c3e03b5e5",
+   "audio_hash": "143fb3afd792e0d2fa643ddebd9ff92620a16288f6a8a478bd80daaa57c62000"
   },
   {
    "scene_id": "scene10",
@@ -232,16 +235,16 @@
    ],
    "audio_url": "../audio/body-secret-tunnel/s10.mp3",
    "audio_file": "s10.mp3",
-   "duration": 29.806,
+   "duration": 29.466,
    "paragraph_start_seconds": [
     0.0,
     2.256,
-    11.969,
-    26.786
+    11.772,
+    26.507
    ],
    "text_hash": "e54382eb73fdc37a2d400b51d10f0eba98f5ce2aeaee0d4a32e1868fc98562f1",
-   "synthesis_hash": "f2563438da1b6c7996154be432284d0d54fb3a51f598697e028c07df4cbe3066",
-   "audio_hash": "41244aace365134fc5841fe7ec3ee9f2e63600283aa41915bf7a9d3a181ccfc0"
+   "synthesis_hash": "598b7667062d3850e7bcc53afc9c8bb637375fe76269c4faece3b2c41c4969f3",
+   "audio_hash": "a0a4c88153e27a4ee9d43ccf0a34920281177232801dc1fb822d137b2a00777f"
   },
   {
    "scene_id": "scene11",
@@ -252,16 +255,16 @@
    ],
    "audio_url": "../audio/body-secret-tunnel/s11.mp3",
    "audio_file": "s11.mp3",
-   "duration": 33.176,
+   "duration": 33.28,
    "paragraph_start_seconds": [
     0.0,
-    2.186,
-    12.727,
-    18.946
+    2.291,
+    13.029,
+    19.271
    ],
    "text_hash": "9c2da65701ad0378651b9a32d64fc7a86beb1484e87201fe119c547df61bc239",
-   "synthesis_hash": "a2f53010d8ad6b5b6a1c6b624e8b67b414b8f70d2590f5527bb8583a1697ebc5",
-   "audio_hash": "8b21ab02eb1b25d8ddd92aebf9fc8e0a735aba370c848d4c7ced42422986f1f9"
+   "synthesis_hash": "d397e70570b798bfea2dbff6837fa77ae1a121c0365b51436b1d41296b1c0073",
+   "audio_hash": "f07e38e7fc4b4070b9b045a950cff0c5255f232fcbe2ababdeea5b631af89f34"
   }
  ]
 }
