@@ -1,5 +1,5 @@
 # 몸속 비밀 터널
-루아의 작은 과학 탐험 EP.01 · 만 4~6세 · 제작 원고 v0.5
+루아의 작은 과학 탐험 EP.01 · 만 4~6세 · 제작 원고 v0.6
 통합 콘티 v0.3의 12쪽 순서와 A/B/C 유형을 승계한다. 이전 원고 전문 및 외부 AI 3종의 원문은 미회수 상태이며 확인된 구성과 핵심 결정에 맞춰 본문을 재구성한다.
 
 ## P01 | 몸속 비밀 터널 | A
@@ -41,17 +41,18 @@
 
 ## P09 | 감기에 걸리면 왜 귀도 아플까? | C-2
 “그럼 먹먹하면 다 중이염이야?”
-감기에 걸리면 이관 주변이 붓고 막힐 수 있어요. 중이에서 액체가 잘 빠지지 않고, 바이러스나 세균이 중이에 감염을 일으키면 급성 중이염이 생길 수 있어요. 어린이의 이관은 어른보다 짧고 더 누워 있어요.
-코를 세게 풀 때의 먹먹함은 잠깐 생길 수 있어요. 귀가 계속 아프거나 열이 나면 어른에게 말해요.
+감기에 걸리면 이관 주변이 붓고 막힐 수 있어요. 중이에서 액체가 잘 빠지지 않고, 바이러스나 세균이 중이에 감염을 일으키면 급성 중이염이 생길 수 있어요. 어린이의 이관은 어른보다 짧고 더 누워 있어서 액체가 빠져나가기 어려워요.
+먹먹하다고 다 중이염인 건 아니에요. 코를 세게 풀면 귀에 압력 부담을 줄 수 있지만, 한 번 세게 풀었다고 꼭 중이염이 생기는 건 아니에요.
+귀가 계속 아프거나 열이 나면 어른에게 바로 말해요. 의사 선생님이 도와줘요.
 
 ## P10 | 침이 가는 길, 공기가 가는 길 | A
-“길마다 같은 게 지나가?”
+“길이 더 있어?”
 루아가 맛있는 귤을 떠올리자 입에 침이 고였어요. 침샘에서 만들어진 침은 침샘관을 지나 입안으로 나와요. 숨을 들이쉴 때는 공기가 기관을 지나 두 갈래 기관지로 들어가 양쪽 폐에 닿아요.
-“침은 입으로 가는 물길, 공기는 폐로 가는 바람길이네!”
+“눈물은 코로, 침은 입으로, 공기는 폐로. 길마다 데려가는 게 다르네!”
 
 ## P11 | 한쪽씩 살살 | A
 눈을 뜨자 종이배는 탁자 위에 그대로 있었어요. 루아는 새 휴지를 코 밑에 대고 한쪽 콧구멍을 살짝 눌렀어요.
-“후.” 열린 쪽으로 가볍게 불고, 이번엔 반대쪽도 “후”. 휴지를 휴지통에 넣고 손을 씻었어요.
+“후.” 열린 쪽으로 가볍게 불고, 이번엔 반대쪽도 “후”. 한 번에 다 하려고 힘주지 않아도 괜찮아요. 휴지를 휴지통에 넣고 손을 씻었어요.
 “이번엔 내 귀도 조용하네.”
 
 ## P12 | 루아의 비밀 지도 | A
@@ -75,7 +76,7 @@
 - [NCBI Bookshelf, Eustachian Tube Physiology and Dysfunction](https://www.ncbi.nlm.nih.gov/books/NBK555908/) — 이관 위치·압력 평형·배출·개방.
 - [Sakikawa 외, Changes in middle ear pressure in daily life](https://pubmed.ncbi.nlm.nih.gov/8523991/) — 코풀기 중 압력 전달과 근거의 범위.
 - [NCBI Bookshelf, Eye Lacrimal Duct](https://www.ncbi.nlm.nih.gov/books/NBK531487/) — 비루관 배출 경로.
-- [CHU Sainte-Justine, Nasal Hygiene](https://www.chusj.org/getmedia/8cfe44d9-70d7-4a4a-8fb4-147542490880/F-886A_Nasal-Hygien_2024_final_2024_10_29.pdf.aspx?ext=.pdf#page=11) — 한쪽씩 코 풀기.
+- [CHU Sainte-Justine, Nasal Hygiene](https://www.chusj.org/getmedia/8cfe44d9-70d7-4a4a-8fb4-147542490880/F-886A_Nasal-Hygien_2024_final_2024_10_29.pdf.aspx?ext=.pdf#page=11) — 비강 세척 안내에서 한쪽씩 코 풀기.
 
 - [Takasaki 외, Measurement of angle and length of the eustachian tube](https://pubmed.ncbi.nlm.nih.gov/17603324/) — 소아·성인 형태 차이 및 소아 연구군 비교의 한계.
 - [서울아산병원, 급성 중이염](https://pharm.amc.seoul.kr/asan/healthinfo/disease/diseaseDetail.do?contentId=32178) — 감기와 급성 중이염, 고막 안쪽의 중이.
