@@ -1,5 +1,5 @@
 # 몸속 비밀 터널
-루아의 작은 과학 탐험 EP.01 · 만 4~6세 · 제작 원고 v0.4
+루아의 작은 과학 탐험 EP.01 · 만 4~6세 · 제작 원고 v0.6
 통합 콘티 v0.3의 12쪽 순서와 A/B/C 유형을 승계한다. 이전 원고 전문 및 외부 AI 3종의 원문은 미회수 상태이며 확인된 구성과 핵심 결정에 맞춰 본문을 재구성한다.
 
 ## P01 | 몸속 비밀 터널 | A
@@ -67,9 +67,9 @@
 
 ## 부모용 부록
 - 이관(귀인두관)은 중이와 비인두를 잇는다. 평소 대개 닫혀 있으며 삼킴·하품 시 잠깐 열려 중이 환기와 압력 평형을 돕는다. 점액과 분비물은 중이에서 비인두 쪽으로 배출된다.
-- 감기 뒤 이관이 붓거나 막히면 중이에 액체가 고이기 쉽다. 액체 저류만으로 급성 중이염을 진단하지 않는다. 귀 통증이 계속되거나 열, 귀에서 나오는 분비물, 청력 변화가 나타나면 진료를 받는다.
+- 감기 뒤 이관이 붓거나 막히면 중이에 액체가 고이기 쉽다. 액체 저류만으로 급성 중이염을 진단하지 않는다. CT 연구에서 어린이와 어른의 이관 길이·각도 차이는 관찰됐지만, 삼출성 중이염이 있는 어린이와 없는 어린이 사이에는 해당 수치의 유의한 차이가 없었다. 이관 모양만으로 개인의 중이염 발병을 설명할 수 없다. 귀 통증이 계속되거나 열, 귀에서 나오는 분비물, 청력 변화가 나타나면 진료를 받는다.
 - 코풀기 뒤 중이 압력 변화 연구는 고막 천공이 있는 18명에서 양쪽 코가 막힌 상태를 측정했다. 소아에서 평상시 코풀기의 급성 중이염 발생률을 측정한 연구가 아니므로 인과나 예방 효과를 단정하지 않는다.
-- 비루관은 코 안쪽 아래 구역으로 눈물을 보낸다. 침샘관은 침을 입안으로 보내고 기관과 기관지는 공기가 드나드는 길이다. P04·P06·P08은 상상 장면, P05·P07·P09는 개념도다.
+- 비루관은 코 안쪽 아래 구역으로 눈물을 보낸다. 침샘관은 침을 입안으로 보내고 기관과 기관지는 공기가 드나드는 길이다. P04·P06·P08은 상상 장면, P05·P07·P09는 개념도다. P09는 같은 어린이의 평소와 감기로 이관 주변이 부은 상태를 비교한다.
 
 ## 근거
 - [NIDCD, Ear Infections in Children](https://www.nidcd.nih.gov/health/ear-infections-children) — 감기와 소아 중이염, 어린이의 이관, 진단 및 증상.
@@ -77,3 +77,8 @@
 - [Sakikawa 외, Changes in middle ear pressure in daily life](https://pubmed.ncbi.nlm.nih.gov/8523991/) — 코풀기 중 압력 전달과 근거의 범위.
 - [NCBI Bookshelf, Eye Lacrimal Duct](https://www.ncbi.nlm.nih.gov/books/NBK531487/) — 비루관 배출 경로.
 - [CHU Sainte-Justine, Nasal Hygiene](https://www.chusj.org/getmedia/8cfe44d9-70d7-4a4a-8fb4-147542490880/F-886A_Nasal-Hygien_2024_final_2024_10_29.pdf.aspx?ext=.pdf#page=11) — 한쪽씩 코 풀기.
+
+- [Takasaki 외, Measurement of angle and length of the eustachian tube](https://pubmed.ncbi.nlm.nih.gov/17603324/) — 소아·성인 형태 차이 및 소아 연구군 비교의 한계.
+- [서울아산병원, 급성 중이염](https://pharm.amc.seoul.kr/asan/healthinfo/disease/diseaseDetail.do?contentId=32178) — 감기와 급성 중이염, 고막 안쪽의 중이.
+- [NIDCR, Saliva & Salivary Gland Disorders](https://www.nidcr.nih.gov/health-info/saliva-salivary-gland-disorders) — 침샘관으로 침이 입안에 나오는 경로.
+- [국민건강보험공단, 생활 속 자가 건강관리](https://www.nhis.or.kr/static/html/wbha/c/wbhacd28000m01_01.pdf#page=47) — 콧물·코막힘 때 부드럽게 코 풀기.
