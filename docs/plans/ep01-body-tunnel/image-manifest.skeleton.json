@@ -1,0 +1,23 @@
+{
+  "_note": "공개용 뼈대. 프롬프트·캐릭터 마스터 설명·원본 경로 등 실제 image-manifest는 가이드 §6에 따라 비공개로 보관한다. text_hash·bytes·sha256은 최종 원고·삽화 수령 후 채운다.",
+  "book_id": "body-tunnel",
+  "series": "루아의 작은 과학 탐험",
+  "episode": 1,
+  "storyboard": "통합 콘티 v0.3 (GPT 확정본 수령 전: 장면표만 반영)",
+  "image": {"ratio": "4:3", "width": 800, "height": 600, "format": "webp", "max_image_bytes_target": 28000, "max_html_bytes": 500000},
+  "scenes": [
+    {"scene_id": "scene0", "plan_id": "P01", "title": "몸속 비밀 터널", "type": "A", "assets": [{"asset_id": "P01", "role": "cover"}]},
+    {"scene_id": "scene1", "plan_id": "P02", "title": "크흥! 귀가 이상해", "type": "A", "assets": [{"asset_id": "P02"}]},
+    {"scene_id": "scene2", "plan_id": "P03", "title": "하품이 비밀 열쇠?", "type": "A", "assets": [{"asset_id": "P03"}]},
+    {"scene_id": "scene3", "plan_id": "P04", "title": "종이배 탐험 출발", "type": "B", "assets": [{"asset_id": "P04"}]},
+    {"scene_id": "scene4", "plan_id": "P05", "title": "눈물의 비밀, 비루관", "type": "C-1", "assets": [{"asset_id": "P05"}], "c_text": {"title_ko": null, "discovery_note": null}},
+    {"scene_id": "scene5", "plan_id": "P06", "title": "코와 귀를 잇는 이관", "type": "A", "assets": [{"asset_id": "P06"}]},
+    {"scene_id": "scene6", "plan_id": "P07", "title": "고막과 중이", "type": "C-1", "assets": [{"asset_id": "P07"}], "c_text": {"title_ko": null, "discovery_note": null}},
+    {"scene_id": "scene7", "plan_id": "P08", "title": "너무 센 콧바람", "type": "B", "assets": [{"asset_id": "P08"}]},
+    {"scene_id": "scene8", "plan_id": "P09", "title": "감기와 중이염", "type": "C-2", "assets": [{"asset_id": "P09a"}, {"asset_id": "P09b"}], "c_text": {"title_ko": null, "discovery_note": null}},
+    {"scene_id": "scene9", "plan_id": "P10", "title": "침샘관과 기관지", "type": "A", "assets": [{"asset_id": "P10"}], "open_question": "개념 2개 한 장면: 분리 또는 재구성 여부 GPT 결정"},
+    {"scene_id": "scene10", "plan_id": "P11", "title": "한쪽씩 살살", "type": "A", "assets": [{"asset_id": "P11"}]},
+    {"scene_id": "scene11", "plan_id": "P12", "title": "루아의 비밀 지도", "type": "A", "assets": [{"asset_id": "P12"}]}
+  ],
+  "checks": ["4:3", "webp decode", "sha256 duplicate", "per-image bytes", "html bytes <= 500000", "scene-asset mapping", "no text/watermark in A/B", "C: Korean title + discovery note", "no child personal info"]
+}
