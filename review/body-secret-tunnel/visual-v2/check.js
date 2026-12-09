@@ -28,8 +28,16 @@ async function measure(page, n) {
     const s = box(sec), e = box(el), ill = box(sec.querySelector('.illustration'));
     const shape = el.closest('.imagine-map') ? box(el.closest('.imagine-map')) : e;
     const visible = getComputedStyle(sec).display !== 'none' && e.w > 0 && e.h > 0;
+    // 지도는 그림 위 별도 줄: 지도 상자 아래끝 <= 그림 윗끝
+    const mapEl = sec.querySelector('.imagine-map'), img = sec.querySelector('.illustration img');
+    const mapOverImg = mapEl ? box(mapEl).b <= box(img).y + 0.5 : null;
+    // 범례 번호와 설명 첫 줄이 같은 줄
+    const splitNum = [...el.querySelectorAll('.card-legend li')].filter((li) => {
+      const n = li.querySelector('.num').getBoundingClientRect(), t = li.querySelector('.txt').getClientRects()[0];
+      return Math.abs(n.top + n.height / 2 - (t.top + t.height / 2)) > 6;
+    }).length;
     return {
-      visible, overlap, minFs: Math.min(...items.map((i) => i.fs)),
+      visible, overlap, mapOverImg, splitNum, minFs: Math.min(...items.map((i) => i.fs)),
       clipped: items.some((i) => i.sw > i.cw + 1) || e.x < s.x - 0.5 || e.r > s.r + 0.5 || e.b > s.b + 0.5 || e.r > innerWidth + 0.5,
       text: el.closest('figcaption, .imagine-map').innerText.replace(/\s+/g, ' ').trim(),
       current: (el.querySelector('[aria-current=step]') || {}).textContent || '',
@@ -79,6 +87,8 @@ async function goPage(page, idx) { // 페이지 모드에서 idx(0부터)로 이
         ok(`${tag} 겹침 없음`, m.overlap === 0, `겹친 쌍 ${m.overlap}`);
         ok(`${tag} 잘림·가로 넘침 없음`, !m.clipped && m.overflowX <= 0, `overflowX ${m.overflowX}`);
         ok(`${tag} 글자 15px 이상`, m.minFs >= 15, `최소 ${m.minFs}px`);
+        if (MAPS.includes(n)) ok(`${tag} 지도가 그림 위 별도 줄(그림 비겹침)`, m.mapOverImg === true);
+        else ok(`${tag} 범례 번호·설명 같은 줄`, m.splitNum === 0, `떨어진 항목 ${m.splitNum}`);
         if (MAPS.includes(n)) {
           ok(`${tag} 현재 위치 글자`, m.text.includes('지금 여기') && m.current.includes(n === 4 ? '출발' : '이관 입구'), m.current);
           rels[n] = m.rel;
@@ -88,7 +98,7 @@ async function goPage(page, idx) { // 페이지 모드에서 idx(0부터)로 이
           const el = await page.$(`#scene${n - 1} ${MAPS.includes(n) ? '.illustration' : 'figure'}`);
           await el.screenshot({ path: `${OUT}/390-P${String(n).padStart(2, '0')}.png` });
         }
-        if (v.name === 'landscape' && mode === 'page' && (n === 6 || n === 9)) {
+        if (v.name === 'landscape' && mode === 'page' && (n === 4 || n === 6 || n === 9)) {
           await page.screenshot({ path: `${OUT}/844x390-page-P${String(n).padStart(2, '0')}.png` });
         }
       }
@@ -96,6 +106,14 @@ async function goPage(page, idx) { // 페이지 모드에서 idx(0부터)로 이
       ok(`${v.name}/${mode} 지도 위치·크기 P04=P06=P08`, new Set(r).size === 1, r.join(' '));
     }
 
+    if (v.name === 'portrait') {
+      await setMode(page, 'scroll');
+      for (const n of [2, 3, 11]) {
+        await page.evaluate((n) => document.querySelector('#scene' + (n - 1)).scrollIntoView(), n);
+        const el = await page.$(`#scene${n - 1} .illustration`);
+        await el.screenshot({ path: `${OUT}/390-P${String(n).padStart(2, '0')}.png` });
+      }
+    }
     // 페이지 모드 스와이프(왼쪽으로 밀면 다음 쪽)
     await setMode(page, 'page'); await goPage(page, 3);
     await page.evaluate(() => {
@@ -116,8 +134,19 @@ async function goPage(page, idx) { // 페이지 모드에서 idx(0부터)로 이
     ok(`${v.name} 이미지 디코딩 ${imgs.length}개`, imgs.every((i) => !i.err && i.w > 0));
     ok(`${v.name} 이미지 4:3`, imgs.every((i) => Math.abs(i.w * 3 - i.h * 4) <= 4));
     ok(`${v.name} 이미지 중복 없음`, new Set(hashes).size === hashes.length);
-    const slots = await page.$$eval('main .art-slot', (s) => s.map((x) => { const r = x.getBoundingClientRect(); return Math.round(r.width * 3) - Math.round(r.height * 4); }));
-    ok(`${v.name} 임시 자리 4:3 (${slots.length}개)`, slots.every((d) => Math.abs(d) <= 4), slots.join(','));
+    ok(`${v.name} 이미지 12장`, imgs.length === 12, String(imgs.length));
+    const alts = await page.$$eval('main img', (a) => a.map((i) => i.getAttribute('alt') || ''));
+    ok(`${v.name} alt 12/12`, alts.every((t) => t.trim().length >= 5));
+    // 화면에 표시된 그림 비율 4:3
+    const shown = await page.$$eval('main img', (a) => a.map((i) => { const r = i.getBoundingClientRect(); return r.width ? Math.abs(r.width * 3 - r.height * 4) : 0; }));
+    ok(`${v.name} 표시 비율 4:3`, shown.every((d) => d <= 4));
+    // 내부 링크
+    const links = await page.$$eval('a[href]', (a) => [...new Set(a.map((x) => x.href))]);
+    for (const u of links.filter((x) => x.startsWith('http://127.0.0.1'))) {
+      const st = await page.evaluate(async (u) => (await fetch(u.split('#')[0])).status, u);
+      ok(`${v.name} 내부 링크 ${u.replace(/^http:\/\/127\.0\.0\.1:\d+/, '')}`, st === 200, String(st));
+      if (u.includes('#')) ok(`${v.name} 앵커 ${u.split('#')[1]}`, await page.evaluate((id) => !!document.getElementById(id), u.split('#')[1]));
+    }
     await ctx.close();
   }
   for (const n of [...MAPS, ...LEGENDS]) ok(`P${String(n).padStart(2, '0')} 화면·모드별 같은 정보`, texts[n].size === 1, [...texts[n]].join(' | '));
