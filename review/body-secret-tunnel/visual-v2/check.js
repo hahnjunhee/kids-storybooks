@@ -114,6 +114,26 @@ async function goPage(page, idx) { // 페이지 모드에서 idx(0부터)로 이
         await el.screenshot({ path: `${OUT}/390-P${String(n).padStart(2, '0')}.png` });
       }
     }
+    // 5·7·9쪽 도해 실측(스크롤 모드): 표시 폭, 배율, 한 화면 안에 도해 전체가 들어오는지, 9쪽 두 그림 같은 크기
+    await setMode(page, 'scroll');
+    for (const n of LEGENDS) {
+      await page.evaluate((n) => { document.querySelector('#scene' + (n - 1) + ' .card-art').scrollIntoView(); scrollBy(0, -document.querySelector('.nar-bar').getBoundingClientRect().height - 4); }, n);
+      await page.waitForTimeout(80);
+      const d = await page.evaluate((n) => {
+        const ims = [...document.querySelectorAll('#scene' + (n - 1) + ' .card-art img')];
+        const bar = document.querySelector('.nar-bar').getBoundingClientRect().height;
+        return ims.map((i) => { const r = i.getBoundingClientRect(); return { w: +r.width.toFixed(1), h: +r.height.toFixed(1), nat: i.naturalWidth, fits: r.height <= innerHeight - bar + 0.5 }; });
+      }, n);
+      const tag = `${v.name} P${String(n).padStart(2, '0')}`;
+      results.push(`INFO ${tag} 도해 표시 ${d.map((x) => `${x.w}×${x.h}px(원본 ${x.nat}px, 배율 ${(x.w / x.nat).toFixed(2)})`).join(' + ')}`);
+      ok(`${tag} 도해 전체가 한 화면 높이 안`, d.every((x) => x.fits));
+      if (n === 9) ok(`${tag} 평소·감기 그림 같은 크기`, d.length === 2 && d[0].w === d[1].w && d[0].h === d[1].h && d[0].nat === d[1].nat);
+      await page.screenshot({ path: `${OUT}/${v.width}x${v.height}-P${String(n).padStart(2, '0')}.png` });
+      if (v.name === 'portrait') {
+        const el = await page.$(`#scene${n - 1} figure`);
+        await el.screenshot({ path: `${OUT}/390-P${String(n).padStart(2, '0')}-card.png` });
+      }
+    }
     // 페이지 모드 스와이프(왼쪽으로 밀면 다음 쪽)
     await setMode(page, 'page'); await goPage(page, 3);
     await page.evaluate(() => {
@@ -134,9 +154,9 @@ async function goPage(page, idx) { // 페이지 모드에서 idx(0부터)로 이
     ok(`${v.name} 이미지 디코딩 ${imgs.length}개`, imgs.every((i) => !i.err && i.w > 0));
     ok(`${v.name} 이미지 4:3`, imgs.every((i) => Math.abs(i.w * 3 - i.h * 4) <= 4));
     ok(`${v.name} 이미지 중복 없음`, new Set(hashes).size === hashes.length);
-    ok(`${v.name} 이미지 12장`, imgs.length === 12, String(imgs.length));
+    ok(`${v.name} 이미지 13장(9쪽 비교 2장)`, imgs.length === 13, String(imgs.length));
     const alts = await page.$$eval('main img', (a) => a.map((i) => i.getAttribute('alt') || ''));
-    ok(`${v.name} alt 12/12`, alts.every((t) => t.trim().length >= 5));
+    ok(`${v.name} alt 13/13`, alts.every((t) => t.trim().length >= 5));
     // 화면에 표시된 그림 비율 4:3
     const shown = await page.$$eval('main img', (a) => a.map((i) => { const r = i.getBoundingClientRect(); return r.width ? Math.abs(r.width * 3 - r.height * 4) : 0; }));
     ok(`${v.name} 표시 비율 4:3`, shown.every((d) => d <= 4));
@@ -164,6 +184,6 @@ async function goPage(page, idx) { // 페이지 모드에서 idx(0부터)로 이
   ok('JS 오류 없음', errors.length === 0, errors.join(' / '));
   fs.writeFileSync(`${OUT}/results.txt`, results.join('\n') + '\n');
   console.log(results.join('\n'));
-  console.log(`\n${results.length - fail}/${results.length} 통과`);
+  console.log(`\n${results.filter((r) => !r.startsWith('INFO')).length - fail}/${results.filter((r) => !r.startsWith('INFO')).length} 통과`);
   process.exit(fail ? 1 : 0);
 })();

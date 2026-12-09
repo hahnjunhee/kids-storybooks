@@ -32,6 +32,19 @@ SCENES = (2, 3, 4, 6, 8, 11)   # 축소 재인코딩
 DIAGRAMS = (7, 9)              # 원본 그대로
 SCENE_SIZE, SCENE_Q = (576, 432), 75
 
+# 5·7·9쪽 발견 노트 모바일 배치(도해 위·한글 설명 아래). GPT 승인 원본이 오기 전에는 현재 카드에서
+# 도해 부분만 잘라 4:3으로 여백을 채운 임시본을 쓴다. 카드 속 설명·범례 글자는 잘라 내고 HTML로 읽힌다.
+CARD_Q = 92
+CARD_CROPS = {
+    5: [("p05-diagram", (25, 80, 375, 370))],
+    7: [("p07-diagram", (30, 95, 465, 460))],
+    9: [("p09-normal", (46, 125, 386, 365)), ("p09-cold", (412, 125, 752, 365))],  # 같은 크기 → 같은 배율
+}
+CARD_ALTS = {
+    9: ["① 평소. 왼쪽부터 중이, 이관, 코 뒤쪽. 이관은 닫혀 있어요.",
+        "② 감기에 걸렸을 때. ③ 코 뒤쪽 이관 입구 주변이 부어 있고, ④ 중이에 파란 액체가 고여 있어요."],
+}
+
 # 새 그림 alt(초안, GPT가 바꿀 수 있음). P07·P09는 공개본 alt(번호 목록)를 유지한다.
 ALTS = {
     2: "휴지를 가슴 앞에 든 채 다른 손을 귀 바깥에 대고 놀란 루아",
@@ -49,17 +62,20 @@ LEGENDS = {
     5: {
         "title": "그림 속 번호",
         "items": ["눈 안쪽의 작은 구멍", "비루관", "코 안쪽 아래"],
+        "after": "파란 화살표를 따라 눈물의 길을 찾아봐요.",
     },
     7: {
         "title": "그림 속 번호",
         "items": ["귓구멍에서 들어오는 길", "고막", "중이", "이관", "코 뒤쪽(비인두)", "코 안"],
         "swatch": {0: "#c26f74", 2: "#fdf2c5", 3: "#5fa898"},
+        "after": "그림은 몸속 구조를 쉽게 보여 주도록 그린 단면 개념도예요.",
     },
     9: {
         "title": "그림 속 번호",
         "note": "두 그림 모두 왼쪽부터 중이 · 이관 · 코 뒤쪽이에요.",
         "swatch": {3: "#54b2cb"},
-        "items": ["평소", "감기에 걸렸을 때",
+        "after": "파란색은 중이에 고일 수 있는 액체예요.",
+        "items": ["평소: 이관은 보통 닫혀 있어요. 하품하거나 침을 삼키면 잠깐 열려요.", "감기에 걸렸을 때",
                   "이관 주변이 부을 수 있어요.",
                   "중이에 액체가 고일 수 있어요."],
     },
@@ -87,6 +103,10 @@ CSS = """
 .card-legend .sw{flex:none;width:.9em;height:.9em;margin-top:.3em;border-radius:3px;border:1px solid #7a6a55}
 .legend-title{margin:.6rem 0 0;font-size:15px;font-weight:800;color:#544936}
 .legend-note{margin:.3rem 0 0;font-size:15px;font-weight:600}
+.card-art{display:grid;gap:8px;background:#fff8ec}
+.card-art img{display:block;width:100%;height:auto;aspect-ratio:4/3;margin:0 auto;max-width:min(760px,calc((100svh - 140px) * 4 / 3))}
+.card-art.compare{padding:8px}
+@media(min-width:600px){.card-art.compare{grid-template-columns:1fr 1fr}}
 @media print{.review-banner{display:none}.imagine-map{break-inside:avoid}}
 """
 
@@ -128,7 +148,8 @@ def legend_html(page):
                     + f'<span class="txt">{html.escape(t)}</span></li>'
                     for i, t in enumerate(lg["items"]))
     note = f'<p class="legend-note">{html.escape(lg["note"])}</p>' if lg.get("note") else ""
-    return f'<p class="legend-title">{lg["title"]}</p>{note}<ol class="card-legend" data-legend-page="{page}">{items}</ol>'
+    after = f'<p class="legend-note">{html.escape(lg["after"])}</p>' if lg.get("after") else ""
+    return f'<p class="legend-title">{lg["title"]}</p>{note}<ol class="card-legend" data-legend-page="{page}">{items}</ol>{after}'
 
 
 def encode_scenes():
@@ -137,6 +158,45 @@ def encode_scenes():
     for page in SCENES:
         im = Image.open(HANDOFF / f"p{page:02d}.webp").convert("RGB").resize(SCENE_SIZE, Image.LANCZOS)
         im.save(ASSETS / f"p{page:02d}.webp", "WEBP", quality=SCENE_Q, method=6)
+
+
+def card_source(page):
+    from PIL import Image
+    import io
+    if page == 5:  # 공개본에 들어 있는 5쪽 카드
+        m = re.search(r'id="scene4".*?data:image/webp;base64,([A-Za-z0-9+/=]+)', SRC.read_text(encoding="utf-8"), re.S)
+        return Image.open(io.BytesIO(base64.b64decode(m.group(1)))).convert("RGB")
+    return Image.open(HANDOFF / f"p{page:02d}.webp").convert("RGB")
+
+
+def encode_cards():
+    from PIL import Image
+    ASSETS.mkdir(exist_ok=True)
+    for page, crops in CARD_CROPS.items():
+        im = card_source(page)
+        for name, (x0, y0, x1, y1) in crops:
+            c = im.crop((x0, y0, x1, y1))
+            w, h = c.size
+            W, H = max(w, round(h * 4 / 3)), max(h, round(w * 3 / 4))
+            bg = Image.new("RGB", (W, H), im.getpixel((x0 + 3, y0 + 3)))
+            bg.paste(c, ((W - w) // 2, (H - h) // 2))
+            bg.save(ASSETS / f"{name}.webp", "WEBP", quality=CARD_Q, method=6)
+
+
+def card_art(sec, page):
+    crops = CARD_CROPS[page]
+    old_alt = re.search(r'<figure[^>]*>\s*<img [^>]*alt="([^"]*)"', sec).group(1)
+    alts = CARD_ALTS.get(page, [old_alt])
+    imgs = []
+    for (name, _), alt in zip(crops, alts):
+        data = (ASSETS / f"{name}.webp").read_bytes()
+        w, h = webp_size(data)
+        imgs.append(f'<img width="{w}" height="{h}" loading="lazy" alt="{html.escape(alt)}" '
+                    f'data-card="{name}" src="data:image/webp;base64,{base64.b64encode(data).decode()}">')
+    cls = "card-art compare" if len(imgs) > 1 else "card-art"
+    sec, n = re.subn(r'(<figure[^>]*>)\s*<img [^>]*>', lambda m: m.group(1) + f'<div class="{cls}">{"".join(imgs)}</div>', sec, count=1)
+    assert n == 1, page
+    return sec
 
 
 def image_for(page):
@@ -192,7 +252,9 @@ def build():
         story = "".join(f"<p>{html.escape(p, quote=False)}</p>" for p in paras)
         sec, n = re.subn(r'<div class="story">.*?</div>', f'<div class="story">{story}</div>', sec, count=1, flags=re.S)
         assert n == 1, page
-        if page in SCENES or page in DIAGRAMS:
+        if page in CARD_CROPS:
+            sec = card_art(sec, page)
+        elif page in SCENES or page in DIAGRAMS:
             sec = replace_img(sec, page)
         if page in MAP_PAGES:
             sec, n = re.subn(r'<div class="illustration">', lambda x: x.group(0) + map_html(page), sec, count=1)
@@ -227,4 +289,5 @@ def build():
 if __name__ == "__main__":
     if "--encode" in sys.argv:
         encode_scenes()
+        encode_cards()
     build()
