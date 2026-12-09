@@ -1,0 +1,135 @@
+PASS portrait 음성 요청 없음
+PASS portrait 듣기 버튼 숨김
+PASS portrait/scroll P04 보임
+PASS portrait/scroll P04 겹침 없음 — 겹친 쌍 0
+PASS portrait/scroll P04 잘림·가로 넘침 없음 — overflowX 0
+PASS portrait/scroll P04 글자 15px 이상 — 최소 16px
+PASS portrait/scroll P04 현재 위치 글자 — 출발지금 여기
+PASS portrait/scroll P06 보임
+PASS portrait/scroll P06 겹침 없음 — 겹친 쌍 0
+PASS portrait/scroll P06 잘림·가로 넘침 없음 — overflowX 0
+PASS portrait/scroll P06 글자 15px 이상 — 최소 16px
+PASS portrait/scroll P06 현재 위치 글자 — 이관 입구지금 여기
+PASS portrait/scroll P08 보임
+PASS portrait/scroll P08 겹침 없음 — 겹친 쌍 0
+PASS portrait/scroll P08 잘림·가로 넘침 없음 — overflowX 0
+PASS portrait/scroll P08 글자 15px 이상 — 최소 16px
+PASS portrait/scroll P08 현재 위치 글자 — 이관 입구지금 여기
+PASS portrait/scroll P05 보임
+PASS portrait/scroll P05 겹침 없음 — 겹친 쌍 0
+PASS portrait/scroll P05 잘림·가로 넘침 없음 — overflowX 0
+PASS portrait/scroll P05 글자 15px 이상 — 최소 16px
+PASS portrait/scroll P07 보임
+PASS portrait/scroll P07 겹침 없음 — 겹친 쌍 0
+PASS portrait/scroll P07 잘림·가로 넘침 없음 — overflowX 0
+PASS portrait/scroll P07 글자 15px 이상 — 최소 16px
+PASS portrait/scroll P09 보임
+PASS portrait/scroll P09 겹침 없음 — 겹친 쌍 0
+PASS portrait/scroll P09 잘림·가로 넘침 없음 — overflowX 0
+PASS portrait/scroll P09 글자 15px 이상 — 최소 16px
+PASS portrait/scroll 지도 위치·크기 P04=P06=P08 — {"top":293,"left":0,"w":390,"olTop":42,"olH":106} {"top":293,"left":0,"w":390,"olTop":42,"olH":106} {"top":293,"left":0,"w":390,"olTop":42,"olH":106}
+PASS portrait/page P04 보임
+PASS portrait/page P04 겹침 없음 — 겹친 쌍 0
+PASS portrait/page P04 잘림·가로 넘침 없음 — overflowX 0
+PASS portrait/page P04 글자 15px 이상 — 최소 16px
+PASS portrait/page P04 현재 위치 글자 — 출발지금 여기
+PASS portrait/page P06 보임
+PASS portrait/page P06 겹침 없음 — 겹친 쌍 0
+PASS portrait/page P06 잘림·가로 넘침 없음 — overflowX 0
+PASS portrait/page P06 글자 15px 이상 — 최소 16px
+PASS portrait/page P06 현재 위치 글자 — 이관 입구지금 여기
+PASS portrait/page P08 보임
+PASS portrait/page P08 겹침 없음 — 겹친 쌍 0
+PASS portrait/page P08 잘림·가로 넘침 없음 — overflowX 0
+PASS portrait/page P08 글자 15px 이상 — 최소 16px
+PASS portrait/page P08 현재 위치 글자 — 이관 입구지금 여기
+PASS portrait/page P05 보임
+PASS portrait/page P05 겹침 없음 — 겹친 쌍 0
+PASS portrait/page P05 잘림·가로 넘침 없음 — overflowX 0
+PASS portrait/page P05 글자 15px 이상 — 최소 16px
+PASS portrait/page P07 보임
+PASS portrait/page P07 겹침 없음 — 겹친 쌍 0
+PASS portrait/page P07 잘림·가로 넘침 없음 — overflowX 0
+PASS portrait/page P07 글자 15px 이상 — 최소 16px
+PASS portrait/page P09 보임
+PASS portrait/page P09 겹침 없음 — 겹친 쌍 0
+PASS portrait/page P09 잘림·가로 넘침 없음 — overflowX 0
+PASS portrait/page P09 글자 15px 이상 — 최소 16px
+PASS portrait/page 지도 위치·크기 P04=P06=P08 — {"top":293,"left":0,"w":390,"olTop":42,"olH":106} {"top":293,"left":0,"w":390,"olTop":42,"olH":106} {"top":293,"left":0,"w":390,"olTop":42,"olH":106}
+PASS portrait 스와이프 4→5쪽 — 5 / 12
+PASS portrait 이미지 디코딩 6개
+PASS portrait 이미지 4:3
+PASS portrait 이미지 중복 없음
+PASS portrait 임시 자리 4:3 (6개) — 0,0,0,0,0,0
+PASS landscape 음성 요청 없음
+PASS landscape 듣기 버튼 숨김
+PASS landscape/scroll P04 보임
+PASS landscape/scroll P04 겹침 없음 — 겹친 쌍 0
+PASS landscape/scroll P04 잘림·가로 넘침 없음 — overflowX 0
+PASS landscape/scroll P04 글자 15px 이상 — 최소 16px
+PASS landscape/scroll P04 현재 위치 글자 — 출발지금 여기
+PASS landscape/scroll P06 보임
+PASS landscape/scroll P06 겹침 없음 — 겹친 쌍 0
+PASS landscape/scroll P06 잘림·가로 넘침 없음 — overflowX 0
+PASS landscape/scroll P06 글자 15px 이상 — 최소 16px
+PASS landscape/scroll P06 현재 위치 글자 — 이관 입구지금 여기
+PASS landscape/scroll P08 보임
+PASS landscape/scroll P08 겹침 없음 — 겹친 쌍 0
+PASS landscape/scroll P08 잘림·가로 넘침 없음 — overflowX 0
+PASS landscape/scroll P08 글자 15px 이상 — 최소 16px
+PASS landscape/scroll P08 현재 위치 글자 — 이관 입구지금 여기
+PASS landscape/scroll P05 보임
+PASS landscape/scroll P05 겹침 없음 — 겹친 쌍 0
+PASS landscape/scroll P05 잘림·가로 넘침 없음 — overflowX 0
+PASS landscape/scroll P05 글자 15px 이상 — 최소 16px
+PASS landscape/scroll P07 보임
+PASS landscape/scroll P07 겹침 없음 — 겹친 쌍 0
+PASS landscape/scroll P07 잘림·가로 넘침 없음 — overflowX 0
+PASS landscape/scroll P07 글자 15px 이상 — 최소 16px
+PASS landscape/scroll P09 보임
+PASS landscape/scroll P09 겹침 없음 — 겹친 쌍 0
+PASS landscape/scroll P09 잘림·가로 넘침 없음 — overflowX 0
+PASS landscape/scroll P09 글자 15px 이상 — 최소 16px
+PASS landscape/scroll 지도 위치·크기 P04=P06=P08 — {"top":305,"left":0,"w":406,"olTop":42,"olH":106} {"top":305,"left":0,"w":406,"olTop":42,"olH":106} {"top":305,"left":0,"w":406,"olTop":42,"olH":106}
+PASS landscape/page P04 보임
+PASS landscape/page P04 겹침 없음 — 겹친 쌍 0
+PASS landscape/page P04 잘림·가로 넘침 없음 — overflowX 0
+PASS landscape/page P04 글자 15px 이상 — 최소 16px
+PASS landscape/page P04 현재 위치 글자 — 출발지금 여기
+PASS landscape/page P06 보임
+PASS landscape/page P06 겹침 없음 — 겹친 쌍 0
+PASS landscape/page P06 잘림·가로 넘침 없음 — overflowX 0
+PASS landscape/page P06 글자 15px 이상 — 최소 16px
+PASS landscape/page P06 현재 위치 글자 — 이관 입구지금 여기
+PASS landscape/page P08 보임
+PASS landscape/page P08 겹침 없음 — 겹친 쌍 0
+PASS landscape/page P08 잘림·가로 넘침 없음 — overflowX 0
+PASS landscape/page P08 글자 15px 이상 — 최소 16px
+PASS landscape/page P08 현재 위치 글자 — 이관 입구지금 여기
+PASS landscape/page P05 보임
+PASS landscape/page P05 겹침 없음 — 겹친 쌍 0
+PASS landscape/page P05 잘림·가로 넘침 없음 — overflowX 0
+PASS landscape/page P05 글자 15px 이상 — 최소 16px
+PASS landscape/page P07 보임
+PASS landscape/page P07 겹침 없음 — 겹친 쌍 0
+PASS landscape/page P07 잘림·가로 넘침 없음 — overflowX 0
+PASS landscape/page P07 글자 15px 이상 — 최소 16px
+PASS landscape/page P09 보임
+PASS landscape/page P09 겹침 없음 — 겹친 쌍 0
+PASS landscape/page P09 잘림·가로 넘침 없음 — overflowX 0
+PASS landscape/page P09 글자 15px 이상 — 최소 16px
+PASS landscape/page 지도 위치·크기 P04=P06=P08 — {"top":305,"left":0,"w":406,"olTop":42,"olH":106} {"top":305,"left":0,"w":406,"olTop":42,"olH":106} {"top":305,"left":0,"w":406,"olTop":42,"olH":106}
+PASS landscape 스와이프 4→5쪽 — 5 / 12
+PASS landscape 이미지 디코딩 6개
+PASS landscape 이미지 4:3
+PASS landscape 이미지 중복 없음
+PASS landscape 임시 자리 4:3 (6개) — 0,0,0,0,0,0
+PASS P04 화면·모드별 같은 정보 — 상상 지도 지금: 출발 출발 지금 여기 → 코 뒤쪽 → 이관 입구
+PASS P06 화면·모드별 같은 정보 — 상상 지도 지금: 이관 입구 출발 → 코 뒤쪽 → 이관 입구 지금 여기
+PASS P08 화면·모드별 같은 정보 — 상상 지도 지금: 이관 입구 출발 → 코 뒤쪽 ⇒ 이관 입구 지금 여기 ⇒ 센 콧바람이 코 뒤쪽에서 이관 입구 쪽으로 밀려요.
+PASS P05 화면·모드별 같은 정보 — 눈물은 눈 안쪽의 작은 구멍으로 들어가 비루관을 따라 코 안쪽 아래에 닿아요. 그림 속 번호 ① 눈 안쪽의 작은 구멍 ② 비루관 ③ 코 안쪽 아래
+PASS P07 화면·모드별 같은 정보 — 귓구멍 안쪽 길 끝에 고막이 있어요. 고막 뒤의 중이는 이관으로 코 뒤쪽과 이어져요. 그림 속 번호 ① 귓구멍에서 들어오는 길 ② 고막 ③ 중이 ④ 이관 ⑤ 코 뒤쪽(비인두) ⑥ 코 안
+PASS P09 화면·모드별 같은 정보 — 이관은 평소 닫혀 있다가 하품하거나 침을 삼킬 때 잠깐 열려요. 감기에 걸리면 이관 주변이 붓고 중이에 액체가 고일 수 있어요. 그림 속 번호 두 그림 모두 왼쪽부터 중이 · 이관 · 코 뒤쪽이에요. ① 평소 ② 감기에 걸렸을 때 ③ 이관 주변이 부을 수 있어요. ④ 중이에 액체가 고일 수 있어요.
+PASS 인쇄 지도·범례 6곳 표시
+PASS 인쇄 PDF 생성 — 2834317B
+PASS JS 오류 없음
