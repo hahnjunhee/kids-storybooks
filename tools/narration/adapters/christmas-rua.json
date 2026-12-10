@@ -1,0 +1,120 @@
+{
+  "book_id": "christmas-rua",
+  "html": "books/christmas-rua.html",
+  "audio_dir": "audio/christmas-rua",
+  "audio_url_prefix": "../audio/christmas-rua/",
+  "container": "main",
+  "sections": "main > section",
+  "scope": "제목(표지 h1, 장 h2)과 본문 .story p. 제외: 표지 소개 문단, 쪽 번호(.eyebrow), 발견 노트(section.activity), 푸터.",
+  "pronunciation": [],
+  "pronunciation_review": [],
+  "scenes": [
+    {
+      "scene_id": "scene0",
+      "selector": "#scene0",
+      "heading": "h1",
+      "paragraphs": [],
+      "audio_file": "s00.mp3"
+    },
+    {
+      "scene_id": "scene1",
+      "selector": "#scene1",
+      "heading": "h2",
+      "paragraphs": [
+        ".story p"
+      ],
+      "audio_file": "s01.mp3"
+    },
+    {
+      "scene_id": "scene2",
+      "selector": "#scene2",
+      "heading": "h2",
+      "paragraphs": [
+        ".story p"
+      ],
+      "audio_file": "s02.mp3"
+    },
+    {
+      "scene_id": "scene3",
+      "selector": "#scene3",
+      "heading": "h2",
+      "paragraphs": [
+        ".story p"
+      ],
+      "audio_file": "s03.mp3"
+    },
+    {
+      "scene_id": "scene4",
+      "selector": "#scene4",
+      "heading": "h2",
+      "paragraphs": [
+        ".story p"
+      ],
+      "audio_file": "s04.mp3"
+    },
+    {
+      "scene_id": "scene5",
+      "selector": "#scene5",
+      "heading": "h2",
+      "paragraphs": [
+        ".story p"
+      ],
+      "audio_file": "s05.mp3"
+    },
+    {
+      "scene_id": "scene6",
+      "selector": "#scene6",
+      "heading": "h2",
+      "paragraphs": [
+        ".story p"
+      ],
+      "audio_file": "s06.mp3"
+    },
+    {
+      "scene_id": "scene7",
+      "selector": "#scene7",
+      "heading": "h2",
+      "paragraphs": [
+        ".story p"
+      ],
+      "audio_file": "s07.mp3"
+    },
+    {
+      "scene_id": "scene8",
+      "selector": "#scene8",
+      "heading": "h2",
+      "paragraphs": [
+        ".story p"
+      ],
+      "audio_file": "s08.mp3"
+    },
+    {
+      "scene_id": "scene9",
+      "selector": "#scene9",
+      "heading": "h2",
+      "paragraphs": [
+        ".story p"
+      ],
+      "audio_file": "s09.mp3"
+    },
+    {
+      "scene_id": "scene10",
+      "selector": "#scene10",
+      "heading": "h2",
+      "paragraphs": [
+        ".story p"
+      ],
+      "audio_file": "s10.mp3"
+    },
+    {
+      "scene_id": "scene11",
+      "selector": "#scene11",
+      "heading": "h2",
+      "paragraphs": [
+        ".story p"
+      ],
+      "audio_file": "s11.mp3"
+    }
+  ],
+  "size_exception": "사용자 승인(2026-12-10): 이번 작품 한정 HTML 약 1.8MB 이내. 크레용 질감 삽화 13장(800px, WebP q55)을 500KB로 줄이면 품질이 훼손됨(800px q40도 이미지만 1.07MB)."
+}
