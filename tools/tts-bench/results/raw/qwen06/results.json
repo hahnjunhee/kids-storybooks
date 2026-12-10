@@ -1,0 +1,84 @@
+{
+ "model": "qwen06",
+ "label": "Qwen3-TTS 0.6B CustomVoice Sohee",
+ "repo": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+ "python": "3.12.3",
+ "packages": {
+  "qwen-tts": "0.1.1",
+  "torch": "2.15.0+cpu",
+  "transformers": "4.57.3"
+ },
+ "cpu_threads": 4,
+ "device": "cpu",
+ "seed": 1234,
+ "items": [
+  {
+   "id": "T01",
+   "status": "ok",
+   "file": "raw/qwen06/T01.wav",
+   "chars": 39,
+   "sample_rate": 24000,
+   "audio_sec": 8.88,
+   "synth_sec": 29.14,
+   "rtf": 3.28,
+   "rss_mb_peak": 5802.7,
+   "sha256": "ba673286f660e56a6a5d3dbcc919cadb03a5c103081eb4ad0b123c18e1a4738b"
+  },
+  {
+   "id": "T02",
+   "status": "ok",
+   "file": "raw/qwen06/T02.wav",
+   "chars": 41,
+   "sample_rate": 24000,
+   "audio_sec": 9.68,
+   "synth_sec": 31.07,
+   "rtf": 3.21,
+   "rss_mb_peak": 5802.7,
+   "sha256": "e51fe6c5ac1c805235380fb115f4b81b15bb67b49146718fc1d3a2e79463cbd7"
+  },
+  {
+   "id": "T03",
+   "status": "ok",
+   "file": "raw/qwen06/T03.wav",
+   "chars": 37,
+   "sample_rate": 24000,
+   "audio_sec": 6.0,
+   "synth_sec": 19.47,
+   "rtf": 3.24,
+   "rss_mb_peak": 5802.7,
+   "sha256": "dea828b2dbbf17061a78d0ba23a99fbb1b8047f3eac662a3986403999286bd9e"
+  },
+  {
+   "id": "T04",
+   "status": "ok",
+   "file": "raw/qwen06/T04.wav",
+   "chars": 27,
+   "sample_rate": 24000,
+   "audio_sec": 5.2,
+   "synth_sec": 16.78,
+   "rtf": 3.23,
+   "rss_mb_peak": 5802.7,
+   "sha256": "6d27429e3bc834ab2a0507784d16a080acb201d691e8e6664c51ff8058b0f2ca"
+  },
+  {
+   "id": "T05",
+   "status": "ok",
+   "file": "raw/qwen06/T05.wav",
+   "chars": 36,
+   "sample_rate": 24000,
+   "audio_sec": 7.44,
+   "synth_sec": 25.14,
+   "rtf": 3.38,
+   "rss_mb_peak": 5802.7,
+   "sha256": "0f1fee1dc76064da7aa116b32fe2013e65008e0352ed7c135b0520ceb2de4572"
+  },
+  {
+   "id": "T06",
+   "status": "skipped",
+   "reason": "texts/T06.txt 없음(원고 미제공). 대체 대본을 쓰지 않음"
+  }
+ ],
+ "load_sec": 25.12,
+ "rss_mb_after_load": 5802.7,
+ "total_sec": 146.71
+}

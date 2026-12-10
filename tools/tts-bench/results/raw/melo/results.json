@@ -1,0 +1,84 @@
+{
+ "model": "melo",
+ "label": "MeloTTS Korean KR (기준선)",
+ "repo": "myshell-ai/MeloTTS-Korean",
+ "python": "3.11.18",
+ "packages": {
+  "melotts": "0.1.2",
+  "torch": "2.15.0+cpu",
+  "transformers": "4.27.4"
+ },
+ "cpu_threads": 4,
+ "device": "cpu",
+ "seed": 1234,
+ "items": [
+  {
+   "id": "T01",
+   "status": "ok",
+   "file": "raw/melo/T01.wav",
+   "chars": 39,
+   "sample_rate": 44100,
+   "audio_sec": 6.95,
+   "synth_sec": 10.68,
+   "rtf": 1.54,
+   "rss_mb_peak": 2368.8,
+   "sha256": "70d0be5c5bf641685dde2cf27b2a37085647e6f8c6f06fcaa15e14acbb6d8812"
+  },
+  {
+   "id": "T02",
+   "status": "ok",
+   "file": "raw/melo/T02.wav",
+   "chars": 41,
+   "sample_rate": 44100,
+   "audio_sec": 7.48,
+   "synth_sec": 2.33,
+   "rtf": 0.31,
+   "rss_mb_peak": 2368.8,
+   "sha256": "7b34447daeef7ae0317ab4549f18c2e8668aef154e07115f05ad69e3f0889b96"
+  },
+  {
+   "id": "T03",
+   "status": "ok",
+   "file": "raw/melo/T03.wav",
+   "chars": 37,
+   "sample_rate": 44100,
+   "audio_sec": 7.16,
+   "synth_sec": 2.18,
+   "rtf": 0.3,
+   "rss_mb_peak": 2368.8,
+   "sha256": "ca52eb11771769ae53fec4ac1a201ffed79be9d73b06e78b71739b2590069fa3"
+  },
+  {
+   "id": "T04",
+   "status": "ok",
+   "file": "raw/melo/T04.wav",
+   "chars": 27,
+   "sample_rate": 44100,
+   "audio_sec": 4.43,
+   "synth_sec": 1.34,
+   "rtf": 0.3,
+   "rss_mb_peak": 2368.8,
+   "sha256": "c29403fb54e5d32be7fad16500a8f241c79d9fe06f45ae4fad66afd4a58cc1e6"
+  },
+  {
+   "id": "T05",
+   "status": "ok",
+   "file": "raw/melo/T05.wav",
+   "chars": 36,
+   "sample_rate": 44100,
+   "audio_sec": 6.36,
+   "synth_sec": 2.1,
+   "rtf": 0.33,
+   "rss_mb_peak": 2368.8,
+   "sha256": "a2474181ab4665e0c310ec2dca3c0638d4e3c4839617014188adb4db78b83d2b"
+  },
+  {
+   "id": "T06",
+   "status": "skipped",
+   "reason": "texts/T06.txt 없음(원고 미제공). 대체 대본을 쓰지 않음"
+  }
+ ],
+ "load_sec": 15.52,
+ "rss_mb_after_load": 1425.9,
+ "total_sec": 34.15
+}

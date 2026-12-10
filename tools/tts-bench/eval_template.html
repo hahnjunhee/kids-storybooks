@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한국어 TTS 블라인드 청취 평가</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;margin:0;padding:12px;max-width:760px;margin:auto;color:#222}
+h1{font-size:20px} h2{font-size:17px;margin:20px 0 6px} .text{background:#f4f4f0;padding:8px 10px;border-radius:6px}
+.clip{border:1px solid #ccc;border-radius:8px;padding:10px;margin:10px 0} .clip.done{border-color:#2a7}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0} label{min-width:128px}
+input[type=number]{width:64px;padding:4px} textarea{width:100%;box-sizing:border-box}
+button{padding:8px 12px;font-size:15px} nav button.on{background:#222;color:#fff}
+.miss{color:#a33} table{border-collapse:collapse;width:100%} td,th{border:1px solid #ccc;padding:4px 6px;text-align:left;font-size:14px}
+.warn{background:#fff3cd;padding:8px;border-radius:6px;font-size:14px}
+</style></head><body>
+<h1>한국어 TTS 블라인드 청취 평가</h1>
+<p class="warn">모델명은 평가 완료 후에만 공개한다. 점수는 직접 듣고 입력한다(미입력 칸은 빈 값). 기록은 이 브라우저(localStorage)에 자동 저장된다. 항목 배점: 자연스러움 30 · 발음 정확성 25 · 감정·대사 20 · 호흡·속도 15 · 화자 일관성 10(맨 아래 Voice별 1회) = 100. 합격 기준(잠정): 85점 이상이면서 누락·추가 발화·중대 발음 오류 0건. 자연 속도(1.0배)로 듣는다.</p>
+<nav id="nav"></nav><div id="main"></div>
+<h2>화자 일관성(Voice별, 0~10)</h2><div id="cons"></div>
+<h2>결과</h2>
+<div class="row"><button id="exp">JSON 내보내기</button><button id="csv">CSV 내보내기</button><button id="reveal">모델명 공개(모든 항목 입력 후)</button><button id="reset">입력 초기화</button></div>
+<div id="result"></div>
+<script>
+const D=/*DATA*/null, KEYB=/*KEY*/null, ST='ttsblind-'+D.seed;
+const CR=[['nat','자연스러움',30],['pron','발음 정확성',25],['emo','감정·대사',20],['pace','호흡·속도',15]];
+let S=JSON.parse(localStorage.getItem(ST)||'{"clips":{},"cons":{},"revealed":false}');
+const save=()=>localStorage.setItem(ST,JSON.stringify(S));
+const rnd=(s=>()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296});
+// 대본별 재생 순서 무작위(브라우저 첫 방문 때 고정)
+if(!S.order){S.order={};for(const sid of Object.keys(D.scripts)){const a=D.clips.filter(c=>c.script===sid).map(c=>c.anon);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}S.order[sid]=a}save()}
+let cur=Object.keys(D.scripts)[0];
+const aliases=[...new Set(D.clips.map(c=>c.alias))].sort();
+function nav(){const n=document.getElementById('nav');n.innerHTML='';for(const sid of Object.keys(D.scripts)){const b=document.createElement('button');b.textContent=sid;if(sid===cur)b.className='on';b.onclick=()=>{cur=sid;render()};n.appendChild(b)}}
+function render(){nav();const m=document.getElementById('main');const has=D.clips.some(c=>c.script===cur);
+ m.innerHTML=`<h2>${cur}</h2><div class="text">${D.scripts[cur]}</div>`;
+ if(!has){m.innerHTML+='<p class="miss">이 대본은 합성된 음성이 없다(원고 미제공).</p>'}
+ else S.order[cur].forEach((id,i)=>{const c=D.clips.find(x=>x.anon===id);const r=S.clips[id]||{};
+  const d=document.createElement('div');d.className='clip'+(CR.every(k=>r[k[0]]!==undefined&&r[k[0]]!=='')?' done':'');
+  d.innerHTML=`<b>음성 ${String.fromCharCode(65+i)}</b> <audio controls preload="none" src="${c.audio}" style="width:100%"></audio>`+
+  CR.map(k=>`<div class="row"><label>${k[1]} (0~${k[2]})</label><input type="number" min="0" max="${k[2]}" step="0.5" data-id="${id}" data-k="${k[0]}" value="${r[k[0]]??''}"></div>`).join('')+
+  `<div class="row"><label>누락·추가 발화</label><input type="number" min="0" step="1" data-id="${id}" data-k="omit" value="${r.omit??''}"> <label>중대 발음 오류</label><input type="number" min="0" step="1" data-id="${id}" data-k="mis" value="${r.mis??''}"></div>`+
+  `<textarea rows="2" placeholder="메모(들린 문제)" data-id="${id}" data-k="memo">${r.memo??''}</textarea>`;
+  m.appendChild(d)});
+ m.querySelectorAll('input,textarea').forEach(e=>e.oninput=()=>{const id=e.dataset.id,k=e.dataset.k;S.clips[id]=S.clips[id]||{};let v=e.value;if(e.type==='number'&&v!==''){const mx=+e.max||1e9;v=Math.min(Math.max(+v,0),mx)}S.clips[id][k]=v;save();const box=e.closest('.clip');box.classList.toggle('done',CR.every(q=>S.clips[id][q[0]]!==undefined&&S.clips[id][q[0]]!==''))});
+ document.getElementById('cons').innerHTML=aliases.map(a=>`<div class="row"><label>${a}</label><input type="number" min="0" max="10" step="0.5" data-a="${a}" value="${S.cons[a]??''}"></div>`).join('');
+ document.querySelectorAll('#cons input').forEach(e=>e.oninput=()=>{S.cons[e.dataset.a]=e.value===''?'':Math.min(Math.max(+e.value,0),10);save()});
+ summary()}
+function complete(){return D.clips.every(c=>{const r=S.clips[c.anon]||{};return CR.every(k=>r[k[0]]!==undefined&&r[k[0]]!==''&&!isNaN(+r[k[0]]))&&r.omit!==undefined&&r.omit!==''&&r.mis!==undefined&&r.mis!==''})&&aliases.every(a=>S.cons[a]!==undefined&&S.cons[a]!=='')}
+function stats(){return aliases.map(a=>{const cl=D.clips.filter(c=>c.alias===a);const n=cl.length;const sums=CR.map(k=>cl.reduce((s,c)=>s+(+((S.clips[c.anon]||{})[k[0]])||0),0)/n);const omit=cl.reduce((s,c)=>s+(+((S.clips[c.anon]||{}).omit)||0),0),mis=cl.reduce((s,c)=>s+(+((S.clips[c.anon]||{}).mis)||0),0);const cons=+S.cons[a]||0;const tot=sums.reduce((x,y)=>x+y,0)+cons;return{a,n,sums,cons,tot,omit,mis}})}
+function summary(){const el=document.getElementById('result');const key=S.revealed?JSON.parse(decodeURIComponent(escape(atob(KEYB)))):null;
+ const done=D.clips.filter(c=>CR.every(k=>((S.clips[c.anon]||{})[k[0]]??'')!=='')).length;
+ let h=`<p>입력 완료 클립 ${done} / ${D.clips.length}${complete()?' (공개 가능)':''}</p><table><tr><th>${S.revealed?'모델':'Voice'}</th><th>클립</th>${CR.map(k=>`<th>${k[1]}</th>`).join('')}<th>일관성</th><th>합계/100</th><th>누락·추가</th><th>중대오류</th></tr>`;
+ for(const r of stats()){h+=`<tr><td>${S.revealed?key[r.a]+' ('+r.a+')':r.a}</td><td>${r.n}</td>${r.sums.map(x=>`<td>${x.toFixed(1)}</td>`).join('')}<td>${r.cons}</td><td>${r.tot.toFixed(1)}</td><td>${r.omit}</td><td>${r.mis}</td></tr>`}
+ el.innerHTML=h+'</table><p style="font-size:13px">클립 평균 기준. 위 합계는 입력 값의 단순 집계이며 합격 판정은 사람이 한다. T06은 원고 미제공으로 미포함.</p>'}
+function dl(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click()}
+function rows(){const key=S.revealed?JSON.parse(decodeURIComponent(escape(atob(KEYB)))):{};return D.clips.map(c=>{const r=S.clips[c.anon]||{};return{script:c.script,voice:c.alias,model:S.revealed?key[c.alias]:'(공개 전)',...Object.fromEntries(CR.map(k=>[k[0],r[k[0]]??''])),omit:r.omit??'',mis:r.mis??'',memo:r.memo??''}})}
+document.getElementById('exp').onclick=()=>dl('tts-eval-result.json',JSON.stringify({seed:D.seed,revealed:S.revealed,rows:rows(),consistency:S.cons,stats:stats()},null,1),'application/json');
+document.getElementById('csv').onclick=()=>{const r=rows();const h=Object.keys(r[0]);dl('tts-eval-result.csv','﻿'+[h.join(',')].concat(r.map(o=>h.map(k=>'"'+String(o[k]).replace(/"/g,'""')+'"').join(','))).join('\n'),'text/csv')};
+document.getElementById('reveal').onclick=()=>{if(!complete()){alert('모든 클립의 4개 항목, 누락·추가, 중대 오류, Voice별 일관성을 입력해야 공개된다.');return}S.revealed=true;save();summary()};
+document.getElementById('reset').onclick=()=>{if(confirm('입력을 모두 지울까?')){localStorage.removeItem(ST);location.reload()}};
+render();
+</script></body></html>

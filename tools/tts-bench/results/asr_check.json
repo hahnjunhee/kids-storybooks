@@ -1,0 +1,155 @@
+{
+ "whisper": "faster-whisper small int8",
+ "rows": [
+  {
+   "model": "chatterbox",
+   "id": "T01",
+   "similarity": 0.967,
+   "asr": " 크리스마스가 하루 앞으로 다가왔어요. 찬밖에는 작은 눈송이가 내려와요."
+  },
+  {
+   "model": "chatterbox",
+   "id": "T02",
+   "similarity": 0.929,
+   "asr": " 루돌프야, 나는 너랑 결을 만들고 싶었어 내가 그냥 가버려서 속상했어"
+  },
+  {
+   "model": "chatterbox",
+   "id": "T03",
+   "similarity": 0.962,
+   "asr": " 사각사각, 톡톡, 그림속 친구들이 종이 밖으로 풀짝 뛰어나왔어요."
+  },
+  {
+   "model": "chatterbox",
+   "id": "T04",
+   "similarity": 0.85,
+   "asr": " 이과는 코 뒤쪽 거중이를 연결하는 작은 통로예요."
+  },
+  {
+   "model": "chatterbox",
+   "id": "T05",
+   "similarity": 0.778,
+   "asr": " 물은 섭시 누르도에서 얼고 표준 대기압에서는 배에 또 해서 끓어요."
+  },
+  {
+   "model": "melo",
+   "id": "T01",
+   "similarity": 1.0,
+   "asr": " 크리스마스가 하루 앞으로 다가왔어요. 창밖에는 작은 눈송이가 내려와요."
+  },
+  {
+   "model": "melo",
+   "id": "T02",
+   "similarity": 0.964,
+   "asr": " 루돌프야, 나는 너랑 별을 만들고 싶었어. 내가 그냥 가버려서 속상했어."
+  },
+  {
+   "model": "melo",
+   "id": "T03",
+   "similarity": 0.923,
+   "asr": " 사각사각, 톡톡, 그림 속 친구들이 종이 밖으로 풀짝 피어나왔어요."
+  },
+  {
+   "model": "melo",
+   "id": "T04",
+   "similarity": 0.8,
+   "asr": " 이거는 코피 쪽과 중위를 연결하는 작은 통로예요."
+  },
+  {
+   "model": "melo",
+   "id": "T05",
+   "similarity": 0.926,
+   "asr": " 물은 섭시 0도에서 얼고, 표준 대기압에서는 100도에서 끌어요."
+  },
+  {
+   "model": "qwen06",
+   "id": "T01",
+   "similarity": 1.0,
+   "asr": " 크리스마스가 하루 앞으로 다가왔어요. 창밖에는 작은 눈송이가 내려와요."
+  },
+  {
+   "model": "qwen06",
+   "id": "T02",
+   "similarity": 0.964,
+   "asr": " 루돌프야. 나는 너랑 별을 만들고 싶었어. 네가 그냥 가보려서 속상했어."
+  },
+  {
+   "model": "qwen06",
+   "id": "T03",
+   "similarity": 0.824,
+   "asr": " 사각사각 톡톡! 그림속 친구들이 종이 밖으로 풀짝 띄워놨어요."
+  },
+  {
+   "model": "qwen06",
+   "id": "T04",
+   "similarity": 0.85,
+   "asr": " 이과는 코 뒤쪽과 중위를 연결하는 작은 통로예요."
+  },
+  {
+   "model": "qwen06",
+   "id": "T05",
+   "similarity": 0.889,
+   "asr": " 물은 섭시 0도에서 열고 표준 대기압에서는 100도에서 끌어요."
+  },
+  {
+   "model": "qwen17",
+   "id": "T01",
+   "similarity": 1.0,
+   "asr": " 크리스마스가 하루 앞으로 다가왔어요 창밖에는 작은 눈송이가 내려와요"
+  },
+  {
+   "model": "qwen17",
+   "id": "T02",
+   "similarity": 0.964,
+   "asr": " 루돌프야. 나는 너랑 별을 만들고 싶었어. 니가 그냥 가버려서 속상했어."
+  },
+  {
+   "model": "qwen17",
+   "id": "T03",
+   "similarity": 0.941,
+   "asr": " 사각사각, 톡톡, 그림 속 친구들이 종이 밖으로 폴짝 뛰어놨어요."
+  },
+  {
+   "model": "qwen17",
+   "id": "T04",
+   "similarity": 0.85,
+   "asr": " 이과는 코 뒤쪽과 중위를 연결하는 작은 통로예요."
+  },
+  {
+   "model": "qwen17",
+   "id": "T05",
+   "similarity": 0.926,
+   "asr": " 물은 섭시 0도에서 얼고 표준 대기압에서는 100도에서 끌어요."
+  },
+  {
+   "model": "supertonic",
+   "id": "T01",
+   "similarity": 1.0,
+   "asr": " 크리스마스가 하루 앞으로 다가왔어요. 창밖에는 작은 눈송이가 내려와요."
+  },
+  {
+   "model": "supertonic",
+   "id": "T02",
+   "similarity": 1.0,
+   "asr": " 루돌프야, 나는 너랑 별을 만들고 싶었어. 네가 그냥 가버려서 속상했어."
+  },
+  {
+   "model": "supertonic",
+   "id": "T03",
+   "similarity": 1.0,
+   "asr": " 사각사각, 톡톡, 그림 속 친구들이 종이 밖으로 폴짝 뛰어나왔어요."
+  },
+  {
+   "model": "supertonic",
+   "id": "T04",
+   "similarity": 0.85,
+   "asr": " 이과는 코 뒤쪽과 중위를 연결하는 작은 통로예요."
+  },
+  {
+   "model": "supertonic",
+   "id": "T05",
+   "similarity": 0.808,
+   "asr": " 물은 섭시 염도에서 얼고 표준 대기압에서는 백도에서 끌어요."
+  }
+ ]
+}

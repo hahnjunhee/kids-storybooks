@@ -1,0 +1,84 @@
+{
+ "model": "chatterbox",
+ "label": "Chatterbox Multilingual ko",
+ "repo": "ResembleAI/chatterbox",
+ "python": "3.12.3",
+ "packages": {
+  "chatterbox-tts": "0.1.7",
+  "torch": "2.6.0",
+  "transformers": "5.2.0"
+ },
+ "cpu_threads": 4,
+ "device": "cpu",
+ "seed": 1234,
+ "items": [
+  {
+   "id": "T01",
+   "status": "ok",
+   "file": "raw/chatterbox/T01.wav",
+   "chars": 39,
+   "sample_rate": 24000,
+   "audio_sec": 4.36,
+   "synth_sec": 29.96,
+   "rtf": 6.87,
+   "rss_mb_peak": 7264.3,
+   "sha256": "70bc5c76c5224652df2951021d0abab7576fb01ebf487a1d73e5083c8c090999"
+  },
+  {
+   "id": "T02",
+   "status": "ok",
+   "file": "raw/chatterbox/T02.wav",
+   "chars": 41,
+   "sample_rate": 24000,
+   "audio_sec": 4.56,
+   "synth_sec": 17.66,
+   "rtf": 3.87,
+   "rss_mb_peak": 7264.3,
+   "sha256": "f11c774af28201863a94ecd87933bf47a2336909768ac01cb4796b3dcb3a6895"
+  },
+  {
+   "id": "T03",
+   "status": "ok",
+   "file": "raw/chatterbox/T03.wav",
+   "chars": 37,
+   "sample_rate": 24000,
+   "audio_sec": 4.76,
+   "synth_sec": 19.67,
+   "rtf": 4.13,
+   "rss_mb_peak": 7264.3,
+   "sha256": "94456330a7399fc1bc088ae73ed4cb930f3b50e36d6e882e0fdba5b1532d8c6c"
+  },
+  {
+   "id": "T04",
+   "status": "ok",
+   "file": "raw/chatterbox/T04.wav",
+   "chars": 27,
+   "sample_rate": 24000,
+   "audio_sec": 4.08,
+   "synth_sec": 15.67,
+   "rtf": 3.84,
+   "rss_mb_peak": 7264.3,
+   "sha256": "f2fbd13a00c6edcf84db01cd510cd70617e2e248e55eecc178556ce4f04a2cda"
+  },
+  {
+   "id": "T05",
+   "status": "ok",
+   "file": "raw/chatterbox/T05.wav",
+   "chars": 36,
+   "sample_rate": 24000,
+   "audio_sec": 5.48,
+   "synth_sec": 20.27,
+   "rtf": 3.7,
+   "rss_mb_peak": 7264.3,
+   "sha256": "ef5e439a9a76eb24f973aa48ecbae6fcf499829dab36a636bf716071b83a8286"
+  },
+  {
+   "id": "T06",
+   "status": "skipped",
+   "reason": "texts/T06.txt 없음(원고 미제공). 대체 대본을 쓰지 않음"
+  }
+ ],
+ "load_sec": 41.23,
+ "rss_mb_after_load": 7264.3,
+ "total_sec": 144.47
+}
