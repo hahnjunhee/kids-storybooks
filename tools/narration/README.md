@@ -27,7 +27,7 @@
 - 책 HTML에는 `<!--narration:style:begin-->…end-->`, `<!--narration:begin-->…<!--narration:end-->` 두 블록만 추가된다. 블록을 지우면 원본과 바이트 단위로 같다.
 
 ## 작품 상태와 검수 상태 (`review_status`)
-작품 상태: **읽기 전용**(`none`, 사용자 승인하에 출시 가능) → **낭독 시범**(`pilot_unlistened`) → **낭독 완료**(`approved`). 읽기 전용 작품은 낭독이 준비되면 그 작품만 업데이트한다.
+작품 상태: **읽기 전용**(`none`, 신규 작품의 최초 출시 상태이며 별도 승인 불필요) → **낭독 시범**(`pilot_unlistened`) → **낭독 완료**(`approved`). 신규 작품은 읽기 전용으로 공개와 실제 URL 검증을 마친 뒤 별도 브랜치/PR에서 낭독을 추가하고, 그 작품만 업데이트한다(가이드라인 v3.2).
 - `unreviewed`: 합성 직후. 배포 금지.
 - `pilot_unlistened`: 자동 검증 통과, 전 장면 청취 전. `verify.py --allow-pilot`일 때만 시범 배포 허용.
 - `approved`: 사용자가 전 장면을 듣고 승인. 일반 적용 가능. 전 장면 청취 기록을 `docs/reviews/narration-<slug>-<날짜>.md`에 남긴다(전기뱀장어 승인 기록 참고).
@@ -54,8 +54,8 @@ bash tools/narration/tests/run-tests.sh origin/main
 ## 신규 작품 절차 (템플릿 규약을 따르는 책)
 1. `templates/storybook.html`을 복사해 `books/<slug>.html`을 만들고 장면·본문·삽화를 채운다. 규약: `main > section#scene0, scene1, …`, 표지 `h1`, 나머지 `h2` + `.story p`, 발견 노트는 `section.activity`.
 2. 어댑터 생성: `python tools/narration/make_adapter.py --html books/<slug>.html --book-id <slug> --out tools/narration/adapters/<slug>.json` (경고가 나온 숫자·영문 문장은 어댑터의 `pronunciation`에 치환을 추가하고 `pronunciation_review`는 사람이 들은 뒤 `reviewed`로). 본문을 고친 뒤 다시 만들 때는 같은 명령에 `--update`.
-3. 음성이 아직 없으면 `build.py --modes-only --html books/<slug>.html`로 읽기 방식만 삽입한다(템플릿에는 이미 들어 있음).
-4. 낭독 포함 출시: 위 "실행 순서"(합성 → 삽입 → 검증 → 브라우저 시험)를 따르고 전 장면을 들어 `review_status`를 `approved`로 올린다. 신규 작품은 `verify.py ... --max-html-bytes 500000`으로 용량 목표(플레이어 포함, MP3 제외)를 확인하고, 초과가 불가피하면 어댑터 `size_exception`에 사유를 적고 사용자 승인을 받는다.
+3. 신규 작품은 먼저 `build.py --modes-only --html books/<slug>.html`로 읽기 방식만 삽입해 읽기 전용으로 최초 출시한다(템플릿에는 이미 들어 있음). 공개 URL과 기본 열람 검증 전에는 합성을 시작하지 않는다.
+4. 후속 낭독 추가(최초 공개 이후 별도 PR): 위 "실행 순서"(합성 → 삽입 → 검증 → 브라우저 시험)를 따르고 전 장면을 들어 `review_status`를 `approved`로 올린다. 신규 작품은 `verify.py ... --max-html-bytes 500000`으로 용량 목표(플레이어 포함, MP3 제외)를 확인하고, 초과가 불가피하면 어댑터 `size_exception`에 사유를 적고 사용자 승인을 받는다.
 5. 템플릿에는 플레이어가 삽입돼 있다. `player.js`를 고치면 `build.py --modes-only --html templates/storybook.html --book-id template`로 다시 삽입하고 `verify.py --modes-only templates/storybook.html`로 확인한다.
 
 ## 적용 현황 (기존 8권)

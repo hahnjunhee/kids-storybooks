@@ -14,7 +14,7 @@ GitHub Pages 기반 공개 정적 그림책 도서관입니다. 모바일에서 
 - `books/korean-electric-eel-storybook.html` — 《찌릿찌릿! 전기뱀장어의 비밀》 (v1.0.1)
 
 ## 제작·운영 기준
-- [그림책 제작 가이드라인 v3.1.3](docs/STORYBOOK_GUIDELINES.md) — 원작 보존, 별칭·개인정보, 캐릭터 일관성, HTML, 낭독(듣기), 압축, 품질 검증, 게시
+- [그림책 제작 가이드라인 v3.2](docs/STORYBOOK_GUIDELINES.md) — 원작 보존, 별칭·개인정보, 캐릭터 일관성, HTML, 낭독(듣기), 압축, 품질 검증, 게시
 - [이미지 스타일 가이드 v2.4](docs/ILLUSTRATION_STYLE_GUIDE_V2.3.md) — 삽화 유형·품질 기준
 - [도서관 운영 가이드](docs/BOOK_LIBRARY_OPERATIONS.md) — 새 책 등록, 공개 경로, 배포 확인
 
