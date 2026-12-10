@@ -157,5 +157,21 @@
     ],
     "info": "12장면 · 낭독 시범",
     "publishedAt": "2026-12-09"
+  },
+  {
+    "id": "christmas-rua",
+    "title": "루아와 세상에 하나뿐인 크리스마스",
+    "desc": "내가 그린 친구들이 살아나는 밤, 루아가 친구들과 함께 세상에 하나뿐인 크리스마스트리를 만들어요.",
+    "series": "루아의 크리스마스",
+    "no": 1,
+    "cover": "assets/cover-christmas-rua.webp",
+    "alt": "크리스마스트리 앞에서 환하게 웃는 루아와 그림 속 친구들",
+    "href": "books/christmas-rua.html",
+    "tags": [
+      "friendship",
+      "feelings"
+    ],
+    "info": "12장면",
+    "publishedAt": "2026-12-10"
   }
 ]
