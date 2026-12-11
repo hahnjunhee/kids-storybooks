@@ -79,7 +79,20 @@
   pager.innerHTML = '<button type="button" data-p="-1">◀ 이전 페이지</button><span class="nar-count" aria-live="polite"></span><button type="button" data-p="1">다음 페이지 ▶</button>';
   container.parentNode.insertBefore(pager, container.nextSibling);
 
-  function setBarHeight() { d.documentElement.style.setProperty('--nar-h', (bar.offsetHeight + 8) + 'px'); }
+  var reading = null;
+  if (d.documentElement.getAttribute('data-editorial') === 'dl003') {
+    reading = d.createElement('div');
+    reading.className = 'nar-reading';
+    reading.appendChild(bar.querySelector('.nar-play'));
+    reading.appendChild(bar.querySelector('.nar-ai'));
+    reading.appendChild(bar.querySelector('.nar-panel'));
+    bar.appendChild(reading);
+    if (window.ResizeObserver) new ResizeObserver(setBarHeight).observe(reading);
+  }
+  function setBarHeight() {
+    d.documentElement.style.setProperty('--nar-h', (bar.offsetHeight + 8) + 'px');
+    if (reading) d.documentElement.style.setProperty('--nar-reading-h', reading.offsetHeight + 'px');
+  }
 
   /* =====================================================================
    * 1) 기본 열람 모듈 — 항상 동작
@@ -198,7 +211,31 @@
     function say(t) { $status.textContent = t; }
     function prevOk(i) { for (var k = i - 1; k >= 0; k--) if (scenes[k].ok) return k; return -1; }
     function nextOk(i) { for (var k = i + 1; k < scenes.length; k++) if (scenes[k].ok) return k; return -1; }
+    var editorial = d.documentElement.getAttribute('data-editorial') === 'dl003';
+    var highlighted = null;
+    function clearHighlight() {
+      if (highlighted) highlighted.classList.remove('nar-highlight');
+      highlighted = null;
+    }
+    function updateHighlight() {
+      clearHighlight();
+      if (!editorial || cur < 0 || loaded !== cur || !['playing','paused'].includes(state)) return;
+      var s = scenes[cur], nodes = [], times = s.paragraph_start_seconds;
+      if (s.heading_selector) { var h = s.el.querySelector(s.heading_selector); if (h && h.textContent.trim()) nodes.push(h); }
+      (s.paragraph_selectors || []).forEach(function(sel) {
+        [].forEach.call(s.el.querySelectorAll(sel), function(p) { if (p.textContent.trim()) nodes.push(p); });
+      });
+      if (!Array.isArray(times) || times.length !== nodes.length || !times.length ||
+          !times.every(function(t,i){return typeof t === 'number' && Number.isFinite(t) && t >= 0 && t < s.duration && (!i || t > times[i-1]);})) return;
+      var i = -1;
+      times.forEach(function(t,k){if(t <= au.currentTime) i=k;});
+      if(i >= 0) { highlighted=nodes[i]; highlighted.classList.add('nar-highlight'); }
+    }
+    au.addEventListener('timeupdate', g(updateHighlight));
+    au.addEventListener('seeked', g(updateHighlight));
+    au.addEventListener('emptied', clearHighlight);
     function updateUI() {
+      updateHighlight();
       $play.textContent = state === 'playing' ? '⏸ 멈춤' : (state === 'paused' ? '▶ 이어서' : '🔊 듣기');
       $play.setAttribute('aria-label', state === 'playing' ? '낭독 멈춤' : (state === 'paused' ? '낭독 이어서 듣기' : '낭독 듣기'));
       $panel.hidden = !started;
@@ -364,7 +401,7 @@
         return handled;
       },
       userPage: onUserPage,
-      stop: function () { token++; try { au.pause(); } catch (e) {} }
+      stop: function () { token++; clearHighlight(); try { au.pause(); } catch (e) {} }
     };
     bar.setAttribute('data-narration', 'on');
     updateUI();

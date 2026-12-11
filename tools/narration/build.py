@@ -64,7 +64,7 @@ def embedded_manifest(side):
     return m
 
 
-def inject(html_path, man):
+def inject(html_path, man, editorial=False):
     """manifest를 만들어 style/script 블록을 책 HTML에 넣는다(기존 블록은 먼저 지운다)."""
     mjson = json.dumps(man, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     js = minify_js()
@@ -73,6 +73,8 @@ def inject(html_path, man):
     css = minify_css()
     raw = open(html_path, encoding="utf8").read()
     base = strip_blocks(raw)
+    if editorial and 'data-editorial="dl003"' not in base:
+        raise SystemExit("DL-003 requires explicit data-editorial attribute on html")
     if base.lower().count("</head>") != 1 or base.lower().count("</body>") != 1:
         raise SystemExit("</head> 또는 </body>가 정확히 1개가 아님: 이 책은 어댑터/삽입 규칙을 따로 확정해야 함")
     h = base.lower().index("</head>")
@@ -90,6 +92,7 @@ def inject(html_path, man):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--editorial", action="store_true", help="Validate explicit DL-003 opt-in")
     ap.add_argument("--adapter", help="낭독 포함 빌드: 책 어댑터 JSON")
     ap.add_argument("--review-status", choices=REVIEW, default=None)
     ap.add_argument("--modes-only", action="store_true", help="음성 없이 읽기 방식(세로/페이지)만 삽입(템플릿·음성 준비 전 책)")
@@ -104,7 +107,7 @@ def main():
         man = {"schema_version": common.SCHEMA_VERSION, "player_version": common.PLAYER_VERSION,
                "book_id": a.book_id or os.path.splitext(os.path.basename(a.html))[0], "review_status": "none",
                "hash_len": HASH_LEN, "container": a.container, "sections": a.sections, "scenes": []}
-        inject(a.html, man)
+        inject(a.html, man, a.editorial)
         return
     if not a.adapter:
         raise SystemExit("--adapter 또는 --modes-only가 필요함")
@@ -118,7 +121,7 @@ def main():
     json.dump(side, open(side_path, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     man = embedded_manifest(side)
     man["container"], man["sections"] = ad["container"], ad["sections"]
-    inject(ad["html"], man)
+    inject(ad["html"], man, a.editorial)
 
 
 if __name__ == "__main__":
