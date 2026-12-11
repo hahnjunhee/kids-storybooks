@@ -79,7 +79,20 @@
   pager.innerHTML = '<button type="button" data-p="-1">◀ 이전 페이지</button><span class="nar-count" aria-live="polite"></span><button type="button" data-p="1">다음 페이지 ▶</button>';
   container.parentNode.insertBefore(pager, container.nextSibling);
 
-  function setBarHeight() { d.documentElement.style.setProperty('--nar-h', (bar.offsetHeight + 8) + 'px'); }
+  var reading = null;
+  if (d.documentElement.getAttribute('data-editorial') === 'dl003') {
+    reading = d.createElement('div');
+    reading.className = 'nar-reading';
+    reading.appendChild(bar.querySelector('.nar-play'));
+    reading.appendChild(bar.querySelector('.nar-ai'));
+    reading.appendChild(bar.querySelector('.nar-panel'));
+    bar.appendChild(reading);
+    if (window.ResizeObserver) new ResizeObserver(setBarHeight).observe(reading);
+  }
+  function setBarHeight() {
+    d.documentElement.style.setProperty('--nar-h', (bar.offsetHeight + 8) + 'px');
+    if (reading) d.documentElement.style.setProperty('--nar-reading-h', reading.offsetHeight + 'px');
+  }
 
   /* =====================================================================
    * 1) 기본 열람 모듈 — 항상 동작
