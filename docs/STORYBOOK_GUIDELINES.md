@@ -211,3 +211,6 @@ Master는 모든 실제 파일을 확보해 전체 콘택트 시트로 그룹 �
 
 ### 레퍼런스 전달 및 프롬프트 간소화 (2026-12-11)
 Master는 그룹명과 복사 가능한 자기완결형 프롬프트만 간결하게 제공한다. 공개 스타일 참조는 폴더 링크 대신 직접 이미지 URL을 포함한다. 예: https://hahnjunhee.github.io/kids-storybooks/references/yeongheung-life/source/scene-04.webp (야외), scene-08.webp (발견), scene-12.webp (감정; 동일 경로). Worker는 URL에서 실제 이미지 열람 및 생성 참조 가능 여부를 확인한다. 실패 시 raw.githubusercontent.com의 동일 경로 또는 GitHub 연결의 원본 파일 확보 후 실제 첨부를 사용한다. URL·파일명·텍스트 설명만으로 시각 참조 완료를 선언하지 않는다. 비공개 캐릭터 마스터는 공개하지 않고 승인 원본을 실제 첨부한다. 핵심 참조 미확보 시 해당 그룹만 pending으로 유지하고 독립 그룹은 진행한다. 생성 전 접근 실패는 생성 시도에 포함하지 않는다. 직접 URL의 접근 가능성은 환경별 검증 사항이다.
+
+### 비공개 프로젝트 공통 참조 운영
+Master와 Worker는 동일한 비공개 ChatGPT 그림책 프로젝트 내에서 운영한다. 승인 캐릭터 원본은 프로젝트 공통 파일로 등록하고 프롬프트에 실제 등록 파일명을 명시한다. 권장 표준명 LUA_CHARACTER_MASTER.png, DAD_CHARACTER_MASTER.png (통합 승인 시트라면 FAMILY_CHARACTER_MASTER.png 하나로 대체). 미등록 파일을 등록된 것으로 가정하지 않는다. 공개 스타일 URL은 전체 주소로 각각 기재한다. 프로젝트 파일을 실제 이미지 생성 참조로 전달할 수 없는 환경에서는 해당 파일을 채팅에 첨부한다. Master는 프롬프트 본문을 반복 설명하지 않고 복사용 블록 또는 파일로 제공한다.
