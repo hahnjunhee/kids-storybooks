@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림책 열람 템플릿</title>
+<html lang="ko" data-editorial="dl003"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림책 열람 템플릿</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#eaf1e6;color:#243c30;font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}header{max-width:1100px;margin:auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:800;color:#38634b;text-decoration:none}.tools{display:flex;gap:8px;flex-wrap:wrap}button{cursor:pointer;background:white;border:1px solid #b8cdb9;border-radius:20px;padding:9px 14px;font:inherit;font-weight:700;color:#285e48}.intro,.ending{text-align:center;padding:12px 16px 28px;color:#52755b;font-size:14px}main{max-width:1100px;margin:auto;padding:0 16px}.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;background:#fffdf5;border-radius:22px;overflow:hidden;margin:0 0 28px;box-shadow:0 12px 30px #355d5b1b}.illustration{background:#e3ebd8}.illustration img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}.copy,.activity{padding:clamp(24px,4vw,48px);min-width:0}.eyebrow{font-size:14px;color:#52755b;font-weight:800;display:flex;justify-content:space-between;gap:8px}h1,h2{font-size:clamp(26px,3.3vw,40px);line-height:1.35;word-break:keep-all;margin:16px 0 20px}.story{font-size:calc(19px * var(--scale,1));line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}.story p{margin:.5em 0}.activity{background:#fffdf5;border-radius:22px;margin-bottom:28px}.ending a{color:inherit}@media(max-width:720px){header{padding:12px}.brand{font-size:13px}.tools button{font-size:12px;padding:8px 10px}main{padding:0}.spread{display:block;border-radius:0;margin-bottom:14px}.copy{padding:26px 24px 34px}.activity{border-radius:0;padding:26px 24px}}@media print{header,.intro,.ending{display:none}body{background:white}main{max-width:none;padding:0}.spread{display:grid;grid-template-columns:1fr 1fr;box-shadow:none;border-radius:0;margin:0;break-after:page;break-inside:avoid}.copy{padding:8mm}.activity{break-inside:avoid}.story{font-size:14pt}h1,h2{font-size:23pt}@page{size:A4 landscape;margin:8mm}}</style><!--narration:style:begin--><style>/* 낭독 플레이어 + 읽기 방식 UI. 색은 CSS 변수로 책마다 바꿀 수 있다(--nar-bg, --nar-ink, --nar-line, --nar-accent). */
 .nar-bar{position:sticky;top:0;z-index:60;background:var(--nar-bg,#eef4ea);border-bottom:1px solid var(--nar-line,#b8cdb9);padding:6px 10px;font:14px/1.4 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--nar-ink,#243c30)}
 .nar-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
@@ -23,6 +23,19 @@
 
 /* Compact reader toolbar */
 .nar-main{gap:4px;flex-wrap:nowrap}.nar-main .nar-modes{margin-left:auto;gap:2px}.nar-main button{padding:0 7px;white-space:nowrap}.nar-home{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:inherit;text-decoration:none;font-size:23px}.nar-settings{margin-top:4px}.nar-main .nar-ai{font-size:10px}@media(max-width:420px){.nar-main .nar-ai{display:none}.nar-bar[data-narration=on] .nar-panel:not([hidden])::before{content:"AI 음성";font-size:11px}.nar-main .nar-play{font-size:13px}}@media(max-width:320px){.nar-main{flex-wrap:wrap}}
+
+/* DL-003: opt-in editorial style; legacy books remain unchanged. */
+html[data-editorial="dl003"]{--nar-bg:#fffaf1;--nar-ink:#403b32;--nar-line:#d8dfe6;--nar-accent:#587ca5}
+html[data-editorial="dl003"] body{background:#fffaf1;color:#403b32;font-family:"NanumSquareRound","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+html[data-editorial="dl003"] .spread,html[data-editorial="dl003"] .activity{background:#fffaf1;border-radius:6px;box-shadow:none}
+html[data-editorial="dl003"] .copy,html[data-editorial="dl003"] .activity{padding:24px}
+html[data-editorial="dl003"] .story{font-size:20px;line-height:1.8}
+html[data-editorial="dl003"] .eyebrow{color:#45678e}
+html[data-editorial="dl003"] .illustration img{aspect-ratio:4/3;object-fit:contain}
+html[data-editorial="dl003"] .nar-bar button,html[data-editorial="dl003"] .nar-pager button{border-radius:6px}
+html[data-editorial="dl003"] .nar-highlight{background:#f5e4ac;box-decoration-break:clone}
+@media(max-width:720px){html[data-editorial="dl003"] .spread{border-radius:0}}
+@media print{html[data-editorial="dl003"] .nar-highlight{background:transparent}html[data-editorial="dl003"] .story{font-size:14pt}}
 </style><!--narration:style:end--></head><body>
 
 <div class="intro">아래로 스크롤하며 천천히 읽어 주세요 · 3개의 이야기 장면</div>
@@ -237,7 +250,31 @@
     function say(t) { $status.textContent = t; }
     function prevOk(i) { for (var k = i - 1; k >= 0; k--) if (scenes[k].ok) return k; return -1; }
     function nextOk(i) { for (var k = i + 1; k < scenes.length; k++) if (scenes[k].ok) return k; return -1; }
+    var editorial = d.documentElement.getAttribute('data-editorial') === 'dl003';
+    var highlighted = null;
+    function clearHighlight() {
+      if (highlighted) highlighted.classList.remove('nar-highlight');
+      highlighted = null;
+    }
+    function updateHighlight() {
+      clearHighlight();
+      if (!editorial || cur < 0 || loaded !== cur || !['playing','paused'].includes(state)) return;
+      var s = scenes[cur], nodes = [], times = s.paragraph_start_seconds;
+      if (s.heading_selector) { var h = s.el.querySelector(s.heading_selector); if (h && h.textContent.trim()) nodes.push(h); }
+      (s.paragraph_selectors || []).forEach(function(sel) {
+        [].forEach.call(s.el.querySelectorAll(sel), function(p) { if (p.textContent.trim()) nodes.push(p); });
+      });
+      if (!Array.isArray(times) || times.length !== nodes.length || !times.length ||
+          !times.every(function(t,i){return typeof t === 'number' && Number.isFinite(t) && t >= 0 && t < s.duration && (!i || t > times[i-1]);})) return;
+      var i = -1;
+      times.forEach(function(t,k){if(t <= au.currentTime) i=k;});
+      if(i >= 0) { highlighted=nodes[i]; highlighted.classList.add('nar-highlight'); }
+    }
+    au.addEventListener('timeupdate', g(updateHighlight));
+    au.addEventListener('seeked', g(updateHighlight));
+    au.addEventListener('emptied', clearHighlight);
     function updateUI() {
+      updateHighlight();
       $play.textContent = state === 'playing' ? '⏸ 멈춤' : (state === 'paused' ? '▶ 이어서' : '🔊 듣기');
       $play.setAttribute('aria-label', state === 'playing' ? '낭독 멈춤' : (state === 'paused' ? '낭독 이어서 듣기' : '낭독 듣기'));
       $panel.hidden = !started;
@@ -403,7 +440,7 @@
         return handled;
       },
       userPage: onUserPage,
-      stop: function () { token++; try { au.pause(); } catch (e) {} }
+      stop: function () { token++; clearHighlight(); try { au.pause(); } catch (e) {} }
     };
     bar.setAttribute('data-narration', 'on');
     updateUI();
