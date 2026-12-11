@@ -36,6 +36,15 @@ html[data-editorial="dl003"] .nar-bar button,html[data-editorial="dl003"] .nar-p
 html[data-editorial="dl003"] .nar-highlight{background:#f5e4ac;box-decoration-break:clone}
 @media(max-width:720px){html[data-editorial="dl003"] .spread{border-radius:0}}
 @media print{html[data-editorial="dl003"] .nar-highlight{background:transparent}html[data-editorial="dl003"] .story{font-size:14pt}}
+
+@media screen {
+html[data-editorial="dl003"] .nar-reading{position:fixed;bottom:0;left:0;right:0;z-index:61;background:var(--nar-bg);border-top:1px solid var(--nar-line);padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-height:45vh;overflow:auto}
+html[data-editorial="dl003"] .nar-reading .nar-panel{flex-basis:100%}
+html[data-editorial="dl003"] .nar-bar[data-narration=off] .nar-reading{display:none}
+html[data-editorial="dl003"] body{padding-bottom:var(--nar-reading-h,0px)}
+html[data-editorial="dl003"] .nar-pager{bottom:var(--nar-reading-h,0px)}
+html[data-editorial="dl003"] .nar-reading .nar-ai{display:inline}
+}
 </style><!--narration:style:end--></head><body>
 
 <div class="intro">아래로 스크롤하며 천천히 읽어 주세요 · 3개의 이야기 장면</div>
@@ -131,7 +140,20 @@ html[data-editorial="dl003"] .nar-highlight{background:#f5e4ac;box-decoration-br
   pager.innerHTML = '<button type="button" data-p="-1">◀ 이전 페이지</button><span class="nar-count" aria-live="polite"></span><button type="button" data-p="1">다음 페이지 ▶</button>';
   container.parentNode.insertBefore(pager, container.nextSibling);
 
-  function setBarHeight() { d.documentElement.style.setProperty('--nar-h', (bar.offsetHeight + 8) + 'px'); }
+  var reading = null;
+  if (d.documentElement.getAttribute('data-editorial') === 'dl003') {
+    reading = d.createElement('div');
+    reading.className = 'nar-reading';
+    reading.appendChild(bar.querySelector('.nar-play'));
+    reading.appendChild(bar.querySelector('.nar-ai'));
+    reading.appendChild(bar.querySelector('.nar-panel'));
+    bar.appendChild(reading);
+    if (window.ResizeObserver) new ResizeObserver(setBarHeight).observe(reading);
+  }
+  function setBarHeight() {
+    d.documentElement.style.setProperty('--nar-h', (bar.offsetHeight + 8) + 'px');
+    if (reading) d.documentElement.style.setProperty('--nar-reading-h', reading.offsetHeight + 'px');
+  }
 
   /* =====================================================================
    * 1) 기본 열람 모듈 — 항상 동작
