@@ -34,3 +34,12 @@ html[data-editorial="dl003"] .nar-bar button,html[data-editorial="dl003"] .nar-p
 html[data-editorial="dl003"] .nar-highlight{background:#f5e4ac;box-decoration-break:clone}
 @media(max-width:720px){html[data-editorial="dl003"] .spread{border-radius:0}}
 @media print{html[data-editorial="dl003"] .nar-highlight{background:transparent}html[data-editorial="dl003"] .story{font-size:14pt}}
+
+@media screen {
+html[data-editorial="dl003"] .nar-reading{position:fixed;bottom:0;left:0;right:0;z-index:61;background:var(--nar-bg);border-top:1px solid var(--nar-line);padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-height:45vh;overflow:auto}
+html[data-editorial="dl003"] .nar-reading .nar-panel{flex-basis:100%}
+html[data-editorial="dl003"] .nar-bar[data-narration=off] .nar-reading{display:none}
+html[data-editorial="dl003"] body{padding-bottom:var(--nar-reading-h,0px)}
+html[data-editorial="dl003"] .nar-pager{bottom:var(--nar-reading-h,0px)}
+html[data-editorial="dl003"] .nar-reading .nar-ai{display:inline}
+}
