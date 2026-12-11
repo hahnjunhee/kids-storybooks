@@ -21,3 +21,16 @@
 
 /* Compact reader toolbar */
 .nar-main{gap:4px;flex-wrap:nowrap}.nar-main .nar-modes{margin-left:auto;gap:2px}.nar-main button{padding:0 7px;white-space:nowrap}.nar-home{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:inherit;text-decoration:none;font-size:23px}.nar-settings{margin-top:4px}.nar-main .nar-ai{font-size:10px}@media(max-width:420px){.nar-main .nar-ai{display:none}.nar-bar[data-narration=on] .nar-panel:not([hidden])::before{content:"AI 음성";font-size:11px}.nar-main .nar-play{font-size:13px}}@media(max-width:320px){.nar-main{flex-wrap:wrap}}
+
+/* DL-003: opt-in editorial style; legacy books remain unchanged. */
+html[data-editorial="dl003"]{--nar-bg:#fffaf1;--nar-ink:#403b32;--nar-line:#d8dfe6;--nar-accent:#587ca5}
+html[data-editorial="dl003"] body{background:#fffaf1;color:#403b32;font-family:"NanumSquareRound","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+html[data-editorial="dl003"] .spread,html[data-editorial="dl003"] .activity{background:#fffaf1;border-radius:6px;box-shadow:none}
+html[data-editorial="dl003"] .copy,html[data-editorial="dl003"] .activity{padding:24px}
+html[data-editorial="dl003"] .story{font-size:20px;line-height:1.8}
+html[data-editorial="dl003"] .eyebrow{color:#45678e}
+html[data-editorial="dl003"] .illustration img{aspect-ratio:4/3;object-fit:contain}
+html[data-editorial="dl003"] .nar-bar button,html[data-editorial="dl003"] .nar-pager button{border-radius:6px}
+html[data-editorial="dl003"] .nar-highlight{background:#f5e4ac;box-decoration-break:clone}
+@media(max-width:720px){html[data-editorial="dl003"] .spread{border-radius:0}}
+@media print{html[data-editorial="dl003"] .nar-highlight{background:transparent}html[data-editorial="dl003"] .story{font-size:14pt}}
