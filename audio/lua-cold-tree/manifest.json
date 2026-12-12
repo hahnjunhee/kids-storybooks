@@ -99,14 +99,14 @@
    "duration": 28.578,
    "paragraph_start_seconds": [
     0.0,
-    2.523,
-    17.046,
-    21.334,
-    25.865
+    2.604,
+    16.918,
+    21.229,
+    25.854
    ],
-   "text_hash": "1157ca5781c3544ca6e6f949e5cfd19a118657ce28d40a66d22fa8b969892d39",
-   "synthesis_hash": "69b05336e031de4bf2c0e02567d0661784728384f851484117f0936acdeea042",
-   "audio_hash": "1c21a7f96e3e67a85f442dd86f71f52bb55cd673c16986a8441170ef548690ae"
+   "text_hash": "e445cb4268298344372c12f53427df8930ba352fd6f26792b225101056a918eb",
+   "synthesis_hash": "6ddb7f0d04008cfc0599f62dc55593b158a12c015fdeb35de062b9c65b9da6f7",
+   "audio_hash": "9cd1157d76eb5d06096489f2a1805037b5cbbf2c71e0a068cf7bd9a6b344d612"
   },
   {
    "scene_id": "scene4",
