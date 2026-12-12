@@ -1,0 +1,350 @@
+{
+ "schema_version": 1,
+ "player_version": "1.2.3",
+ "book_id": "lua-cold-tree",
+ "scope": "제목(표지 h1, 장 h2)과 본문 .story p. 제외: 표지 소개 문단, 쪽 번호(.eyebrow), 발견 노트(section.activity), 푸터.",
+ "engine": "MeloTTS",
+ "engine_commit": "2091453",
+ "model_version": "myshell-ai/MeloTTS-Korean@0207e5adfc90129a51b6b03d89be6d84360ed323",
+ "bert_version": "kykim/bert-kor-base@1779cc0982ada0216dd6de0dd4e86fb78201926d",
+ "runtime": {
+  "torch": "2.14.1+cu130",
+  "transformers": "4.27.4"
+ },
+ "speaker": "KR",
+ "settings": {
+  "speed": 1.0,
+  "sdp_ratio": 0.2,
+  "noise_scale": 0.6,
+  "noise_scale_w": 0.8
+ },
+ "postprocess": "A-raw-concat-1",
+ "mp3": {
+  "codec": "libmp3lame",
+  "bitrate": "64k",
+  "channels": 1,
+  "sample_rate": 44100
+ },
+ "pronunciation": [],
+ "review_status": "pilot_unlistened",
+ "scenes": [
+  {
+   "scene_id": "scene0",
+   "selector": "#scene0",
+   "heading_selector": "h1",
+   "paragraph_selectors": [],
+   "audio_url": "../audio/lua-cold-tree/s00.mp3",
+   "audio_file": "s00.mp3",
+   "duration": 2.612,
+   "paragraph_start_seconds": [
+    0.0
+   ],
+   "text_hash": "b6b63e28049a7475d3016748ad0cb4af96f635b40c1d8e3cc3e271a4db5605b4",
+   "synthesis_hash": "756c33941f9116590eee40b619a59470ca75a04577a70f11ca1131517dcd003e",
+   "audio_hash": "b5d1b0c6b423e58fb3a0ae8d1ef71347326706476c315cec62e5c2d871c4c8a1"
+  },
+  {
+   "scene_id": "scene1",
+   "selector": "#scene1",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/lua-cold-tree/s01.mp3",
+   "audio_file": "s01.mp3",
+   "duration": 31.687,
+   "paragraph_start_seconds": [
+    0.0,
+    2.732,
+    15.606,
+    19.569,
+    28.702
+   ],
+   "text_hash": "c4672267f61a96427590b785bec5faefa9133c07c97bf2d92d7b351a64fc0776",
+   "synthesis_hash": "bd80aa2fa104ed38f36f11c45aa8eb84764ef2fedccd196977ea64af1a1eb4ef",
+   "audio_hash": "194f84acc5bf0cde27a2be6d19c42fd27885851290a298cb9bbdf26fde51365a"
+  },
+  {
+   "scene_id": "scene2",
+   "selector": "#scene2",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/lua-cold-tree/s02.mp3",
+   "audio_file": "s02.mp3",
+   "duration": 33.437,
+   "paragraph_start_seconds": [
+    0.0,
+    2.86,
+    9.775,
+    12.959,
+    20.548,
+    22.479,
+    27.115
+   ],
+   "text_hash": "5111e698b430579682b43124b3af49da86e827845655714f66e464491c5138b8",
+   "synthesis_hash": "1bfb475188e3f95f4217124509414a13a824fb680a3c6224d90a5cb7a4d885f8",
+   "audio_hash": "2e8232cdefb6dd1631cbf46524640d1ab12c49a1bc9505758fd843f73909e9cb"
+  },
+  {
+   "scene_id": "scene3",
+   "selector": "#scene3",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/lua-cold-tree/s03.mp3",
+   "audio_file": "s03.mp3",
+   "duration": 28.578,
+   "paragraph_start_seconds": [
+    0.0,
+    2.523,
+    17.046,
+    21.334,
+    25.865
+   ],
+   "text_hash": "1157ca5781c3544ca6e6f949e5cfd19a118657ce28d40a66d22fa8b969892d39",
+   "synthesis_hash": "69b05336e031de4bf2c0e02567d0661784728384f851484117f0936acdeea042",
+   "audio_hash": "1c21a7f96e3e67a85f442dd86f71f52bb55cd673c16986a8441170ef548690ae"
+  },
+  {
+   "scene_id": "scene4",
+   "selector": "#scene4",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/lua-cold-tree/s04.mp3",
+   "audio_file": "s04.mp3",
+   "duration": 27.951,
+   "paragraph_start_seconds": [
+    0.0,
+    2.314,
+    5.638,
+    8.3,
+    19.828,
+    22.351
+   ],
+   "text_hash": "74bb1d975d6b68ea6db0e6e0c209e912cfea9c8d6eaba62bdfc5f5bcfb2e77a7",
+   "synthesis_hash": "07db6e1dfe0d3d3733fcbf55a8faae0e4215ee46ebbd1966227e05375ad8292c",
+   "audio_hash": "fd80978765996d6d8a403a8846b2d85bfb727ae874a131b27c59301fc3a7412e"
+  },
+  {
+   "scene_id": "scene5",
+   "selector": "#scene5",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/lua-cold-tree/s05.mp3",
+   "audio_file": "s05.mp3",
+   "duration": 28.108,
+   "paragraph_start_seconds": [
+    0.0,
+    2.395,
+    5.661,
+    15.908,
+    24.042
+   ],
+   "text_hash": "d0efcc78adcee2b5e468b28d533a489afcdd1ef24905b279aa60f9a03b9caff9",
+   "synthesis_hash": "73c4a79627723c6f6b75dd8fc359df2bce06904f31bd1c6c939d3ade4c14972e",
+   "audio_hash": "b776e0b48089ca48ac780e09784f4f40239ac6c6a0913ab5ebd562971538cbd8"
+  },
+  {
+   "scene_id": "scene6",
+   "selector": "#scene6",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/lua-cold-tree/s06.mp3",
+   "audio_file": "s06.mp3",
+   "duration": 37.355,
+   "paragraph_start_seconds": [
+    0.0,
+    2.302,
+    6.346,
+    19.047,
+    21.976,
+    34.479
+   ],
+   "text_hash": "5ba64a0d005bdad3251bc78a3516b420e754b66a683ed9e5011b7478551d08b0",
+   "synthesis_hash": "4c9aff8f6d28aaa8953f58076fcdfeddf49c590fff5fbf16b5dd7f2439021aca",
+   "audio_hash": "8ec72a421f81f356ca20d1344c6ad003f68e85200976d16f965f2da4a441b1a0"
+  },
+  {
+   "scene_id": "scene7",
+   "selector": "#scene7",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/lua-cold-tree/s07.mp3",
+   "audio_file": "s07.mp3",
+   "duration": 27.69,
+   "paragraph_start_seconds": [
+    0.0,
+    2.233,
+    5.533,
+    9.426,
+    13.145,
+    16.225,
+    19.456,
+    23.396
+   ],
+   "text_hash": "d60a6f3deebeba2e4dc3d27c750ad3d00f2406d3a0daccc04ce56b7155e835b6",
+   "synthesis_hash": "1a4784bb539ef6c6aa1358a0d1f9a292afc3b00271b7d7b867ad7658920cdf9a",
+   "audio_hash": "54603d62285b6a637f429081a1d7bf8d1cf267b29537bd66bfe266e0209bcfb0"
+  },
+  {
+   "scene_id": "scene8",
+   "selector": "#scene8",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/lua-cold-tree/s08.mp3",
+   "audio_file": "s08.mp3",
+   "duration": 26.096,
+   "paragraph_start_seconds": [
+    0.0,
+    2.326,
+    15.223,
+    18.919,
+    22.254
+   ],
+   "text_hash": "c10d216bd3a61c59cbff5de372ccfdb090cb3125aef3a69a8e1bf4bde0477c63",
+   "synthesis_hash": "19ce8d73f74fe137fb40397080ebe6f7a29ed6ffdacbaa2454153d6f0d49fdf2",
+   "audio_hash": "43241df4a8a094b289178953f9a483d46027264f6e645ea4702ef5a058fa61dd"
+  },
+  {
+   "scene_id": "scene9",
+   "selector": "#scene9",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/lua-cold-tree/s09.mp3",
+   "audio_file": "s09.mp3",
+   "duration": 25.861,
+   "paragraph_start_seconds": [
+    0.0,
+    2.198,
+    18.814,
+    21.987
+   ],
+   "text_hash": "7df4b3192a677561f25da8773fbdb08878d5731c596507eb7057208839eead8f",
+   "synthesis_hash": "7c7587babf0d1d6a9df594e78b76354b18d79a193d9778ace19d5490ca64ce80",
+   "audio_hash": "79d56a7b6bb05c055dd2641a4aa651939d25d155e23b74893d4b3d21dfc2e2ff"
+  },
+  {
+   "scene_id": "scene10",
+   "selector": "#scene10",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/lua-cold-tree/s10.mp3",
+   "audio_file": "s10.mp3",
+   "duration": 29.753,
+   "paragraph_start_seconds": [
+    0.0,
+    2.604,
+    13.749,
+    20.304,
+    24.499
+   ],
+   "text_hash": "4600308aaee607d828fa80dff8867d30db2e435a836921a706acdf20cb2cc8f2",
+   "synthesis_hash": "381acab2244e9179e44cc1313c89bab72445dd879b420a3156c0e0d3cd1c11a5",
+   "audio_hash": "04bb68a253b9f3b88d369e77a747f50b9211da36908766d8f6b2415025916010"
+  },
+  {
+   "scene_id": "scene11",
+   "selector": "#scene11",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/lua-cold-tree/s11.mp3",
+   "audio_file": "s11.mp3",
+   "duration": 33.75,
+   "paragraph_start_seconds": [
+    0.0,
+    2.465,
+    8.146,
+    10.97,
+    23.23,
+    30.261
+   ],
+   "text_hash": "eec7ba039f1ec8c5801fae80a38f2d29aeb67ed6a325f79f25bb2d524fd0e897",
+   "synthesis_hash": "b6011f5a84eb001f04c4dd6fd2c6f8301d4e12d4dbeeec645e692c5a520fd52e",
+   "audio_hash": "4e99f50739eededa350dbdc7b327363e1f00d86d959293c2b5f458f8566d07cb"
+  },
+  {
+   "scene_id": "scene12",
+   "selector": "#scene12",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/lua-cold-tree/s12.mp3",
+   "audio_file": "s12.mp3",
+   "duration": 31.451,
+   "paragraph_start_seconds": [
+    0.0,
+    2.593,
+    10.878,
+    14.062,
+    24.878,
+    28.945
+   ],
+   "text_hash": "3f8002c3f232a0ac1b0e31ff53b9d14cad1324b7839356edc030f60724eef014",
+   "synthesis_hash": "c6b3327a8362df56f3ec2976bd9949a2b72b1ba810dae46ba49cc40962229cdb",
+   "audio_hash": "22863daac7404494e674ca50f993ce5d93c4cad4c2f10e73dc14dd20ec60b9d6"
+  },
+  {
+   "scene_id": "scene13",
+   "selector": "#scene13",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/lua-cold-tree/s13.mp3",
+   "audio_file": "s13.mp3",
+   "duration": 26.723,
+   "paragraph_start_seconds": [
+    0.0,
+    2.175,
+    14.445,
+    17.816,
+    21.837
+   ],
+   "text_hash": "7e2597bbc6c3f96370e13774bc490bc36ffa58efe811057bdb57a415a2ed2f3a",
+   "synthesis_hash": "08bb929dee82b7fe4c46a0e5887c84af79437d98a941454571a02ca226bd4207",
+   "audio_hash": "7bda3d80a90141fa972347ea5abbc85b4bb53ac84f42f4a4a7101593ce3e2d6f"
+  },
+  {
+   "scene_id": "scene14",
+   "selector": "#scene14",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/lua-cold-tree/s14.mp3",
+   "audio_file": "s14.mp3",
+   "duration": 32.784,
+   "paragraph_start_seconds": [
+    0.0,
+    2.72,
+    11.075,
+    14.759,
+    23.067,
+    28.133
+   ],
+   "text_hash": "ffe0ead339ae0dec936d0d460b00831c4a226033ed85c3e2467f48e448335fd6",
+   "synthesis_hash": "59604dcc4b1c797b4a2f39e6d06832e18e0fa117e8223fc178bfee57bb5bfd09",
+   "audio_hash": "911eae867f889736315bbea132144771fb0ad6df38db20919e5cab5cf1119f45"
+  }
+ ]
+}
