@@ -173,5 +173,21 @@
     ],
     "info": "12장면",
     "publishedAt": "2026-12-10"
+  },
+  {
+    "id": "lua-cold-tree",
+    "title": "나무야, 춥지 않아?",
+    "desc": "가을 단풍나무와 겨울을 지나며 변화와 아쉬움을 받아들이고 새로운 발견을 만나는 과학 생활동화.",
+    "series": "루아의 작은 발견, 자라는 마음",
+    "no": 1,
+    "cover": "assets/cover-lua-cold-tree.webp",
+    "alt": "가을 단풍나무 아래에서 빨간 잎을 든 루아",
+    "href": "books/lua-cold-tree.html",
+    "tags": [
+      "science",
+      "feelings"
+    ],
+    "info": "14장면 · 낭독",
+    "publishedAt": "2026-12-12"
   }
 ]
