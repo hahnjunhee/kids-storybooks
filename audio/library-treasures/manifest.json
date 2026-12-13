@@ -1,0 +1,355 @@
+{
+ "schema_version": 1,
+ "player_version": "1.2.3",
+ "book_id": "library-treasures",
+ "scope": "제목(표지 h1, 장 h2)과 본문 .story p. 제외: 표지 소개 문단, 쪽 번호(.eyebrow), 발견 노트(section.activity), 푸터.",
+ "engine": "MeloTTS",
+ "engine_commit": "unknown",
+ "model_version": "myshell-ai/MeloTTS-Korean@0207e5adfc90129a51b6b03d89be6d84360ed323",
+ "bert_version": "kykim/bert-kor-base@1779cc0982ada0216dd6de0dd4e86fb78201926d",
+ "runtime": {
+  "torch": "2.5.1+cpu",
+  "transformers": "4.27.4"
+ },
+ "speaker": "KR",
+ "settings": {
+  "speed": 1.0,
+  "sdp_ratio": 0.2,
+  "noise_scale": 0.6,
+  "noise_scale_w": 0.8
+ },
+ "postprocess": "A-raw-concat-1",
+ "mp3": {
+  "codec": "libmp3lame",
+  "bitrate": "64k",
+  "channels": 1,
+  "sample_rate": 44100
+ },
+ "pronunciation": [],
+ "review_status": "pilot_unlistened",
+ "scenes": [
+  {
+   "scene_id": "scene0",
+   "selector": "#scene0",
+   "heading_selector": "h1",
+   "paragraph_selectors": [],
+   "audio_url": "../audio/library-treasures/s00.mp3",
+   "audio_file": "s00.mp3",
+   "duration": 2.847,
+   "paragraph_start_seconds": [
+    0.0
+   ],
+   "text_hash": "fd22fd2401fe40321026a532bb51d812f3b09ce23eb18ce6d100c6e8aa549705",
+   "synthesis_hash": "099f428d5a33399ce0c5bc73bb6d16a470cfc07307501fd0a3535a14992dfd8b",
+   "audio_hash": "db631b019842393c95a31edc7bdc2087b7a6b635ee66246b25a31544af10c11d"
+  },
+  {
+   "scene_id": "scene1",
+   "selector": "#scene1",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/library-treasures/s01.mp3",
+   "audio_file": "s01.mp3",
+   "duration": 35.709,
+   "paragraph_start_seconds": [
+    0.0,
+    2.732,
+    6.091,
+    11.029,
+    15.908,
+    20.614,
+    25.122,
+    28.806,
+    32.745
+   ],
+   "text_hash": "80ebc2e4b8a093d932ba72ff163db573ebae16b9c77dc4c0b8368fff9aa7731a",
+   "synthesis_hash": "2542834a2b08e58c2ac14bd394bacc6553a3876b8f9895452be14e3503420029",
+   "audio_hash": "fba200fe58a3d0781d018c38a22e1f572df6a1d16134ccf21dfe3e4038bc2d9c"
+  },
+  {
+   "scene_id": "scene2",
+   "selector": "#scene2",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/library-treasures/s02.mp3",
+   "audio_file": "s02.mp3",
+   "duration": 33.384,
+   "paragraph_start_seconds": [
+    0.0,
+    2.326,
+    6.114,
+    10.018,
+    12.379,
+    14.461,
+    17.552,
+    20.923,
+    24.967,
+    29.103
+   ],
+   "text_hash": "7cf67ef47fc6e373c9153615f61c82ef44bbff3f1848ef07c0887e339cd7f9c7",
+   "synthesis_hash": "1cfb4ab31a9a534d26682dfb9cc4cf55daba2b64c4e7e716b7ebc52e7aaf5a67",
+   "audio_hash": "7a99b886dd166aefc3d70285d6cd4450f60ee3f8bee7b7f81c708c6a37721e76"
+  },
+  {
+   "scene_id": "scene3",
+   "selector": "#scene3",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/library-treasures/s03.mp3",
+   "audio_file": "s03.mp3",
+   "duration": 39.784,
+   "paragraph_start_seconds": [
+    0.0,
+    2.5,
+    6.242,
+    9.171,
+    12.832,
+    16.667,
+    20.037,
+    23.593,
+    32.482,
+    35.945
+   ],
+   "text_hash": "302b1122d5e798e16370fe20622fb1d6cd6e19aa8e999d550ea1ec019e2de898",
+   "synthesis_hash": "39e1d27f1767a7ac96e5744b05400aed3618b5e701e9467af8542a35c0b17bd3",
+   "audio_hash": "57c65643176ecef4ee27e31da4358edf70f7556bd89d179afe90c0dfd52a15f2"
+  },
+  {
+   "scene_id": "scene4",
+   "selector": "#scene4",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/library-treasures/s04.mp3",
+   "audio_file": "s04.mp3",
+   "duration": 36.336,
+   "paragraph_start_seconds": [
+    0.0,
+    2.848,
+    7.17,
+    10.274,
+    14.585,
+    18.78,
+    21.953,
+    25.88,
+    30.841
+   ],
+   "text_hash": "c0452cd0a8b8d81723370aa8f76714e31a7b7aff1fde1c7b14557e642ac0aa5c",
+   "synthesis_hash": "36a61c32334fa7786f9605a02595c22d15d2d5be1ce2ff775d64c0e6f74c8395",
+   "audio_hash": "a5a89cef5a0f6e0f6d4d4d8103d2866a46f4a0c969b64c32ad95d627240b33eb"
+  },
+  {
+   "scene_id": "scene5",
+   "selector": "#scene5",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/library-treasures/s05.mp3",
+   "audio_file": "s05.mp3",
+   "duration": 30.642,
+   "paragraph_start_seconds": [
+    0.0,
+    2.593,
+    8.761,
+    15.432,
+    19.151,
+    23.148,
+    26.658
+   ],
+   "text_hash": "c5cee49a5ff394a6bc7d54586f138adfa10220c752378228a1fc92a628f51a85",
+   "synthesis_hash": "454fb56a567ab3cabd03971f88f8a15c8f57a1884f504d06b897688a8fdc404c",
+   "audio_hash": "084a4d33e2fd345d5f75776897c3d3522c947441bb0028e5df068e8e5683b184"
+  },
+  {
+   "scene_id": "scene6",
+   "selector": "#scene6",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/library-treasures/s06.mp3",
+   "audio_file": "s06.mp3",
+   "duration": 33.045,
+   "paragraph_start_seconds": [
+    0.0,
+    2.384,
+    6.741,
+    10.367,
+    14.411,
+    21.148,
+    23.706,
+    26.229,
+    28.798
+   ],
+   "text_hash": "10ad7888f88343c8fa6b72f7bc8bee4dc370170955bcef4aaf80ff829195f9a7",
+   "synthesis_hash": "821dd3f8a14108a88577c7662df3bce41f499bb4c083042a2eccbce1fd7ed3a9",
+   "audio_hash": "c8a17331dd9b0051c8b424437d51020484454c216849ab6801a23c810523b854"
+  },
+  {
+   "scene_id": "scene7",
+   "selector": "#scene7",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/library-treasures/s07.mp3",
+   "audio_file": "s07.mp3",
+   "duration": 41.404,
+   "paragraph_start_seconds": [
+    0.0,
+    2.511,
+    7.345,
+    11.365,
+    15.978,
+    25.613,
+    30.598,
+    33.051,
+    37.118
+   ],
+   "text_hash": "921366567eafd393cb525cd09cf39c546ee92895b300ccd7b44b2ce3abf37c63",
+   "synthesis_hash": "38ee5470db61a5e8dc89db1fbed3ed00fcd729ce6eb984e52492b87b910a148b",
+   "audio_hash": "56f14a8be46fe762e07c4dd1b8d0b0a3466b2c75e987d040717975a8b0c83074"
+  },
+  {
+   "scene_id": "scene8",
+   "selector": "#scene8",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/library-treasures/s08.mp3",
+   "audio_file": "s08.mp3",
+   "duration": 48.692,
+   "paragraph_start_seconds": [
+    0.0,
+    2.07,
+    8.273,
+    12.41,
+    15.734,
+    20.289,
+    23.857,
+    32.327,
+    36.046,
+    40.334,
+    43.693
+   ],
+   "text_hash": "9080594e9c13bdf32525eeb7c206112a53b7fa520b0403b13e77bde0e7eb0d4e",
+   "synthesis_hash": "6b1c4a18032b5f92908fb93b668912f0bfde4cdf095cdf7387b8ead89443f097",
+   "audio_hash": "f94e49ce120ad5cbc6b8fa5c43a5a06ac71c722d41f7a51a7b2b1f2bd9ed0e25"
+  },
+  {
+   "scene_id": "scene9",
+   "selector": "#scene9",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/library-treasures/s09.mp3",
+   "audio_file": "s09.mp3",
+   "duration": 41.482,
+   "paragraph_start_seconds": [
+    0.0,
+    2.233,
+    7.797,
+    11.214,
+    16.64,
+    18.78,
+    22.487,
+    25.102,
+    28.752,
+    32.83,
+    34.622
+   ],
+   "text_hash": "1a23edf6fb8155cbe0f635821c3196500e16d5ea223b379eb934686d8041c4a0",
+   "synthesis_hash": "761f2024276595e2dc54cd56a5a4d03c4941954f79fb08fcc2279f005d3da80a",
+   "audio_hash": "14bfd976302a7bf9dd8f20ce9f4da0b98892d3bd95ee544132480d8771a2a911"
+  },
+  {
+   "scene_id": "scene10",
+   "selector": "#scene10",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/library-treasures/s10.mp3",
+   "audio_file": "s10.mp3",
+   "duration": 36.31,
+   "paragraph_start_seconds": [
+    0.0,
+    2.059,
+    5.626,
+    9.926,
+    13.087,
+    18.431,
+    21.395,
+    25.567,
+    29.611,
+    32.598
+   ],
+   "text_hash": "df5c0d0b79c77745268e8eb0c1c4f5ee514e4eca720fe032125de728d09c0918",
+   "synthesis_hash": "07ae74dafc842a852e21d8f2c2ee8e5d1baf6a1614a55d4597aae75ca6e4ac8a",
+   "audio_hash": "c7fd213d45796ca28b205fc437ab43b8a7530756cd94720d0b653e9b164ac59d"
+  },
+  {
+   "scene_id": "scene11",
+   "selector": "#scene11",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/library-treasures/s11.mp3",
+   "audio_file": "s11.mp3",
+   "duration": 32.0,
+   "paragraph_start_seconds": [
+    0.0,
+    2.535,
+    6.845,
+    11.621,
+    15.096,
+    17.177,
+    20.722,
+    24.975,
+    29.646
+   ],
+   "text_hash": "f26159dae293516cd02b1b38bc622c1eb1689663f6e82d7bf27993ce0f323585",
+   "synthesis_hash": "c0151e183a59da0e8cacc47bf51cb654f3f9e087ad022f262f0e3994a46fb751",
+   "audio_hash": "a692152482b61e6aef79208e431636cf19c8c30505e9ca61f0b335f65d75cd8d"
+  },
+  {
+   "scene_id": "scene12",
+   "selector": "#scene12",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/library-treasures/s12.mp3",
+   "audio_file": "s12.mp3",
+   "duration": 47.7,
+   "paragraph_start_seconds": [
+    0.0,
+    2.569,
+    7.159,
+    11.481,
+    14.654,
+    20.091,
+    23.938,
+    28.028,
+    32.13,
+    35.988,
+    40.578,
+    43.786
+   ],
+   "text_hash": "3d28fe175359f5626e521e6d736b5164f24b3f9a7a3d9072d17ea3113f94fad9",
+   "synthesis_hash": "bde0db137b7b689f374f8e2152234583dc4a441a3e7302d536977b28bfd19a9c",
+   "audio_hash": "dd918f53162145e896c24775281f535a7d3d3e908d3ab18dfd865de7fc4d0328"
+  }
+ ]
+}
