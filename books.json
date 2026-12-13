@@ -189,5 +189,21 @@
     ],
     "info": "14장면 · 낭독",
     "publishedAt": "2026-12-12"
+  },
+  {
+    "id": "momo-colors",
+    "title": "모모와 여러 빛깔의 친구들",
+    "desc": "아픈 고양이 모모를 함께 돌보며 루아와 노아가 저마다 다른 빛깔의 비밀을 발견하는 과학 생활동화.",
+    "series": "루아의 작은 발견, 자라는 마음",
+    "no": 2,
+    "cover": "assets/cover-momo-colors.webp",
+    "alt": "바닷가 마을의 루아와 친구들, 그리고 고양이들",
+    "href": "books/momo-colors.html",
+    "tags": [
+      "science",
+      "friendship"
+    ],
+    "info": "본문 12장면 · 과학 발견 노트 2편",
+    "publishedAt": "2026-12-13"
   }
 ]
