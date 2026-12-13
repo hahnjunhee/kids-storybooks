@@ -205,5 +205,21 @@
     ],
     "info": "본문 12장면 · 과학 발견 노트 2편",
     "publishedAt": "2026-12-13"
+  },
+  {
+    "id": "library-treasures",
+    "title": "도서관에는 보물이 가득해!",
+    "desc": "크리스마스 도서관 보물찾기에서 루아가 작은 유니콘과 함께 스스로 책을 고르고 읽으며 궁금한 세상을 만나는 생활동화.",
+    "series": "루아의 크리스마스",
+    "no": 2,
+    "cover": "assets/cover-library-treasures.webp",
+    "alt": "크리스마스 도서관에서 아빠와 함께 그림책을 읽는 루아와 작은 유니콘 인형",
+    "href": "books/library-treasures.html",
+    "tags": [
+      "habit",
+      "feelings"
+    ],
+    "info": "본문 12장면 · 발견 노트 3편 · 낭독 시범",
+    "publishedAt": "2026-12-13"
   }
 ]
