@@ -1,0 +1,263 @@
+{
+ "schema_version": 1,
+ "player_version": "1.2.3",
+ "book_id": "momo-colors",
+ "scope": "제목(표지 h1, 장 h2)과 본문 .story p. 제외: 표지 소개 문단, 쪽 번호(.eyebrow), 발견 노트(section.activity), 푸터.",
+ "engine": "MeloTTS",
+ "engine_commit": "unknown",
+ "model_version": "myshell-ai/MeloTTS-Korean@0207e5adfc90129a51b6b03d89be6d84360ed323",
+ "bert_version": "kykim/bert-kor-base@1779cc0982ada0216dd6de0dd4e86fb78201926d",
+ "runtime": {
+  "torch": "2.14.1+cu130",
+  "transformers": "4.27.4"
+ },
+ "speaker": "KR",
+ "settings": {
+  "speed": 1.0,
+  "sdp_ratio": 0.2,
+  "noise_scale": 0.6,
+  "noise_scale_w": 0.8
+ },
+ "postprocess": "A-raw-concat-1",
+ "mp3": {
+  "codec": "libmp3lame",
+  "bitrate": "64k",
+  "channels": 1,
+  "sample_rate": 44100
+ },
+ "pronunciation": [],
+ "review_status": "pilot_unlistened",
+ "scenes": [
+  {
+   "scene_id": "scene0",
+   "selector": "#scene0",
+   "heading_selector": "h1",
+   "paragraph_selectors": [],
+   "audio_url": "../audio/momo-colors/s00.mp3",
+   "audio_file": "s00.mp3",
+   "duration": 3.004,
+   "paragraph_start_seconds": [
+    0.0
+   ],
+   "text_hash": "a9b08c0eee9fbbf4a8224d8019511afe1a08a512a94d0949b71d96db915df153",
+   "synthesis_hash": "d3545b5d0c250677e6aa450f9bf37a76fc3c0a88c3dbdc395095b440b7c8fa6c",
+   "audio_hash": "2541f4696a933837cac460626c0cf7b55ee53fc88682fa5451ca704d159c6d3e"
+  },
+  {
+   "scene_id": "scene1",
+   "selector": "#scene1",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/momo-colors/s01.mp3",
+   "audio_file": "s01.mp3",
+   "duration": 28.682,
+   "paragraph_start_seconds": [
+    0.0,
+    2.221
+   ],
+   "text_hash": "fa38d18806f052eb1ff09cfb325d5b2d05c98abcae378c4f1b90f0bd1cf14fd5",
+   "synthesis_hash": "85c5e7abac130ff8980c8e313f5c0c0ebf045285eb99df0cb649d8f93a4c6029",
+   "audio_hash": "2ed6dd2b0fcf5d139e1f727b7fb5b8eaf502c5697376899003bd063f24f59ac5"
+  },
+  {
+   "scene_id": "scene2",
+   "selector": "#scene2",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/momo-colors/s02.mp3",
+   "audio_file": "s02.mp3",
+   "duration": 26.593,
+   "paragraph_start_seconds": [
+    0.0,
+    2.616
+   ],
+   "text_hash": "181298fdcdeff7eecb54aff3f68580ee3f25da8750e304a288f0c78c77f2f3a5",
+   "synthesis_hash": "d330745a6d8d3cfdde801e653b526ce6828bf0a0baa823f942c491782ef714a1",
+   "audio_hash": "adf53fb28d77cd4b0a91367453a9e103d862dd35f9a64a5b3e603f63516e931b"
+  },
+  {
+   "scene_id": "scene3",
+   "selector": "#scene3",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/momo-colors/s03.mp3",
+   "audio_file": "s03.mp3",
+   "duration": 28.918,
+   "paragraph_start_seconds": [
+    0.0,
+    2.163
+   ],
+   "text_hash": "c3cce46ca8278136f951194c649b0a37283cc4dda8333b108278ff39e7175145",
+   "synthesis_hash": "fb576848f0b5f32e199c3c1a780462f9e916b8bdf808a7c45c25837668f9c07a",
+   "audio_hash": "ddfbaf444998a67b5d2162456fbe0ad2642d3f2fefaa74e7fcf4327eeedf1fd5"
+  },
+  {
+   "scene_id": "scene4",
+   "selector": "#scene4",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/momo-colors/s04.mp3",
+   "audio_file": "s04.mp3",
+   "duration": 37.329,
+   "paragraph_start_seconds": [
+    0.0,
+    2.012
+   ],
+   "text_hash": "7945f5a629fb136ce7f6e5297295a4e30702977300559b1541cce6184d2f7902",
+   "synthesis_hash": "292eae59989fce128933309a88524d8fd49ae2a8706fb1dd554bc89dde01c088",
+   "audio_hash": "2803a1590e2c44192e065a4fe97fa30d65fd7405858a46411ff755b7272b12ef"
+  },
+  {
+   "scene_id": "scene5",
+   "selector": "#scene5",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/momo-colors/s05.mp3",
+   "audio_file": "s05.mp3",
+   "duration": 35.553,
+   "paragraph_start_seconds": [
+    0.0,
+    2.175
+   ],
+   "text_hash": "3efe81116ca496cfbef78474240099d30814337c06d2026f58c387379217e03f",
+   "synthesis_hash": "545d9da77994a349a9a43f46e7a6b3c0f2740d64e73bdd59c68a0816661417f8",
+   "audio_hash": "610a8fe59ffdd413f15f78992dbe7a32de08ff6b0a3dde46141f4c5f1d89cc5d"
+  },
+  {
+   "scene_id": "scene6",
+   "selector": "#scene6",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/momo-colors/s06.mp3",
+   "audio_file": "s06.mp3",
+   "duration": 29.962,
+   "paragraph_start_seconds": [
+    0.0,
+    1.908
+   ],
+   "text_hash": "3bd8a45d4d71ab1b70290f9ff34411a1cfb96b4a18224a68893442e82e6e47de",
+   "synthesis_hash": "01bdee7a51c852bd6c1df6cfccb98536ce71c17b634d705594a4c555c7535872",
+   "audio_hash": "11c8d4811759449b2b34a841087bac6d0ccee5510085f108389f1c488c54e559"
+  },
+  {
+   "scene_id": "scene7",
+   "selector": "#scene7",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/momo-colors/s07.mp3",
+   "audio_file": "s07.mp3",
+   "duration": 38.008,
+   "paragraph_start_seconds": [
+    0.0,
+    2.5
+   ],
+   "text_hash": "abb2265f5180c046bf07a3fff087d5a3d6f074a617911c6851c384e74f96ddee",
+   "synthesis_hash": "5f7204a49a005d5586a94057a6b3f51bb1ffd224806a29b4e9d68958b80fa39d",
+   "audio_hash": "d1efc28de79fa6886c91ba540d2ca26b93fa720dea7676dfbb217bf94b7e9ad6"
+  },
+  {
+   "scene_id": "scene8",
+   "selector": "#scene8",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/momo-colors/s08.mp3",
+   "audio_file": "s08.mp3",
+   "duration": 35.631,
+   "paragraph_start_seconds": [
+    0.0,
+    2.442
+   ],
+   "text_hash": "e4e8ce8b5655a2d1aaf1706f00db5d59205499119a804dc7b01790e83e366a17",
+   "synthesis_hash": "539160453d6571a6fa97397afd9d951f8d638e3abbef58bd522371022ab26bdb",
+   "audio_hash": "c7c05746ab1d44b91d4e1f863345d175f376a0b0ecd512e08e6106576eabf067"
+  },
+  {
+   "scene_id": "scene9",
+   "selector": "#scene9",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/momo-colors/s09.mp3",
+   "audio_file": "s09.mp3",
+   "duration": 42.005,
+   "paragraph_start_seconds": [
+    0.0,
+    2.523
+   ],
+   "text_hash": "9c6b69a2b1351b4ba7d61a66892c1faf2816c445262aacff13c0e0c28c52e274",
+   "synthesis_hash": "5a2f818e7d8745a3d98831e7c96ebec149318b68bdfde9bfea61f4b152b5a01d",
+   "audio_hash": "e5b012d6e358d9ab30e47fbc0313c6080b0aab96d6b2c3f81ba10046242d2810"
+  },
+  {
+   "scene_id": "scene10",
+   "selector": "#scene10",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/momo-colors/s10.mp3",
+   "audio_file": "s10.mp3",
+   "duration": 36.389,
+   "paragraph_start_seconds": [
+    0.0,
+    2.36
+   ],
+   "text_hash": "0593797976e71257bc9a4ebeeb7f5b207860a7c7649e42a01f7e4aa3d0411923",
+   "synthesis_hash": "e3d5e9ea9df2fa45b983b226db57e113d781e4b88d015c7a1482f6df49e72666",
+   "audio_hash": "f138633d6c02fdab726098626f863957a94d437c4c27311ea07f643d114728de"
+  },
+  {
+   "scene_id": "scene11",
+   "selector": "#scene11",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/momo-colors/s11.mp3",
+   "audio_file": "s11.mp3",
+   "duration": 32.784,
+   "paragraph_start_seconds": [
+    0.0,
+    2.488
+   ],
+   "text_hash": "1371d22d711ed2251dab7477ad1fb347c0c3a8b5ad06c4ffd7a7c35cc953f48b",
+   "synthesis_hash": "670a65d67273d4b1e9d245fa123f0ac35235d9bf80110cf386e9bc77af0b7218",
+   "audio_hash": "9b0704e7105bad258318ba3f2901d78457f7279aba15b089edee7d43b53a2e83"
+  },
+  {
+   "scene_id": "scene12",
+   "selector": "#scene12",
+   "heading_selector": "h2",
+   "paragraph_selectors": [
+    ".story p"
+   ],
+   "audio_url": "../audio/momo-colors/s12.mp3",
+   "audio_file": "s12.mp3",
+   "duration": 37.773,
+   "paragraph_start_seconds": [
+    0.0,
+    2.279
+   ],
+   "text_hash": "adeb4fef8341200bb85695010e0411921515eee7abb68c384b595f602dc39720",
+   "synthesis_hash": "eda85dd3dcf8b85463efa86765ca8a0332c5154469569f4d2b542421089a7ae1",
+   "audio_hash": "b2ad1def7607873e279864e396b1f1e72d9d2018efafe9c849fdc336f284c318"
+  }
+ ]
+}
