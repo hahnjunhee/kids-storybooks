@@ -1,0 +1,3 @@
+# REV03 — approved replacement handoff
+
+User approved S03, S07, S08, S09, S11, S12 from the latest G01/G02 grids. Preserve v2.3 manuscript and S01, S04, S05, S06, S10, cover and C01–C03; retain previously selected S02. Do not regenerate illustrations. Source ZIP: Library_REV03_6_scenes.zip (six PNGs). **BLOCKED: binary archive transfer pending; this document does not contain image bytes.** Do not deploy until actual images are received and verified. Continue independent player/narration work where possible. Apply latest repository guidelines, verify scene mapping, optimize WebP, test mobile/offline/print/narration, register book and verify GitHub Pages. S10 title correction remains to be verified. No main changes authorized by this handoff commit itself.
