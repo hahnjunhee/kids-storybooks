@@ -14,8 +14,11 @@ GitHub Pages 기반 공개 정적 그림책 도서관입니다. 모바일에서 
 - `books/korean-electric-eel-storybook.html` — 《찌릿찌릿! 전기뱀장어의 비밀》 (v1.0.1)
 
 ## 제작·운영 기준
-- [그림책 제작 가이드라인 v4.0](docs/STORYBOOK_GUIDELINES.md) — 원작 보존, 별칭·개인정보, 캐릭터 일관성, HTML, 낭독(듣기), 압축, 품질 검증, 게시
-- [이미지 스타일 가이드 v2.5](docs/ILLUSTRATION_STYLE_GUIDE_V2.3.md) — 삽화 유형·품질 기준
+제작을 시작하거나 재개할 때는 `main`의 이 목록에서 적용할 가이드 원문을 연다. 버전은 파일명이 아니라 각 문서의 제목을 기준으로 확인한다. 가이드 경로 또는 버전 표기가 바뀌면 같은 PR에서 이 목록도 대조해 갱신한다.
+
+- [그림책 제작 가이드라인 v4.0.1](docs/STORYBOOK_GUIDELINES.md) — 원작 보존, 별칭·개인정보, 캐릭터 일관성, HTML, 낭독(듣기), 압축, 품질 검증, 게시
+- [이미지 스타일 가이드 v2.5](docs/ILLUSTRATION_STYLE_GUIDE_V2.3.md) — 삽화 유형·품질 기준 (파일명은 링크 호환성을 위해 유지)
+- [생활동화 삽화 스타일 가이드 YEONGHEUNG-LIFE v1.1](docs/LIFE_ILLUSTRATION_STYLE_GUIDE_V1.md) — 신규 생활동화 A/B의 스타일 및 공개 참조 원본 경로
 - [도서관 운영 가이드](docs/BOOK_LIBRARY_OPERATIONS.md) — 새 책 등록, 공개 경로, 배포 확인
 
 주인공의 기본 별칭은 **루아**이며, 작품별로 바꾸거나 생략할 수 있습니다. 실제 아동 이름은 공개 콘텐츠에 사용하지 않습니다.
