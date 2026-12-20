@@ -80,7 +80,7 @@ body.has-mini{padding-bottom:84px}
 <script>
 const TOPICS=[['all','전체'],['friendship','친구와 용기'],['habit','생활습관'],['feelings','마음과 감정'],['science','과학 탐험']];
 const $=s=>document.querySelector(s);
-const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let books=[],topic=location.hash.slice(1)||'all';
 let tab=location.hash==='#myth'?'myth':'books';
 if(!TOPICS.some(t=>t[0]===topic))topic='all';
@@ -144,7 +144,7 @@ function setTab(t){
 }
 function loadEps(){
  if(my.loaded)return;my.loaded=true;
- fetch('classical-mythology/episodes.json').then(r=>r.json()).then(d=>{my.eps=d;renderEps()})
+ fetch('classical-mythology/episodes.json').then(r=>r.json()).then(d=>{my.eps=d;my.eps.forEach(e=>{if(e.v&&ls.get('gk-ver-'+e.id)!==String(e.v)){ls.del('gk-pos-'+e.id);ls.del('gk-done-'+e.id);ls.set('gk-ver-'+e.id,String(e.v))}});renderEps()})
   .catch(()=>{my.loaded=false;$('#epList').innerHTML='<p class="empty">이야기를 불러오지 못했어요. 새로고침 해주세요.</p>'});
 }
 const posKey=e=>'gk-pos-'+e.id,doneKey=e=>'gk-done-'+e.id;
@@ -154,7 +154,7 @@ function renderEps(){
 function selectEp(i,play){
  const e=my.eps[i];if(!e)return;
  if(au.dataset.id!==e.id){
-  my.cur=i;au.dataset.id=e.id;au.src=e.audio;
+  my.cur=i;au.dataset.id=e.id;au.src=e.audio+(e.v?'?v='+e.v:'');
   const pend=Number(ls.get(posKey(e)))||0;
   au.addEventListener('loadedmetadata',()=>{if(pend>0&&pend<au.duration-5)au.currentTime=pend},{once:true});
   my.last=0;
@@ -229,7 +229,7 @@ function showScript(){
   $('#gkScrTxt').innerHTML=txt.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
    if(/^#\s/.test(l)||/^##\s+(?!\d)/.test(l))return '';
    if(/^##\s/.test(l))return '<h4>'+esc(l.replace(/^##\s*/,''))+'</h4>';
-   const m=l.match(/^(해설|오라클|여성|남성|아이|교훈):\s*(.*)$/);
+   const m=l.match(/^([^\s:#]{1,8}):\s*(.*)$/);
    return m?'<p><span class="sp">'+m[1]+'</span> '+esc(m[2])+'</p>':'<p>'+esc(l)+'</p>';
   }).join('');
  };

@@ -19,13 +19,14 @@
   "title": "파에톤과 태양의 마차",
   "desc": "해님의 아들이 하늘을 달리는 마차를 몰게 된다면?",
   "emoji": "☀️",
-  "dur": 609,
+  "dur": 647,
   "audio": "classical-mythology/audio/s1e2.opus",
   "script": "classical-mythology/scripts/s1e2.md",
   "notes": [
    "원작 팟캐스트를 아이용으로 다시 쓴 각색본이에요.",
-   "9분이 넘는 긴 이야기예요."
-  ]
+   "세 명의 진행자가 함께 들려줘요."
+  ],
+  "v": 2
  },
  {
   "id": "s1e3",
