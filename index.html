@@ -25,7 +25,7 @@ main{max-width:1200px;margin:auto;padding:0 12px 24px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #77528a;outline-offset:2px}
 @media(min-width:600px){.books{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}@media(min-width:900px){.books{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:1200px){.books{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
-.tabs2{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:8px 0 2px;padding:4px;border-radius:16px;background:#f1eaf3}.tabs2 button{min-height:46px;border:0;border-radius:12px;background:transparent;color:#69467b;font-weight:800;font-size:15px}.tabs2 button[aria-selected=true]{background:#fff;color:#77528a;box-shadow:0 1px 4px rgba(90,60,110,.18)}
+.tabs2{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:8px 0 2px;padding:4px;border-radius:16px;background:#f1eaf3}.tabs2 button{min-height:46px;border:0;border-radius:12px;background:transparent;color:#69467b;font-weight:800;font-size:13px;padding:0 2px;white-space:nowrap}.tabs2 button[aria-selected=true]{background:#fff;color:#77528a;box-shadow:0 1px 4px rgba(90,60,110,.18)}
 .mh{padding:10px 2px 2px}.mh h2{margin:0;font-size:20px;color:#6a437b}.mh p{margin:4px 0 0;font-size:13px;color:#6f5574}
 .ep{display:flex;gap:10px;align-items:center;margin:10px 0;padding:12px;border:1px solid #eadce9;border-radius:18px;background:#fff;width:100%;text-align:left;min-height:76px}.ep .em{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:28px;flex:none;background:#f1eaf3}.ep b{display:block;font-size:15.5px;line-height:1.3}.ep small{display:block;font-size:12.5px;color:#6f5574}.ep .go{margin-left:auto;width:44px;height:44px;border-radius:50%;background:#77528a;color:#fff;display:grid;place-items:center;flex:none}
 .soon{margin:10px 0;padding:14px;border-radius:18px;border:1px dashed #eadce9;color:#6f5574;font-size:13px;text-align:center}
@@ -48,7 +48,7 @@ body.has-mini{padding-bottom:84px}
 <button class="iconbtn" id="recentToggle" aria-label="최근 열어본 책" aria-expanded="false" aria-controls="recentPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5M12 7v5l3 2"/></svg></button>
 <button class="iconbtn" id="shuffle" type="button" aria-label="책 순서 섞기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 4-3 5-5m3-4c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg></button>
 <button class="iconbtn" id="sortToggle" aria-label="정렬" aria-expanded="false" aria-controls="sortPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#fff"/><circle cx="15" cy="12" r="2" fill="#fff"/><circle cx="10" cy="18" r="2" fill="#fff"/></svg></button></div></header>
-<main><div class="tabs2" role="tablist" aria-label="도서관 구역"><button type="button" role="tab" id="tabBooks" data-tab="books" aria-selected="true">📚 그림책</button><button type="button" role="tab" id="tabMyth" data-tab="myth" aria-selected="false">🎧 신화 듣기</button></div>
+<main><div class="tabs2" role="tablist" aria-label="도서관 구역"><button type="button" role="tab" id="tabBooks" data-tab="books" aria-selected="true">📚 그림책</button><button type="button" role="tab" id="tabMyth" data-tab="myth" aria-selected="false">🎧 신화 듣기</button><button type="button" role="tab" id="tabWorld" data-tab="world" aria-selected="false">🌍 세계 옛이야기</button></div>
 <div class="panel" id="shelfPanel">
 <div id="recentPanel" hidden><a class="resume" id="resume" hidden></a><p id="noRecent" hidden>최근 열어본 책이 없어요.</p></div>
 <div class="tools" id="searchPanel" hidden><input id="q" type="search" placeholder="제목·내용으로 찾기" aria-label="그림책 검색"></div>
@@ -63,6 +63,12 @@ body.has-mini{padding-bottom:84px}
 <div id="epList"></div>
 <div class="soon">새 이야기는 대본과 음성이 준비되면 하나씩 올라와요 ✨</div>
 <p class="meta" style="text-align:center">원작: National Geographic Kids 팟캐스트 《Greeking Out》을 아이용으로 다시 쓴 각색본이에요.</p>
+</div>
+<div class="panel" id="worldPanel" role="tabpanel" aria-labelledby="tabWorld" hidden>
+<div class="mh"><h2>🌍 세계 옛이야기</h2><p>한 나라, 한 이야기, 한 가지 발견</p></div>
+<div id="wfList"></div>
+<div class="soon">새 이야기는 대본과 음성이 준비되면 하나씩 올라와요 ✨</div>
+<p class="meta" style="text-align:center">세계 여러 나라에서 전해 내려온 옛이야기를 아이용으로 다시 쓴 각색본이에요.</p>
 </div>
 </main>
 <div class="gkmini" id="gkMini" hidden><button class="t" id="gkOpen" type="button"><b id="gkMiniT"></b><small id="gkMiniS"></small></button><button class="pp" id="gkMiniPP" type="button" aria-label="재생/일시정지">▶</button></div>
@@ -82,7 +88,8 @@ const TOPICS=[['all','전체'],['friendship','친구와 용기'],['habit','생�
 const $=s=>document.querySelector(s);
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let books=[],topic=location.hash.slice(1)||'all';
-let tab=location.hash==='#myth'?'myth':'books';
+const HT={'#myth':'myth','#folktales':'world'};
+let tab=HT[location.hash]||'books';
 if(!TOPICS.some(t=>t[0]===topic))topic='all';
 const key='library-v32';let saved={};try{saved=JSON.parse(sessionStorage.getItem(key)||'{}')||{}}catch(e){}
 const back=performance.getEntriesByType('navigation')[0]?.type==='back_forward';
@@ -130,28 +137,32 @@ document.addEventListener('click',e=>{
 $('#q').addEventListener('input',()=>{render();save()});$('#sort').addEventListener('change',()=>{render();save()});addEventListener('pageshow',e=>{if(e.persisted)resume()});
 
 /* ---- 신화 듣기 탭 ---- */
-const au=$('#gkAu'),my={eps:[],cur:-1,loaded:false,tm:null,tmEnd:false,last:0,saveAt:0,script:{}};
+const au=$('#gkAu'),my={eps:[],all:{myth:[],world:[]},set:'myth',cur:-1,loaded:false,tm:null,tmEnd:false,last:0,saveAt:0,script:{}};
 const fmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 function toast(m){const t=$('#gkToast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)}
 function setTab(t){
- tab=t;const my_=t==='myth';
- $('#shelfPanel').hidden=my_;$('#mythPanel').hidden=!my_;
- $('#tabBooks').setAttribute('aria-selected',String(!my_));$('#tabMyth').setAttribute('aria-selected',String(my_));
- document.querySelectorAll('header .iconbtn').forEach(b=>b.hidden=my_);
- if(my_){['searchPanel','recentPanel','sortPanel'].forEach(id=>$('#'+id).hidden=true);loadEps()}
+ tab=t;const mp=t==='myth',wp=t==='world',aud=mp||wp;
+ $('#shelfPanel').hidden=aud;$('#mythPanel').hidden=!mp;$('#worldPanel').hidden=!wp;
+ $('#tabBooks').setAttribute('aria-selected',String(!aud));$('#tabMyth').setAttribute('aria-selected',String(mp));$('#tabWorld').setAttribute('aria-selected',String(wp));
+ document.querySelectorAll('header .iconbtn').forEach(b=>b.hidden=aud);
+ if(aud){['searchPanel','recentPanel','sortPanel'].forEach(id=>$('#'+id).hidden=true);loadEps()}
  else{$('#q').value&&($('#searchPanel').hidden=false)}
- history.replaceState(null,'',my_?'#myth':(topic==='all'?location.pathname:'#'+topic));
+ history.replaceState(null,'',mp?'#myth':wp?'#folktales':(topic==='all'?location.pathname:'#'+topic));
 }
 function loadEps(){
  if(my.loaded)return;my.loaded=true;
- fetch('classical-mythology/episodes.json').then(r=>r.json()).then(d=>{my.eps=d;my.eps.forEach(e=>{if(e.v&&ls.get('gk-ver-'+e.id)!==String(e.v)){ls.del('gk-pos-'+e.id);ls.del('gk-done-'+e.id);ls.set('gk-ver-'+e.id,String(e.v))}});renderEps()})
+ const get=(k,u)=>fetch(u).then(r=>r.json()).then(d=>{my.all[k]=d;d.forEach(e=>{if(e.v&&ls.get('gk-ver-'+e.id)!==String(e.v)){ls.del('gk-pos-'+e.id);ls.del('gk-done-'+e.id);ls.set('gk-ver-'+e.id,String(e.v))}})});
+ Promise.all([get('myth','classical-mythology/episodes.json'),get('world','world-folktales/episodes.json')]).then(renderEps)
   .catch(()=>{my.loaded=false;$('#epList').innerHTML='<p class="empty">이야기를 불러오지 못했어요. 새로고침 해주세요.</p>'});
 }
 const posKey=e=>'gk-pos-'+e.id,doneKey=e=>'gk-done-'+e.id;
 function renderEps(){
- $('#epList').innerHTML=my.eps.map((e,i)=>`<button class="ep" type="button" data-ep="${i}"><span class="em" aria-hidden="true">${e.emoji}</span><span><b>${esc(e.title)}</b><small>${esc(e.num)} · ${fmt(e.dur)} · 🎧 듣기 + 📖 대본${ls.get(doneKey(e))?' · ★ 들었어요':''}</small></span><span class="go" aria-hidden="true">▶</span></button>`).join('');
+ const row=(k,e,i)=>`<button class="ep" type="button" data-set="${k}" data-ep="${i}"><span class="em" aria-hidden="true">${e.emoji}</span><span><b>${esc(e.title)}</b><small>${esc(e.num)} · ${fmt(e.dur)} · 🎧 듣기 + 📖 대본${ls.get(doneKey(e))?' · ★ 들었어요':''}</small></span><span class="go" aria-hidden="true">▶</span></button>`;
+ $('#epList').innerHTML=my.all.myth.map((e,i)=>row('myth',e,i)).join('');
+ $('#wfList').innerHTML=my.all.world.map((e,i)=>row('world',e,i)).join('');
 }
-function selectEp(i,play){
+function selectEp(i,play,set){
+ if(set)my.set=set;my.eps=my.all[my.set];
  const e=my.eps[i];if(!e)return;
  if(au.dataset.id!==e.id){
   my.cur=i;au.dataset.id=e.id;au.src=e.audio+(e.v?'?v='+e.v:'');
@@ -168,7 +179,7 @@ function selectEp(i,play){
 }
 function fillSheet(){
  const e=my.eps[my.cur];if(!e)return;
- $('#gkNum').textContent=e.num+' · 아이용(9분+)';$('#gkEm').textContent=e.emoji;$('#gkT').textContent=e.title;
+ $('#gkNum').textContent=e.num+(my.set==='world'?' · 아이용':' · 아이용(9분+)');$('#gkEm').textContent=e.emoji;$('#gkT').textContent=e.title;
  $('#gkSeek').max=e.dur;$('#gkDur').textContent=fmt(e.dur);
  $('#gkNote').innerHTML='<b>각색 노트</b><ul>'+e.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>';
  if(!$('#gkScr').hidden)showScript();
@@ -186,7 +197,7 @@ function ui(){
 function setMedia(e){
  if(!('mediaSession' in navigator))return;
  try{
-  navigator.mediaSession.metadata=new MediaMetadata({title:e.title,artist:'그리스 신화 듣기',album:'반짝반짝 그림책 도서관'});
+  navigator.mediaSession.metadata=new MediaMetadata({title:e.title,artist:my.set==='world'?'세계 옛이야기':'그리스 신화 듣기',album:'반짝반짝 그림책 도서관'});
   const set=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(_){}};
   set('play',()=>au.play());set('pause',()=>au.pause());
   set('seekbackward',()=>{au.currentTime=Math.max(0,au.currentTime-15)});
@@ -243,7 +254,7 @@ function openSheet(open){
 }
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-tab]');if(t){setTab(t.dataset.tab);return}
- const ep=e.target.closest('[data-ep]');if(ep){const i=Number(ep.dataset.ep);selectEp(i,true);openSheet(true);return}
+ const ep=e.target.closest('[data-ep]');if(ep){const i=Number(ep.dataset.ep);selectEp(i,true,ep.dataset.set);openSheet(true);return}
  const tm=e.target.closest('[data-tm]');if(tm){setTimer(tm.dataset.tm);return}
 });
 $('#gkOpen').addEventListener('click',()=>openSheet(true));
@@ -259,7 +270,7 @@ $('#gkNext').addEventListener('click',()=>{my.cur<my.eps.length-1?selectEp(my.cu
 $('#gkTmBtn').addEventListener('click',()=>{$('#gkTm').hidden=!$('#gkTm').hidden});
 $('#gkScrBtn').addEventListener('click',()=>{const h=$('#gkScr').hidden;$('#gkScr').hidden=!h;$('#gkScrBtn').setAttribute('aria-pressed',String(h));if(h)showScript()});
 setTab(tab);
-addEventListener('hashchange',()=>{const t=location.hash==='#myth'?'myth':'books';if(t!==tab)setTab(t)});
+addEventListener('hashchange',()=>{const t=HT[location.hash]||'books';if(t!==tab)setTab(t)});
 fetch('books.json').then(r=>r.json()).then(d=>{books=d;filtersUI();render();resume();if(back&&Number.isFinite(saved.y))requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,saved.y)))})
  .catch(()=>{$('#empty').hidden=false;$('#empty').textContent='책 목록을 불러오지 못했어요. 새로고침 해주세요.'});
 </script>

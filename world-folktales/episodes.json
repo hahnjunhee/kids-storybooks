@@ -1,0 +1,17 @@
+[
+ {
+  "id": "wf-catching-fire",
+  "num": "1화",
+  "title": "불을 잡아라",
+  "desc": "작은 거북이와 카멜레온이 구름 위의 불을 가져온 이야기 (서아프리카 베냉 폰족)",
+  "emoji": "🔥",
+  "dur": 480,
+  "audio": "world-folktales/audio/catching-fire.opus",
+  "script": "world-folktales/scripts/catching-fire.md",
+  "notes": [
+   "서아프리카 베냉 폰(Fon)족 옛이야기를 아이용으로 다시 쓴 각색본이에요.",
+   "세 명의 진행자와 동물 친구들이 함께 들려줘요."
+  ],
+  "v": 1
+ }
+]
