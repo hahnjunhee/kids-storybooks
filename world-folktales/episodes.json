@@ -13,5 +13,20 @@
    "세 명의 진행자와 동물 친구들이 함께 들려줘요."
   ],
   "v": 1
+ },
+ {
+  "id": "wf-blowing-hot-and-cold",
+  "num": "2화",
+  "title": "뜨거웠다 차가웠다",
+  "desc": "서리 할아버지가 준 빨간 상자와 파란 상자 이야기 (에스토니아에서 전해 내려오는 옛이야기)",
+  "emoji": "🧊",
+  "dur": 592,
+  "audio": "world-folktales/audio/blowing-hot-and-cold.opus",
+  "script": "world-folktales/scripts/blowing-hot-and-cold.md",
+  "notes": [
+   "에스토니아에서 전해 내려오는 옛이야기를 아이용으로 다시 쓴 각색본이에요.",
+   "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
+  ],
+  "v": 1
  }
 ]
