@@ -25,9 +25,9 @@ GitHub Pages 기반 공개 정적 그림책 도서관입니다. 모바일에서 
 
 ## 신화 듣기 탭
 책장 상단의 [📚 그림책 | 🎧 신화 듣기] 탭 중 두 번째 탭이다. 《Greeking Out》(National Geographic Kids 팟캐스트)을 아이용(9분+)으로 다시 쓴 각색본의 음성과 대본을 제공한다.
-- 목록: `greeking/episodes.json` · 음성: `greeking/audio/<id>.mp3`(32kbps 모노) · 대본: `greeking/scripts/<id>.md`
+- 목록: `classical-mythology/episodes.json` · 음성: `classical-mythology/audio/<id>.opus`(Opus 32kbps, 사용자 제작) · 대본: `classical-mythology/scripts/<id>.md`
 - 공개하는 것은 아이용 9분+ 버전의 음성과 대본뿐이다. 원문 번역 대본은 이 저장소에 넣지 않는다(비공개 저장소에만 보관).
-- 마스터 mp3(128kbps)는 저장소에 넣지 않는다. 새 에피소드는 `greeking/episodes.json`에 한 항목을 추가하고 음성·대본 파일을 넣는다.
+- 마스터 음성은 저장소에 넣지 않는다. 새 에피소드는 `classical-mythology/episodes.json`에 한 항목을 추가하고 음성·대본 파일을 넣는다.
 
 ## GitHub Pages
 `main` 브랜치 루트에서 공개합니다. 커밋 완료와 실제 공개 URL 작동 여부는 구분하여 확인합니다.

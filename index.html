@@ -144,7 +144,7 @@ function setTab(t){
 }
 function loadEps(){
  if(my.loaded)return;my.loaded=true;
- fetch('greeking/episodes.json').then(r=>r.json()).then(d=>{my.eps=d;renderEps()})
+ fetch('classical-mythology/episodes.json').then(r=>r.json()).then(d=>{my.eps=d;renderEps()})
   .catch(()=>{my.loaded=false;$('#epList').innerHTML='<p class="empty">이야기를 불러오지 못했어요. 새로고침 해주세요.</p>'});
 }
 const posKey=e=>'gk-pos-'+e.id,doneKey=e=>'gk-done-'+e.id;
