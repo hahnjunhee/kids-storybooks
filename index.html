@@ -229,7 +229,7 @@ function showScript(){
   $('#gkScrTxt').innerHTML=txt.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
    if(/^#\s/.test(l)||/^##\s+(?!\d)/.test(l))return '';
    if(/^##\s/.test(l))return '<h4>'+esc(l.replace(/^##\s*/,''))+'</h4>';
-   const m=l.match(/^(해설|오라클):\s*(.*)$/);
+   const m=l.match(/^(해설|오라클|여성|남성|아이|교훈):\s*(.*)$/);
    return m?'<p><span class="sp">'+m[1]+'</span> '+esc(m[2])+'</p>':'<p>'+esc(l)+'</p>';
   }).join('');
  };
