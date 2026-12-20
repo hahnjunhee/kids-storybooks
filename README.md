@@ -29,6 +29,11 @@ GitHub Pages 기반 공개 정적 그림책 도서관입니다. 모바일에서 
 - 공개하는 것은 아이용 9분+ 버전의 음성과 대본뿐이다. 원문 번역 대본은 이 저장소에 넣지 않는다(비공개 저장소에만 보관).
 - 마스터 음성은 저장소에 넣지 않는다. 새 에피소드는 `classical-mythology/episodes.json`에 한 항목을 추가하고 음성·대본 파일을 넣는다.
 
+## 세계 옛이야기 탭
+책장 상단의 세 번째 탭이다(`#folktales`). 세계 각 나라 옛이야기를 아이용으로 다시 쓴 각색본의 음성과 대본을 제공하며, 신화 듣기와 같은 플레이어를 쓴다.
+- 목록: `world-folktales/episodes.json` · 음성: `world-folktales/audio/<slug>.opus` · 대본: `world-folktales/scripts/<slug>.md`
+- 제작·검토 원본은 `hahnjunhee/my-claude`의 `podcasts/world-folktales/`에 있다. 이 저장소에는 확정된 아이용 음성·대본만 넣는다.
+
 ## GitHub Pages
 `main` 브랜치 루트에서 공개합니다. 커밋 완료와 실제 공개 URL 작동 여부는 구분하여 확인합니다.
 
