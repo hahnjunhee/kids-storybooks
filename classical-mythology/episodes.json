@@ -1,0 +1,6 @@
+[
+  {"id":"s1e1","num":"1화","title":"이아손과 황금 양털","desc":"황금 양털을 찾아 아르고호를 타고 떠난 모험","emoji":"🐏","dur":621,"audio":"classical-mythology/audio/s1e1.opus","script":"classical-mythology/scripts/s1e1.md",
+   "notes":["원작 팟캐스트를 아이용으로 다시 쓴 각색본이에요.","문장을 짧게 하고 질문과 소리 흉내를 넣어 듣기 편하게 다듬었어요."]},
+  {"id":"s1e2","num":"2화","title":"파에톤과 태양의 마차","desc":"해님의 아들이 하늘을 달리는 마차를 몰게 된다면?","emoji":"☀️","dur":609,"audio":"classical-mythology/audio/s1e2.opus","script":"classical-mythology/scripts/s1e2.md",
+   "notes":["원작 팟캐스트를 아이용으로 다시 쓴 각색본이에요.","9분이 넘는 긴 이야기예요."]}
+]
