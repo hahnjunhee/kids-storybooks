@@ -5,13 +5,14 @@
   "title": "이아손과 황금 양털",
   "desc": "황금 양털을 찾아 아르고호를 타고 떠난 모험",
   "emoji": "🐏",
-  "dur": 621,
+  "dur": 740,
   "audio": "classical-mythology/audio/s1e1.opus",
   "script": "classical-mythology/scripts/s1e1.md",
   "notes": [
    "원작 팟캐스트를 아이용으로 다시 쓴 각색본이에요.",
-   "문장을 짧게 하고 질문과 소리 흉내를 넣어 듣기 편하게 다듬었어요."
-  ]
+   "세 명의 진행자가 함께 들려줘요."
+  ],
+  "v": 2
  },
  {
   "id": "s1e2",
@@ -34,13 +35,41 @@
   "title": "고대 그리스 괴물들의 잔치",
   "desc": "스핑크스, 키클롭스, 스킬라! 수수께끼와 꾀로 괴물을 만나요",
   "emoji": "👁️",
-  "dur": 684,
+  "dur": 759,
   "audio": "classical-mythology/audio/s1e3.opus",
   "script": "classical-mythology/scripts/s1e3.md",
   "notes": [
    "원작 팟캐스트를 아이용으로 다시 쓴 각색본이에요.",
-   "여성·남성·아이·교훈 네 목소리로 들려줘요.",
-   "괴물이 나오는 장면은 짧고 부드럽게 줄였어요."
+   "세 명의 진행자가 함께 들려줘요."
+  ],
+  "v": 2
+ },
+ {
+  "id": "s1e4",
+  "num": "4화",
+  "title": "에코와 나르키소스",
+  "desc": "숲의 님프 에코는 왜 남의 말끝만 따라 하게 되었을까요?",
+  "emoji": "🌿",
+  "dur": 850,
+  "audio": "classical-mythology/audio/s1e4.opus",
+  "script": "classical-mythology/scripts/s1e4.md",
+  "notes": [
+   "원작 팟캐스트를 아이용으로 다시 쓴 각색본이에요.",
+   "세 명의 진행자가 함께 들려줘요."
+  ]
+ },
+ {
+  "id": "s1e5",
+  "num": "5화",
+  "title": "길쌈꾼 아라크네",
+  "desc": "베 짜기 솜씨를 뽐낸 아라크네와 여신 아테나의 내기",
+  "emoji": "🕸️",
+  "dur": 698,
+  "audio": "classical-mythology/audio/s1e5.opus",
+  "script": "classical-mythology/scripts/s1e5.md",
+  "notes": [
+   "원작 팟캐스트를 아이용으로 다시 쓴 각색본이에요.",
+   "세 명의 진행자가 함께 들려줘요."
   ]
  }
 ]
