@@ -1,0 +1,29 @@
+{
+  "series": "classical-mythology",
+  "title": "Classical Mythology",
+  "language": "ko",
+  "episodes": [
+    {
+      "id": "s1e1",
+      "season": 1,
+      "episode": 1,
+      "title": "이아손과 황금 양털",
+      "titleEn": "Jason and the Quest for the Golden Fleece",
+      "audio": "classical-mythology/audio/s1e1.opus",
+      "script": "classical-mythology/scripts/s1e1.md",
+      "duration": "10:21",
+      "durationSec": 621
+    },
+    {
+      "id": "s1e2",
+      "season": 1,
+      "episode": 2,
+      "title": "파에톤과 태양의 마차",
+      "titleEn": "Phaethon and the Sun Chariot",
+      "audio": "classical-mythology/audio/s1e2.opus",
+      "script": "classical-mythology/scripts/s1e2.md",
+      "duration": "10:09",
+      "durationSec": 609
+    }
+  ]
+}
