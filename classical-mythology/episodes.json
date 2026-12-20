@@ -64,12 +64,13 @@
   "title": "길쌈꾼 아라크네",
   "desc": "베 짜기 솜씨를 뽐낸 아라크네와 여신 아테나의 내기",
   "emoji": "🕸️",
-  "dur": 698,
+  "dur": 677,
   "audio": "classical-mythology/audio/s1e5.opus",
   "script": "classical-mythology/scripts/s1e5.md",
   "notes": [
    "원작 팟캐스트를 아이용으로 다시 쓴 각색본이에요.",
    "세 명의 진행자가 함께 들려줘요."
-  ]
+  ],
+  "v": 2
  }
 ]
