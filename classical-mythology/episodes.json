@@ -86,5 +86,61 @@
    "원작 팟캐스트를 아이용으로 다시 쓴 각색본이에요.",
    "세 명의 진행자가 함께 들려줘요."
   ]
+ },
+ {
+  "id": "s2e2",
+  "num": "시즌2 2화",
+  "title": "오르페우스와 에우리디케",
+  "desc": "리라를 연주하는 음악가가 사랑하는 사람을 찾아 저승으로 가요",
+  "emoji": "🎶",
+  "dur": 760,
+  "audio": "classical-mythology/audio/s2e2.opus",
+  "script": "classical-mythology/scripts/s2e2.md",
+  "notes": [
+   "원작 팟캐스트를 아이용으로 다시 쓴 각색본이에요.",
+   "세 명의 진행자가 함께 들려줘요."
+  ]
+ },
+ {
+  "id": "s2e3",
+  "num": "시즌2 3화",
+  "title": "여전사 아탈란테",
+  "desc": "숲에서 자란 빠른 여전사와 황금 사과 달리기 경주",
+  "emoji": "🏹",
+  "dur": 763,
+  "audio": "classical-mythology/audio/s2e3.opus",
+  "script": "classical-mythology/scripts/s2e3.md",
+  "notes": [
+   "원작 팟캐스트를 아이용으로 다시 쓴 각색본이에요.",
+   "세 명의 진행자가 함께 들려줘요."
+  ]
+ },
+ {
+  "id": "s2e4",
+  "num": "시즌2 4화",
+  "title": "다이달로스와 이카로스",
+  "desc": "밀랍과 깃털로 만든 날개로 하늘을 난 아버지와 아들",
+  "emoji": "🪶",
+  "dur": 750,
+  "audio": "classical-mythology/audio/s2e4.opus",
+  "script": "classical-mythology/scripts/s2e4.md",
+  "notes": [
+   "원작 팟캐스트를 아이용으로 다시 쓴 각색본이에요.",
+   "세 명의 진행자가 함께 들려줘요."
+  ]
+ },
+ {
+  "id": "s2e5",
+  "num": "시즌2 5화",
+  "title": "고대 그리스의 지명수배자들",
+  "desc": "욕심과 속임수로 벌을 받은 신화 속 말썽꾸러기들",
+  "emoji": "🪨",
+  "dur": 691,
+  "audio": "classical-mythology/audio/s2e5.opus",
+  "script": "classical-mythology/scripts/s2e5.md",
+  "notes": [
+   "원작 팟캐스트를 아이용으로 다시 쓴 각색본이에요.",
+   "세 명의 진행자가 함께 들려줘요."
+  ]
  }
 ]
