@@ -72,5 +72,19 @@
    "세 명의 진행자가 함께 들려줘요."
   ],
   "v": 2
+ },
+ {
+  "id": "s2e1",
+  "num": "시즌2 1화",
+  "title": "테세우스와 미노타우로스",
+  "desc": "실타래 하나로 어두운 미궁에 들어간 영웅 이야기",
+  "emoji": "🐂",
+  "dur": 708,
+  "audio": "classical-mythology/audio/s2e1.opus",
+  "script": "classical-mythology/scripts/s2e1.md",
+  "notes": [
+   "원작 팟캐스트를 아이용으로 다시 쓴 각색본이에요.",
+   "세 명의 진행자가 함께 들려줘요."
+  ]
  }
 ]
