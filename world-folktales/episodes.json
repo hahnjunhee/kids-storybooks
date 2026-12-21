@@ -28,5 +28,50 @@
    "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
   ],
   "v": 1
+ },
+ {
+  "id": "wf-little-cu",
+  "num": "3화",
+  "title": "작은 새 쿠",
+  "desc": "깃털 없는 작은 새 쿠와 비둘기의 약속 이야기 (멕시코·푸에르토리코)",
+  "emoji": "🐦",
+  "dur": 615,
+  "audio": "world-folktales/audio/little-cu.opus",
+  "script": "world-folktales/scripts/little-cu.md",
+  "notes": [
+   "멕시코와 푸에르토리코에서 전해 오는 옛이야기를 아이용으로 다시 쓴 각색본이에요.",
+   "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "wf-written-in-the-stars",
+  "num": "4화",
+  "title": "별에 쓰인 이야기",
+  "desc": "황금 산과 우드, 그리고 별을 읽는 공주 이야기 (모로코 유대인 공동체)",
+  "emoji": "⭐",
+  "dur": 646,
+  "audio": "world-folktales/audio/written-in-the-stars.opus",
+  "script": "world-folktales/scripts/written-in-the-stars.md",
+  "notes": [
+   "모로코 유대인 공동체의 옛이야기에서 영감을 얻은 이야기를 아이용으로 다시 쓴 각색본이에요.",
+   "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "wf-round-mossy-stone",
+  "num": "5화",
+  "title": "이끼 낀 둥근 돌",
+  "desc": "잠들게 하는 주문이 새겨진 돌과 꾀 많은 거미 아난시 (서아프리카 아난시 이야기)",
+  "emoji": "🪨",
+  "dur": 686,
+  "audio": "world-folktales/audio/round-mossy-stone.opus",
+  "script": "world-folktales/scripts/round-mossy-stone.md",
+  "notes": [
+   "서아프리카에 전해 오는 아난시 이야기(특정 국가·판본은 확인되지 않았어요)를 아이용으로 다시 쓴 각색본이에요.",
+   "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
+  ],
+  "v": 1
  }
 ]
