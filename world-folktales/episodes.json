@@ -73,5 +73,65 @@
    "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
   ],
   "v": 1
+ },
+ {
+  "id": "wf-rice-cakes-oni",
+  "num": "6화",
+  "title": "쌀과자와 오니",
+  "desc": "바삭한 쌀과자가 굴러가 오니의 동굴로! 엄마와 아들의 꾀 이야기 (일본)",
+  "emoji": "🍙",
+  "dur": 611,
+  "audio": "world-folktales/audio/rice-cakes-oni.opus",
+  "script": "world-folktales/scripts/rice-cakes-oni.md",
+  "notes": [
+   "일본의 옛이야기를 아이용으로 다시 쓴 각색본이에요. 유사한 일본 옛이야기가 있지만 직접 바탕이 된 이야기는 확인되지 않았어요.",
+   "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "wf-nine-sticks",
+  "num": "7화",
+  "title": "아홉 개의 막대기",
+  "desc": "사라진 다이아몬드 반지와 지혜로운 비르발 이야기 (인도)",
+  "emoji": "💍",
+  "dur": 525,
+  "audio": "world-folktales/audio/nine-sticks.opus",
+  "script": "world-folktales/scripts/nine-sticks.md",
+  "notes": [
+   "인도에 전해 오는 황제와 비르발 이야기 전통에서 영감을 얻은 이야기를 아이용으로 다시 쓴 각색본이에요.",
+   "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "wf-magic-cloth",
+  "num": "8화",
+  "title": "마법의 천",
+  "desc": "어머니의 천을 찾아 떠난 세 아들과 요정들 이야기 (중국)",
+  "emoji": "🧵",
+  "dur": 667,
+  "audio": "world-folktales/audio/magic-cloth.opus",
+  "script": "world-folktales/scripts/magic-cloth.md",
+  "notes": [
+   "중국 이야기를 아이용으로 다시 쓴 각색본이에요. 비슷한 장족 민담 《한 폭의 장금》이 있지만 직접 바탕이 된 이야기는 확인되지 않았어요.",
+   "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "wf-very-busy-fairies",
+  "num": "9화",
+  "title": "너무 바쁜 요정들",
+  "desc": "집안일이 싫다고 했더니 요정들이 몰려왔어요! (아일랜드·스코틀랜드)",
+  "emoji": "🧚",
+  "dur": 562,
+  "audio": "world-folktales/audio/very-busy-fairies.opus",
+  "script": "world-folktales/scripts/very-busy-fairies.md",
+  "notes": [
+   "아일랜드와 스코틀랜드의 요정 이야기를 바탕으로 아이용으로 다시 쓴 각색본이에요. 정확히 같은 옛 저본은 확인되지 않았어요.",
+   "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
+  ],
+  "v": 1
  }
 ]
