@@ -133,5 +133,95 @@
    "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
   ],
   "v": 1
+ },
+ {
+  "id": "wf-mountain-spring",
+  "num": "10화",
+  "title": "신비한 샘물",
+  "desc": "산속 샘물을 마신 뒤 벌어진 놀라운 일 (한국·일본)",
+  "emoji": "💧",
+  "dur": 563,
+  "audio": "world-folktales/audio/mountain-spring.opus",
+  "script": "world-folktales/scripts/mountain-spring.md",
+  "notes": [
+   "한국과 일본에 전해 오는 '젊어지는 샘물' 이야기를 바탕으로 아이용으로 다시 쓴 각색본이에요.",
+   "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "wf-unselfish-shellfish",
+  "num": "11화",
+  "title": "조개 이야기",
+  "desc": "쌀 한 컵뿐인 농부와 딸, 그리고 남쪽 바다의 여왕 (인도네시아)",
+  "emoji": "🦪",
+  "dur": 589,
+  "audio": "world-folktales/audio/unselfish-shellfish.opus",
+  "script": "world-folktales/scripts/unselfish-shellfish.md",
+  "notes": [
+   "인도네시아 이야기로 소개된 내용을 아이용으로 다시 쓴 각색본이에요. 정확한 지역과 바탕 이야기는 확인되지 않았어요.",
+   "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "wf-the-drum",
+  "num": "12화",
+  "title": "신기한 북",
+  "desc": "북을 갖고 싶은 미리날리에게 이어지는 놀라운 하루 (인도)",
+  "emoji": "🥁",
+  "dur": 631,
+  "audio": "world-folktales/audio/the-drum.opus",
+  "script": "world-folktales/scripts/the-drum.md",
+  "notes": [
+   "인도 이야기를 아이용으로 다시 쓴 각색본이에요. 직접 바탕이 된 이야기는 확인되지 않았어요.",
+   "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "wf-porcupines-plan",
+  "num": "13화",
+  "title": "호저의 계획",
+  "desc": "사라진 해와 달을 되찾으러 간 꾀 많은 호저 (시베리아)",
+  "emoji": "🌞",
+  "dur": 609,
+  "audio": "world-folktales/audio/porcupines-plan.opus",
+  "script": "world-folktales/scripts/porcupines-plan.md",
+  "notes": [
+   "시베리아 원주민의 이야기로 소개된 내용을 아이용으로 다시 쓴 각색본이에요. 직접 바탕이 된 이야기는 확인되지 않았어요.",
+   "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "wf-cup-of-poi",
+  "num": "14화",
+  "title": "포이 한 그릇",
+  "desc": "낯선 할머니에게 포이를 나눠 준 아빠와 아들 (하와이)",
+  "emoji": "🌋",
+  "dur": 496,
+  "audio": "world-folktales/audio/cup-of-poi.opus",
+  "script": "world-folktales/scripts/cup-of-poi.md",
+  "notes": [
+   "하와이의 펠레 이야기를 아이용으로 다시 쓴 각색본이에요.",
+   "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "wf-bright-yellow-hat",
+  "num": "15화",
+  "title": "노란 모자",
+  "desc": "노란 모자를 쓰자 꽃들의 말이 들렸어요! (여러 문화권)",
+  "emoji": "👒",
+  "dur": 602,
+  "audio": "world-folktales/audio/bright-yellow-hat.opus",
+  "script": "world-folktales/scripts/bright-yellow-hat.md",
+  "notes": [
+   "여러 문화권에 뿌리를 둔 이야기로 소개된 내용을 아이용으로 다시 쓴 각색본이에요. 지역별 원래 판본은 확인되지 않았어요.",
+   "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
+  ],
+  "v": 1
  }
 ]
