@@ -31,6 +31,9 @@ html[data-editorial="dl003"] .story{font-size:20px;line-height:1.8}
 html[data-editorial="dl003"] .eyebrow{color:#45678e}
 html[data-editorial="dl003"] .illustration img{aspect-ratio:4/3;object-fit:contain}
 html[data-editorial="dl003"] .nar-bar button,html[data-editorial="dl003"] .nar-pager button{border-radius:6px}
+/* 낭독 중 문단 강조: 문단 시간 정보가 유효한 장면에서만 player.js가 붙인다 */
+.nar-highlight{background:rgba(245,228,172,.85);border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .2s}
+@media print{.nar-highlight{background:transparent}}
 html[data-editorial="dl003"] .nar-highlight{background:#f5e4ac;box-decoration-break:clone}
 @media(max-width:720px){html[data-editorial="dl003"] .spread{border-radius:0}}
 @media print{html[data-editorial="dl003"] .nar-highlight{background:transparent}html[data-editorial="dl003"] .story{font-size:14pt}}

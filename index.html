@@ -2,54 +2,117 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f9e9f7">
-<meta name="description" content="반짝반짝 그림책 도서관 — 용기와 다정함이 자라는 창작 그림책 도서관">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F7F9FC">
+<meta name="description" content="반짝반짝 그림책 도서관 — 용기와 다정함이 자라는 창작 그림책과 듣는 이야기">
 <title>반짝반짝 그림책 도서관 🦄</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E🦄%3C/text%3E%3C/svg%3E">
 <style>
-:root{font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#473b52;background:#fffaf8}
-*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}
-header{background:linear-gradient(135deg,#fce4f5,#e7f3ff 60%,#eaf8e6);padding:6px 12px}
-.bar{max-width:1200px;margin:auto;display:flex;align-items:center;gap:4px}
-h1{font-size:clamp(15px,3.6vw,24px);line-height:1.2;margin:0;color:#6a437b;flex:1;min-width:0}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer}
-.iconbtn{flex:none;width:44px;height:44px;border:0;background:transparent;border-radius:10px;display:grid;place-items:center;color:#69467b}
+:root{--bg:#F7F9FC;--ink:#17324D;--accent:#1F58A8;--soft:#EAF1FB;--line:#D8E3F2;--muted:#4F6680;--card:#fff;--nav-h:62px;--safe-b:env(safe-area-inset-bottom,0px);
+ font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0;padding-bottom:calc(var(--nav-h) + var(--safe-b) + 16px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+body.has-mini{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 84px)}[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:var(--bg);border-bottom:1px solid var(--line);padding:6px 12px;position:sticky;top:0;z-index:20}
+.bar{max-width:1200px;margin:auto;display:flex;align-items:center;gap:4px;min-height:44px}
+h1{font-size:clamp(17px,4vw,22px);line-height:1.2;margin:0;color:var(--ink);flex:1;min-width:0;font-weight:800}
+.iconbtn{flex:none;width:44px;height:44px;border:0;background:transparent;border-radius:12px;display:grid;place-items:center;color:var(--accent)}
 .iconbtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.iconbtn[aria-expanded=true],.iconbtn[aria-pressed=true]{background:#e8d9ef}
+.iconbtn[aria-expanded=true],.iconbtn[aria-pressed=true]{background:var(--soft)}
 main{max-width:1200px;margin:auto;padding:0 12px 24px}
-.tools{display:flex;gap:8px;padding:6px 0}.tools input,.tools select{min-height:44px;border:1px solid #eadce9;border-radius:10px;padding:0 10px;background:white}.tools input{width:100%;min-width:0}
-.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 0 6px;white-space:nowrap}.filter{flex:none;min-height:44px;border:0;border-radius:22px;padding:0 12px;background:#f1eaf3;color:#69467b;font-size:14px;font-weight:650}.filter[aria-pressed=true]{background:#77528a;color:white}
+.panel h2.ph{font-size:20px;margin:14px 2px 4px}.sub{margin:0 2px 8px;font-size:13px;color:var(--muted)}
+.sech{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 8px}.sech h2{margin:0;font-size:17px}
+.more{min-height:44px;border:0;background:none;color:var(--accent);font-weight:700;font-size:14px;padding:0 4px}
+/* 동화(기존 서가) */
+.tools{display:flex;gap:8px;padding:6px 0}.tools input,.tools select{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:#fff}.tools input{width:100%;min-width:0}
+.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0 8px;white-space:nowrap}.filter{flex:none;min-height:44px;border:1px solid var(--line);border-radius:22px;padding:0 14px;background:#fff;color:var(--ink);font-size:14px;font-weight:650}.filter[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 .books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
-.book{display:block;position:relative;text-decoration:none;color:inherit;min-width:0;text-align:center}.book img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#f3edf3;border-radius:12px}.book .content{padding:6px 2px}.book h3{font-size:15px;line-height:1.35;margin:0 0 3px;overflow-wrap:anywhere}.meta{font-size:12px;color:#6f5574}.resume{display:flex;align-items:center;gap:10px;background:#f1e8f4;border-radius:12px;padding:8px;margin:6px 0;text-decoration:none;color:inherit}.resume img{width:48px;height:40px;object-fit:cover;border-radius:6px}.resume small{display:block;font-size:11px}.resume b{font-size:14px}.empty{padding:24px;text-align:center}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}footer{text-align:center;padding:12px;font-size:12px;color:#756a78}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #77528a;outline-offset:2px}
+.book{display:block;position:relative;text-decoration:none;color:inherit;min-width:0;text-align:center}.book img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--soft);border-radius:12px}.book .content{padding:6px 2px}.book h3{font-size:15px;line-height:1.35;margin:0 0 3px;overflow-wrap:anywhere}
+.meta{font-size:12px;color:var(--muted)}
+.resume{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:8px;margin:6px 0;text-decoration:none;color:inherit}.resume img{width:48px;height:40px;object-fit:cover;border-radius:6px}.resume small{display:block;font-size:11px;color:var(--muted)}.resume b{font-size:14px}
+.empty{padding:24px;text-align:center;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+footer{text-align:center;padding:12px;font-size:12px;color:var(--muted)}
 @media(min-width:600px){.books{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}@media(min-width:900px){.books{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:1200px){.books{grid-template-columns:repeat(5,minmax(0,1fr))}}
-
-.tabs2{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:8px 0 2px;padding:4px;border-radius:16px;background:#f1eaf3}.tabs2 button{min-height:46px;border:0;border-radius:12px;background:transparent;color:#69467b;font-weight:800;font-size:13px;padding:0 2px;white-space:nowrap}.tabs2 button[aria-selected=true]{background:#fff;color:#77528a;box-shadow:0 1px 4px rgba(90,60,110,.18)}
-.mh{padding:10px 2px 2px}.mh h2{margin:0;font-size:20px;color:#6a437b}.mh p{margin:4px 0 0;font-size:13px;color:#6f5574}
-.ep{display:flex;gap:10px;align-items:center;margin:10px 0;padding:12px;border:1px solid #eadce9;border-radius:18px;background:#fff;width:100%;text-align:left;min-height:76px}.ep .em{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:28px;flex:none;background:#f1eaf3}.ep b{display:block;font-size:15.5px;line-height:1.3}.ep small{display:block;font-size:12.5px;color:#6f5574}.ep .go{margin-left:auto;width:44px;height:44px;border-radius:50%;background:#77528a;color:#fff;display:grid;place-items:center;flex:none}
-.soon{margin:10px 0;padding:14px;border-radius:18px;border:1px dashed #eadce9;color:#6f5574;font-size:13px;text-align:center}
-body.has-mini{padding-bottom:84px}
-.gkmini{position:fixed;left:8px;right:8px;bottom:8px;z-index:30;max-width:560px;margin:auto;padding:8px 10px;border-radius:16px;background:#2f2338;color:#fff;display:flex;align-items:center;gap:10px}.gkmini .t{flex:1;min-width:0;text-align:left;border:0;background:none;color:#fff;min-height:44px}.gkmini .t b{display:block;font-size:14px;line-height:1.25}.gkmini .t small{opacity:.8;font-size:12px}.gkmini .pp{width:44px;height:44px;border-radius:50%;border:0;background:#f6c96b;color:#2b1c00;font-size:17px}
-.gkback{position:fixed;inset:0;z-index:40;background:rgba(20,12,30,.55);display:flex;align-items:flex-end;justify-content:center}.gksheet{width:100%;max-width:560px;max-height:92%;overflow-y:auto;background:#fffaf8;border-radius:22px 22px 0 0;padding:14px 16px 22px}
-.gksheet .x{float:right;width:44px;height:44px;border-radius:50%;border:0;background:#f1eaf3;font-size:16px;color:#69467b}.gkbig{width:140px;height:140px;border-radius:30px;margin:6px auto 8px;display:grid;place-items:center;font-size:66px;background:#f1eaf3}
-.gksheet input[type=range]{width:100%;accent-color:#77528a;height:28px}.gktimes{display:flex;justify-content:space-between;font-size:12px;color:#6f5574}
-.gkctr{display:flex;justify-content:center;align-items:center;gap:12px;margin:4px 0 10px}.gkctr button{width:48px;height:48px;border-radius:50%;border:0;background:#f1eaf3;color:#69467b;font-size:13px;font-weight:800}.gkctr .pl{width:64px;height:64px;background:#77528a;color:#fff;font-size:24px}
-.gktl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.gktl button{min-height:46px;border-radius:14px;border:1px solid #eadce9;background:#fff;font-size:12.5px;line-height:1.25;color:#473b52}.gktl button[aria-pressed=true]{background:#77528a;color:#fff;border-color:#77528a}
-.gktm{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.gktm button{min-height:44px;padding:0 13px;border-radius:22px;border:0;background:#f1eaf3;color:#69467b;font-weight:650;font-size:14px}.gktm button[aria-pressed=true]{background:#77528a;color:#fff}
-.gkscript{font-size:17px;line-height:1.85;margin-top:10px}.gkscript h4{margin:14px 0 2px;color:#6a437b;font-size:15px}.gkscript p{margin:6px 0}.gkscript .sp{font-weight:800;color:#77528a}
-.gknote{margin-top:10px;padding:8px 12px;border:1px dashed #77528a;border-radius:12px;font-size:13px;color:#6f5574}.gknote ul{margin:4px 0 0;padding-left:18px}
-.gktoast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:50;background:#473b52;color:#fff;border-radius:999px;padding:7px 14px;font-size:12.5px;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center}.gktoast.on{opacity:1}
+.books.home4{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:600px){.books.home4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* 홈 이어서 카드 */
+.cards{display:grid;gap:10px}@media(min-width:700px){.cards{grid-template-columns:1fr 1fr}}
+.card{display:flex;align-items:center;gap:12px;width:100%;min-height:76px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:left;text-decoration:none;color:inherit}
+.card .th{width:56px;height:56px;border-radius:12px;flex:none;display:grid;place-items:center;font-size:28px;background:var(--soft);overflow:hidden}.card .th img{width:100%;height:100%;object-fit:cover}
+.card .tx{flex:1;min-width:0}.card small{display:block;font-size:12px;color:var(--muted)}.card b{display:block;font-size:15.5px;line-height:1.3;margin:1px 0 3px;overflow-wrap:anywhere}
+.card .go{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none;font-size:15px}
+.prog{display:block;height:4px;border-radius:2px;background:var(--soft);overflow:hidden;margin-top:5px}.prog i{display:block;height:100%;background:var(--accent)}
+.note{font-size:13.5px;color:var(--muted);padding:14px;border:1px dashed var(--line);border-radius:14px;background:#fff;margin:0}
+/* 팟캐스트 접이식 목록 */
+.series{border:1px solid var(--line);border-radius:16px;background:#fff;margin:10px 0;overflow:hidden}
+.sh{margin:0;font-size:inherit}.srow{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:10px 12px;border:0;background:none;text-align:left}
+.srow .art{width:52px;height:52px;border-radius:12px;flex:none;overflow:hidden;background:var(--soft)}.srow .art img{width:100%;height:100%;display:block}
+.srow .tx{flex:1;min-width:0}.srow b{display:block;font-size:16px}.srow small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.srow .chev{font-size:22px;color:var(--accent);transition:transform .2s;width:24px;text-align:center}.srow[aria-expanded=true] .chev{transform:rotate(90deg)}
+.srow:disabled{opacity:.62}.srow:disabled .chev{visibility:hidden}
+.retry{margin:0 12px 12px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 14px;color:var(--accent);font-weight:700}
+.eps{border-top:1px solid var(--line);padding:4px 10px 10px}
+.ep{display:flex;gap:10px;align-items:center;margin:8px 0 0;padding:10px;border:1px solid var(--line);border-radius:14px;background:#fff;width:100%;text-align:left;min-height:68px}
+.ep.cur{border-color:var(--accent);background:var(--soft)}.ep .em{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:24px;flex:none;background:var(--soft)}
+.ep .tx{flex:1;min-width:0}.ep b{display:block;font-size:15px;line-height:1.3}.ep small{display:block;font-size:12px;color:var(--muted)}.ep .done{color:var(--accent);font-weight:700}
+.ep .go{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none;font-size:13px}
+.credit{font-size:12px;color:var(--muted);text-align:center;margin:12px 4px 2px}
+/* 검색 탭 */
+.sbox{display:flex;gap:8px;margin:12px 0 4px}.sbox input{flex:1;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:#fff;font-size:16px}
+.rgh{font-size:15px;margin:18px 2px 6px}.rlist{display:grid;gap:8px}
+/* 하단 메뉴 */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:25;background:#fff;border-top:1px solid var(--line);padding:0 env(safe-area-inset-right,0px) var(--safe-b) env(safe-area-inset-left,0px)}
+nav.bottom .in{max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h)}
+nav.bottom button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:12px;font-weight:650;min-height:48px}
+nav.bottom svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.bottom button[aria-current=page]{color:var(--accent)}nav.bottom button[aria-current=page] svg{stroke-width:2.3}
+/* 미니 플레이어 */
+.gkmini{position:fixed;left:8px;right:8px;bottom:calc(var(--nav-h) + var(--safe-b) + 8px);z-index:24;max-width:560px;margin:auto;padding:6px 8px;border-radius:16px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(23,50,77,.25)}
+.gkmini .t{flex:1;min-width:0;text-align:left;border:0;background:none;color:#fff;min-height:48px;padding:0 6px}.gkmini .t b{display:block;font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gkmini .t small{opacity:.85;font-size:12px}
+.gkmini .pp{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:16px;flex:none}.gkmini .cl{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:#fff;font-size:16px;flex:none}
+/* 전체 플레이어 */
+.gkback{position:fixed;inset:0;z-index:40;background:rgba(15,30,50,.5);display:flex;align-items:flex-end;justify-content:center}
+.gksheet{width:100%;max-width:560px;max-height:92%;overflow-y:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:0 16px calc(22px + var(--safe-b))}
+.gkfix{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:12px;padding-bottom:6px}
+.gksheet .x{float:right;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:16px;color:var(--ink)}
+#gkNum{text-align:center;padding-top:12px}#gkT{margin:2px 0 0;text-align:center;font-size:20px;color:var(--ink)}
+.gkbig{width:132px;height:132px;border-radius:28px;margin:10px auto 6px;display:grid;place-items:center;font-size:64px;background:var(--soft)}
+.gksheet.scr-open .gkbig{display:none}
+.gksheet input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin-top:6px}.gktimes{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.gkctr{display:flex;justify-content:center;align-items:center;gap:14px;margin:4px 0 10px}.gkctr button{width:50px;height:50px;border-radius:50%;border:0;background:var(--soft);color:var(--accent);font-size:13px;font-weight:800}.gkctr .pl{width:66px;height:66px;background:var(--accent);color:#fff;font-size:24px}
+.gktl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.gktl button{min-height:46px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:13.5px;line-height:1.25;color:var(--ink);padding:4px 6px}.gktl button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.gkpop{margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff}.gkpop label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.gkpop .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.gkpop input{width:96px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font-size:16px}
+.gkpop button{min-height:44px;padding:0 14px;border-radius:22px;border:0;background:var(--soft);color:var(--accent);font-weight:700}.gkpop button.pri{background:var(--accent);color:#fff}
+.gkpop .err{color:#A32020;font-size:13px;margin:6px 0 0}.gkpop .hint{color:var(--muted);font-size:12.5px;margin:6px 0 0}
+.gkscript{font-size:17px;line-height:1.85;margin-top:10px}.gkscript h4{margin:14px 0 2px;color:var(--accent);font-size:15px}.gkscript p{margin:6px 0}.gkscript .sp{font-weight:800;color:var(--accent)}.gkscript .cue{color:var(--muted);font-size:.9em}
+.gknote{margin-top:10px;padding:8px 12px;border:1px dashed var(--line);border-radius:12px;font-size:13px;color:var(--muted)}.gknote ul{margin:4px 0 0;padding-left:18px}
+.gktoast{position:fixed;left:50%;bottom:calc(var(--nav-h) + var(--safe-b) + 84px);transform:translateX(-50%);z-index:50;background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center}.gktoast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header><div class="bar"><h1>🦄 반짝반짝 그림책</h1>
-<button class="iconbtn" id="searchToggle" aria-label="검색" aria-expanded="false" aria-controls="searchPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+<span id="shelfTools" hidden>
+<button class="iconbtn" id="searchToggle" aria-label="동화 검색" aria-expanded="false" aria-controls="searchPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
 <button class="iconbtn" id="recentToggle" aria-label="최근 열어본 책" aria-expanded="false" aria-controls="recentPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5M12 7v5l3 2"/></svg></button>
 <button class="iconbtn" id="shuffle" type="button" aria-label="책 순서 섞기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 4-3 5-5m3-4c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg></button>
-<button class="iconbtn" id="sortToggle" aria-label="정렬" aria-expanded="false" aria-controls="sortPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#fff"/><circle cx="15" cy="12" r="2" fill="#fff"/><circle cx="10" cy="18" r="2" fill="#fff"/></svg></button></div></header>
-<main><div class="tabs2" role="tablist" aria-label="도서관 구역"><button type="button" role="tab" id="tabBooks" data-tab="books" aria-selected="true">📚 그림책</button><button type="button" role="tab" id="tabMyth" data-tab="myth" aria-selected="false">🎧 신화 듣기</button><button type="button" role="tab" id="tabWorld" data-tab="world" aria-selected="false">🌍 세계 옛이야기</button></div>
-<div class="panel" id="shelfPanel">
+<button class="iconbtn" id="sortToggle" aria-label="정렬" aria-expanded="false" aria-controls="sortPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#fff"/><circle cx="15" cy="12" r="2" fill="#fff"/><circle cx="10" cy="18" r="2" fill="#fff"/></svg></button>
+</span></div></header>
+<main>
+<section class="panel" id="homePanel" aria-label="홈">
+<div class="sech"><h2>이어서</h2></div>
+<div class="cards">
+<button class="card" id="contListen" type="button" hidden></button>
+<a class="card" id="contRead" hidden></a>
+</div>
+<p class="note" id="contEmpty" hidden>아직 듣거나 읽은 이야기가 없어요. 동화나 팟캐스트에서 골라 보세요.</p>
+<div class="sech"><h2>새로 나온 동화</h2><button class="more" type="button" data-tab="books">모두 보기 ›</button></div>
+<div class="books home4" id="homeBooks"></div>
+<p class="empty" id="homeErr" hidden>책 목록을 불러오지 못했어요. 새로고침 해주세요.</p>
+</section>
+
+<section class="panel" id="shelfPanel" aria-label="동화" hidden>
 <div id="recentPanel" hidden><a class="resume" id="resume" hidden></a><p id="noRecent" hidden>최근 열어본 책이 없어요.</p></div>
 <div class="tools" id="searchPanel" hidden><input id="q" type="search" placeholder="제목·내용으로 찾기" aria-label="그림책 검색"></div>
 <div class="tools" id="sortPanel" hidden><select id="sort" aria-label="정렬"><option value="new">최신순</option><option value="name">제목순</option><option value="shuffle" hidden>셔플 중</option></select></div>
@@ -57,68 +120,152 @@ body.has-mini{padding-bottom:84px}
 <p class="sr-only" id="count" aria-live="polite"></p>
 <div class="books" id="books"></div>
 <p class="empty" id="empty" hidden aria-live="polite">조건에 맞는 그림책이 없어요. ✨</p>
-</div>
-<div class="panel" id="mythPanel" role="tabpanel" aria-labelledby="tabMyth" hidden>
-<div class="mh"><h2>🎧 그리스 신화 듣기</h2><p>듣고, 읽고, 이야기해요</p></div>
-<div id="epList"></div>
-<div class="soon">새 이야기는 대본과 음성이 준비되면 하나씩 올라와요 ✨</div>
-<p class="meta" style="text-align:center">원작: National Geographic Kids 팟캐스트 《Greeking Out》을 아이용으로 다시 쓴 각색본이에요.</p>
-</div>
-<div class="panel" id="worldPanel" role="tabpanel" aria-labelledby="tabWorld" hidden>
-<div class="mh"><h2>🌍 세계 옛이야기</h2><p>한 나라, 한 이야기, 한 가지 발견</p></div>
-<div id="wfList"></div>
-<div class="soon">새 이야기는 대본과 음성이 준비되면 하나씩 올라와요 ✨</div>
-<p class="meta" style="text-align:center">세계 여러 나라에서 전해 내려온 옛이야기를 아이용으로 다시 쓴 각색본이에요.</p>
-</div>
+</section>
+
+<section class="panel" id="podPanel" aria-label="팟캐스트" hidden>
+<h2 class="ph">팟캐스트</h2><p class="sub">시리즈를 눌러 회차를 펼쳐 보세요. 듣고, 읽고, 이야기해요.</p>
+<div id="seriesList"></div>
+</section>
+
+<section class="panel" id="findPanel" aria-label="검색" hidden>
+<h2 class="ph">검색</h2>
+<div class="sbox"><input id="sq" type="search" placeholder="동화·팟캐스트 제목으로 찾기" aria-label="동화와 팟캐스트 검색" autocomplete="off"></div>
+<div id="sRes" aria-live="polite"></div>
+</section>
 </main>
-<div class="gkmini" id="gkMini" hidden><button class="t" id="gkOpen" type="button"><b id="gkMiniT"></b><small id="gkMiniS"></small></button><button class="pp" id="gkMiniPP" type="button" aria-label="재생/일시정지">▶</button></div>
+<footer>Made with love for little readers ✨</footer>
+
+<nav class="bottom" aria-label="도서관 메뉴"><div class="in">
+<button type="button" id="navHome" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>홈</button>
+<button type="button" id="navBooks" data-tab="books"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>동화</button>
+<button type="button" id="navPod" data-tab="pod"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></svg>팟캐스트</button>
+<button type="button" id="navFind" data-tab="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>검색</button>
+</div></nav>
+
+<div class="gkmini" id="gkMini" hidden><button class="t" id="gkOpen" type="button" aria-label="전체 재생기 열기"><b id="gkMiniT"></b><small id="gkMiniS"></small></button><button class="pp" id="gkMiniPP" type="button" aria-label="재생">▶</button><button class="cl" id="gkMiniX" type="button" aria-label="듣기 끝내고 미니 플레이어 닫기">✕</button></div>
 <div class="gkback" id="gkBack" hidden><section class="gksheet" id="gkSheet" role="dialog" aria-modal="true" aria-labelledby="gkT" tabindex="-1">
-<button class="x" id="gkClose" type="button" aria-label="닫기">✕</button><div class="meta" id="gkNum"></div><div class="gkbig" id="gkEm" aria-hidden="true"></div><h2 id="gkT" style="margin:0;text-align:center;font-size:20px;color:#473b52"></h2>
+<div class="gkfix">
+<button class="x" id="gkClose" type="button" aria-label="전체 재생기 닫기">✕</button><div class="meta" id="gkNum"></div><h2 id="gkT"></h2>
+<div class="gkbig" id="gkEm" aria-hidden="true"></div>
 <input type="range" id="gkSeek" min="0" max="1" step="1" value="0" aria-label="듣기 위치"><div class="gktimes"><span id="gkCur">0:00</span><span id="gkDur">0:00</span></div>
-<div class="gkctr"><button id="gkB" type="button" aria-label="15초 뒤로">−15</button><button class="pl" id="gkPP" type="button" aria-label="재생/일시정지">▶</button><button id="gkF" type="button" aria-label="15초 앞으로">+15</button></div>
-<div class="gktl"><button id="gkScrBtn" type="button" aria-pressed="false">📖 대본 보기</button><button id="gkTmBtn" type="button" aria-pressed="false">🌙 <span id="gkTmLbl">취침 타이머</span></button><button id="gkNext" type="button">다음 이야기 ⏭</button></div>
-<div class="gktm" id="gkTm" hidden><button type="button" data-tm="10">10분</button><button type="button" data-tm="20">20분</button><button type="button" data-tm="30">30분</button><button type="button" data-tm="end">이야기 끝까지</button><button type="button" data-tm="off">끄기</button></div>
+<div class="gkctr"><button id="gkB" type="button" aria-label="15초 뒤로">−15</button><button class="pl" id="gkPP" type="button" aria-label="재생">▶</button><button id="gkF" type="button" aria-label="15초 앞으로">+15</button></div>
+<div class="gktl"><button id="gkScrBtn" type="button" aria-pressed="false">📖 대본 보기</button><button id="gkNext" type="button">다음 이야기 ⏭</button>
+<button id="gkCont" type="button"></button><button id="gkTmBtn" type="button" aria-pressed="false" aria-haspopup="dialog">🌙 <span id="gkTmLbl">취침 타이머</span></button></div>
+<div class="gkpop" id="gkTm" role="group" aria-label="취침 타이머 시간" hidden>
+<label for="gkTmIn">취침 타이머 시간(분)</label>
+<div class="row"><input id="gkTmIn" type="number" inputmode="numeric" min="1" max="180" step="1"><button class="pri" id="gkTmSet" type="button">이 시간으로</button><button id="gkTmOff" type="button">타이머 끄기</button><button id="gkTmCancel" type="button">닫기</button></div>
+<p class="err" id="gkTmErr" role="alert" hidden></p><p class="hint">1~180분. 시간이 다 되면 듣던 이야기가 끝날 때 멈춰요.</p>
+</div>
+</div>
 <div id="gkScr" hidden><div class="gkscript" id="gkScrTxt"></div><div class="gknote" id="gkNote"></div></div>
 </section></div>
 <div class="gktoast" id="gkToast" role="status" aria-live="polite"></div>
-<audio id="gkAu" preload="none"></audio>
-<footer>Made with love for little readers ✨</footer>
+<audio id="gkAu" preload="none" playsinline></audio>
 <script>
-const TOPICS=[['all','전체'],['friendship','친구와 용기'],['habit','생활습관'],['feelings','마음과 감정'],['science','과학 탐험']];
-const $=s=>document.querySelector(s);
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-let books=[],topic=location.hash.slice(1)||'all';
-const HT={'#myth':'myth','#folktales':'world'};
-let tab=HT[location.hash]||'books';
-if(!TOPICS.some(t=>t[0]===topic))topic='all';
-const key='library-v32';let saved={};try{saved=JSON.parse(sessionStorage.getItem(key)||'{}')||{}}catch(e){}
-const back=performance.getEntriesByType('navigation')[0]?.type==='back_forward';
+const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const toast=m=>{const t=$('#gkToast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+const base=h=>{try{return decodeURIComponent(String(h).split('/').pop())}catch(e){return String(h).split('/').pop()}};
+
+/* ===== 데이터: 기존 JSON 3개를 그대로 읽는다(새 원장 없음) ===== */
+const TOPICS=[['all','전체'],['friendship','친구와 용기'],['habit','생활습관'],['feelings','마음과 감정'],['science','과학 탐험']];
+const SERIES=[
+ {key:'myth',name:'그리스 신화',file:'classical-mythology/episodes.json',art:'assets/podcast/podcast-myth.png',label:'아이용(9분+)',credit:'원작: National Geographic Kids 팟캐스트 《Greeking Out》을 아이용으로 다시 쓴 각색본이에요.'},
+ {key:'folktales-1',name:'세계 옛이야기 1',file:'world-folktales/episodes.json',art:'assets/podcast/podcast-folktales.png',label:'아이용',credit:'세계 여러 나라에서 전해 내려온 옛이야기를 아이용으로 다시 쓴 각색본이에요.'},
+ {key:'folktales-2',name:'세계 옛이야기 2',file:'world-folktales/episodes.json',art:'assets/podcast/podcast-folktales.png',label:'아이용',credit:'세계 여러 나라에서 전해 내려온 옛이야기를 아이용으로 다시 쓴 각색본이에요.'}];
+const SER=Object.fromEntries(SERIES.map(s=>[s.key,s]));
+// series 필드가 없던 기존 공개 1~15화만 옛이야기 1로 본다. 새 회차는 series를 적어야 보인다.
+const LEGACY_FT1=new Set(['wf-catching-fire','wf-blowing-hot-and-cold','wf-little-cu','wf-written-in-the-stars','wf-round-mossy-stone','wf-rice-cakes-oni','wf-nine-sticks','wf-magic-cloth','wf-very-busy-fairies','wf-mountain-spring','wf-unselfish-shellfish','wf-the-drum','wf-porcupines-plan','wf-cup-of-poi','wf-bright-yellow-hat']);
+const P={series:{myth:[],'folktales-1':[],'folktales-2':[]},status:{},byId:new Map(),open:new Set()};
+let books=[],booksStatus='loading';
+const posKey=e=>'gk-pos-'+e.id,doneKey=e=>'gk-done-'+e.id;
+
+function ingest(file,data){
+ if(!Array.isArray(data))throw new Error('목록 형식 오류');
+ const dir=file.split('/')[0]+'/',out=[];
+ data.forEach((e,j)=>{
+  const okStr=(v,re)=>typeof v==='string'&&re.test(v)&&!v.includes('..');
+  if(!(e&&okStr(e.id,/^[\w-]{1,80}$/)&&typeof e.title==='string'&&e.title.trim()&&okStr(e.audio,/^[\w\/.-]+\.(opus|mp3|m4a|ogg)$/)&&e.audio.startsWith(dir)&&okStr(e.script,/^[\w\/.-]+\.md$/)&&e.script.startsWith(dir)&&Number.isFinite(e.dur)&&e.dur>0)){console.warn('목록에서 뺀 행(형식 오류)',file,j);return}
+  if(P.byId.has(e.id)){console.warn('목록에서 뺀 행(중복 ID)',e.id);return}
+  let key=null,order=0;
+  if(dir==='classical-mythology/'){const m=/^s(\d+)e(\d+)$/.exec(e.id);if(m&&(e.series==null||e.series==='myth')){key='myth';order=+m[1]*1000+ +m[2]}}
+  else{key=e.series!=null?e.series:(LEGACY_FT1.has(e.id)?'folktales-1':null);if(key!=='folktales-1'&&key!=='folktales-2')key=null;const n=/(\d+)\s*화/.exec(e.num||'');order=n?+n[1]:1e6+j}
+  if(!key){console.warn('목록에서 뺀 행(시리즈 확인 불가)',e.id);return}
+  if(e.v&&ls.get('gk-ver-'+e.id)!==String(e.v)){ls.del(posKey(e));ls.del(doneKey(e));ls.set('gk-ver-'+e.id,String(e.v))}
+  const ep=Object.assign({},e,{series:key,order,j,notes:Array.isArray(e.notes)?e.notes:[],num:String(e.num||''),emoji:String(e.emoji||'🎧')});
+  P.byId.set(ep.id,ep);out.push(ep);
+ });
+ out.forEach(ep=>P.series[ep.series].push(ep));
+ Object.values(P.series).forEach(l=>l.sort((a,b)=>a.order-b.order||a.j-b.j));
+}
+function loadPod(only){
+ const files=[...new Set(SERIES.map(s=>s.file))].filter(f=>!only||f===only);
+ files.forEach(f=>{P.status[f]='loading';SERIES.filter(s=>s.file===f).forEach(s=>{P.series[s.key].forEach(e=>P.byId.delete(e.id));P.series[s.key]=[]})});
+ renderSeries();
+ return Promise.allSettled(files.map(f=>fetch(f).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{ingest(f,d);P.status[f]='ok'}).catch(err=>{P.status[f]='error';console.warn('팟캐스트 목록을 불러오지 못함',f,err)})))
+  .then(()=>{renderSeries();renderHome();renderFind()});
+}
+const allEps=()=>SERIES.flatMap(s=>P.series[s.key]);
+
+/* ===== 탭·주소(기존 #myth·#folktales·주제 해시 호환) ===== */
+const TABS={home:'homePanel',books:'shelfPanel',pod:'podPanel',find:'findPanel'};
+let tab='home',topic='all';
+function route(h){
+ h=(h||'').replace(/^#/,'');
+ if(!h||h==='home')return{tab:'home'};
+ if(h==='books')return{tab:'books',topic:'all'};
+ if(TOPICS.some(t=>t[0]===h&&h!=='all'))return{tab:'books',topic:h};
+ if(h==='myth')return{tab:'pod',open:'myth'};
+ if(h==='folktales')return{tab:'pod',open:'folktales-1'};
+ if(h==='podcast')return{tab:'pod'};
+ if(h==='search')return{tab:'find'};
+ return{tab:'home'};
+}
+function hashFor(){
+ if(tab==='books')return topic==='all'?'#books':'#'+topic;
+ if(tab==='pod'){const o=[...P.open];return o.length===1&&o[0]==='myth'?'#myth':o.length===1&&o[0]==='folktales-1'?'#folktales':'#podcast'}
+ if(tab==='find')return'#search';
+ return location.pathname+location.search;
+}
+function setTab(t,opts){
+ opts=opts||{};tab=TABS[t]?t:'home';
+ for(const [k,id] of Object.entries(TABS))$('#'+id).hidden=k!==tab;
+ $$('nav.bottom [data-tab]').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ $('#shelfTools').hidden=tab!=='books';
+ if(tab!=='books')['searchPanel','recentPanel','sortPanel'].forEach(id=>{$('#'+id).hidden=true;});
+ else if($('#q').value){$('#searchPanel').hidden=false;$('#searchToggle').setAttribute('aria-expanded','true')}
+ if(!opts.keepHash)history.replaceState(null,'',hashFor());
+ if(!opts.keepScroll)scrollTo(0,0);
+ if(tab==='find'&&opts.focus)$('#sq').focus();
+ save();
+}
+
+/* ===== 동화 탭: 기존 서가 그대로(검색·정렬·셔플·주제·최근 책) ===== */
+const key='library-v32';let saved={};try{saved=JSON.parse(ss.get(key)||'{}')||{}}catch(e){saved={}}
+const back=(performance.getEntriesByType('navigation')[0]||{}).type==='back_forward';
 let order=Array.isArray(saved.order)?saved.order:[];
-if(back){$('#q').value=typeof saved.q==='string'?saved.q:'';if(TOPICS.some(t=>t[0]===saved.topic))topic=saved.topic;$('#sort').value=['new','name','shuffle'].includes(saved.sort)?saved.sort:'new'}
-function save(){try{sessionStorage.setItem(key,JSON.stringify({q:$('#q').value,topic,sort:$('#sort').value,order,y:scrollY}))}catch(e){}}
+function save(){ss.set(key,JSON.stringify({q:$('#q').value,topic,sort:$('#sort').value,order,y:scrollY,tab,open:[...P.open],sq:$('#sq').value}))}
 function shuffle(){order=books.map(b=>b.id);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}$('#sort').value='shuffle';render();save()}
 $('#shuffle').addEventListener('click',shuffle);
 for(const [button,panel] of [['searchToggle','searchPanel'],['recentToggle','recentPanel'],['sortToggle','sortPanel']]){
  $('#'+button).addEventListener('click',()=>{const open=$('#'+panel).hidden;$('#'+panel).hidden=!open;$('#'+button).setAttribute('aria-expanded',String(open));if(open&&panel==='searchPanel')$('#q').focus()});
 }
-if($('#q').value){$('#searchPanel').hidden=false;$('#searchToggle').setAttribute('aria-expanded','true')}
-
-addEventListener('pagehide',save);
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function filtersUI(){
  $('#filters').innerHTML=TOPICS.map(([k,l])=>{const n=k==='all'?books.length:books.filter(b=>b.tags.includes(k)).length;
-  return `<button class="filter" data-f="${k}" aria-pressed="${k===topic}">${({friendship:'친구',habit:'생활',feelings:'마음',science:'과학'})[k]||l}${k==='all'?' '+n:''}</button>`}).join('');
+  return `<button class="filter" type="button" data-f="${k}" aria-pressed="${k===topic}">${({friendship:'친구',habit:'생활',feelings:'마음',science:'과학'})[k]||l}${k==='all'?' '+n:''}</button>`}).join('');
 }
+const bookCard=b=>`<a class="book" href="${esc(b.href)}" data-id="${esc(b.id)}"><img src="${esc(b.cover)}" alt="${esc(b.alt)}" loading="lazy"><div class="content"><h3>${esc(b.title)}</h3>${b.publishedAt?`<div class="meta">${esc(b.publishedAt.replace(/-/g,'.'))}</div>`:''}</div></a>`;
 function render(){
  const q=$('#q').value.trim().toLowerCase();
  let list=books.filter(b=>(topic==='all'||b.tags.includes(topic))&&(!q||([b.title,b.desc,b.series,...b.tags,...TOPICS.filter(t=>b.tags.includes(t[0])).map(t=>t[1])].join(' ')).toLowerCase().includes(q)));
  const mode=$('#sort').value;$('#shuffle').setAttribute('aria-pressed',String(mode==='shuffle'));
  const rank=new Map(order.map((id,i)=>[id,i]));
  list.sort((a,b)=>mode==='name'?a.title.localeCompare(b.title,'ko'):mode==='shuffle'?(rank.get(a.id)??Infinity)-(rank.get(b.id)??Infinity)||b.no-a.no:(b.publishedAt||'').localeCompare(a.publishedAt||'')||b.no-a.no);
- $('#books').innerHTML=list.map(b=>`<a class="book" href="${b.href}" data-id="${b.id}">
-  
-  <img src="${b.cover}" alt="${esc(b.alt)}" loading="lazy">
-  <div class="content"><h3>${esc(b.title)}</h3>${b.publishedAt?`<div class="meta">${esc(b.publishedAt.replace(/-/g,'.'))}</div>`:''}</div></a>`).join('');
+ $('#books').innerHTML=list.map(bookCard).join('');
  $('#empty').hidden=list.length>0;
  $('#count').textContent=`그림책 ${list.length}권`;
 }
@@ -126,153 +273,276 @@ function resume(){
  const b=books.find(x=>x.id===ls.get('last')),el=$('#resume');
  $('#noRecent').hidden=!!b;if(!b){el.hidden=true;return}
  el.href=b.href;el.dataset.id=b.id;el.hidden=false;
- el.innerHTML=`<img src="${b.cover}" alt=""><span><small>최근 열어본 책</small><b>${esc(b.title)}</b></span>`;
+ el.innerHTML=`<img src="${esc(b.cover)}" alt=""><span><small>최근 열어본 책</small><b>${esc(b.title)}</b></span>`;
 }
-document.addEventListener('click',e=>{
- const f=e.target.closest('.filter');
- if(f){topic=f.dataset.f;history.replaceState(null,'',topic==='all'?location.pathname:'#'+topic);filtersUI();render();save();return}
- const a=e.target.closest('[data-id]');
- if(a){ls.set('last',a.dataset.id);save()}
-});
-$('#q').addEventListener('input',()=>{render();save()});$('#sort').addEventListener('change',()=>{render();save()});addEventListener('pageshow',e=>{if(e.persisted)resume()});
+$('#q').addEventListener('input',()=>{render();save()});$('#sort').addEventListener('change',()=>{render();save()});
 
-/* ---- 신화 듣기 탭 ---- */
-const au=$('#gkAu'),my={eps:[],all:{myth:[],world:[]},set:'myth',cur:-1,loaded:false,tm:null,tmEnd:false,last:0,saveAt:0,script:{}};
-const fmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
-function toast(m){const t=$('#gkToast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)}
-function setTab(t){
- tab=t;const mp=t==='myth',wp=t==='world',aud=mp||wp;
- $('#shelfPanel').hidden=aud;$('#mythPanel').hidden=!mp;$('#worldPanel').hidden=!wp;
- $('#tabBooks').setAttribute('aria-selected',String(!aud));$('#tabMyth').setAttribute('aria-selected',String(mp));$('#tabWorld').setAttribute('aria-selected',String(wp));
- document.querySelectorAll('header .iconbtn').forEach(b=>b.hidden=aud);
- if(aud){['searchPanel','recentPanel','sortPanel'].forEach(id=>$('#'+id).hidden=true);loadEps()}
- else{$('#q').value&&($('#searchPanel').hidden=false)}
- history.replaceState(null,'',mp?'#myth':wp?'#folktales':(topic==='all'?location.pathname:'#'+topic));
+/* ===== 홈: 이어듣기 1편 · 이어보기 1권 · 최근 동화 4권 ===== */
+function readRec(b){try{const r=JSON.parse(ls.get('ksb-read:'+base(b.href))||'null');return r&&typeof r==='object'?r:null}catch(e){return null}}
+function lastRead(){
+ let best=null;
+ books.forEach(b=>{const r=readRec(b);if(r&&r.t&&(!best||r.t>best.r.t))best={b,r}});
+ if(!best){const b=books.find(x=>x.id===ls.get('last'));if(b)best={b,r:readRec(b)}}
+ return best;
 }
-function loadEps(){
- if(my.loaded)return;my.loaded=true;
- const get=(k,u)=>fetch(u).then(r=>r.json()).then(d=>{my.all[k]=d;d.forEach(e=>{if(e.v&&ls.get('gk-ver-'+e.id)!==String(e.v)){ls.del('gk-pos-'+e.id);ls.del('gk-done-'+e.id);ls.set('gk-ver-'+e.id,String(e.v))}})});
- Promise.all([get('myth','classical-mythology/episodes.json'),get('world','world-folktales/episodes.json')]).then(renderEps)
-  .catch(()=>{my.loaded=false;$('#epList').innerHTML='<p class="empty">이야기를 불러오지 못했어요. 새로고침 해주세요.</p>'});
+function lastListen(){
+ const ok=e=>e&&!ls.get(doneKey(e))&&(Number(ls.get(posKey(e)))||0)>0;
+ const e=P.byId.get(ls.get('ksb-last-ep')||'');
+ if(ok(e))return e;
+ return allEps().find(ok)||null;
 }
-const posKey=e=>'gk-pos-'+e.id,doneKey=e=>'gk-done-'+e.id;
-function renderEps(){
- const row=(k,e,i)=>`<button class="ep" type="button" data-set="${k}" data-ep="${i}"><span class="em" aria-hidden="true">${e.emoji}</span><span><b>${esc(e.title)}</b><small>${esc(e.num)} · ${fmt(e.dur)} · 🎧 듣기 + 📖 대본${ls.get(doneKey(e))?' · ★ 들었어요':''}</small></span><span class="go" aria-hidden="true">▶</span></button>`;
- $('#epList').innerHTML=my.all.myth.map((e,i)=>row('myth',e,i)).join('');
- $('#wfList').innerHTML=my.all.world.map((e,i)=>row('world',e,i)).join('');
+function recentBooks(){return books.map((b,i)=>({b,i})).sort((x,y)=>(y.b.publishedAt||'').localeCompare(x.b.publishedAt||'')||y.i-x.i).slice(0,4).map(x=>x.b)}
+function renderHome(){
+ const e=lastListen(),L=$('#contListen');
+ if(e){const pos=Number(ls.get(posKey(e)))||0;
+  L.dataset.ep=e.id;L.hidden=false;L.setAttribute('aria-label',`이어듣기: ${e.title}, ${fmt(pos)}부터`);
+  L.innerHTML=`<span class="th" aria-hidden="true">${esc(e.emoji)}</span><span class="tx"><small>이어듣기 · ${esc(SER[e.series].name)} ${esc(e.num)}</small><b>${esc(e.title)}</b><small>${fmt(pos)} / ${fmt(e.dur)}</small><span class="prog"><i style="width:${Math.min(100,pos/e.dur*100).toFixed(1)}%"></i></span></span><span class="go" aria-hidden="true">▶</span>`;
+ }else{L.hidden=true;delete L.dataset.ep}
+ const r=lastRead(),R=$('#contRead');
+ if(r){const {b}=r,rec=r.r,at=rec&&typeof rec.idx==='number'&&rec.idx>0&&rec.n?`${rec.idx+1} / ${rec.n} 장면부터`:'처음부터';
+  R.href=b.href;R.dataset.id=b.id;R.hidden=false;R.setAttribute('aria-label',`이어보기: ${b.title}, ${at}`);
+  R.innerHTML=`<span class="th"><img src="${esc(b.cover)}" alt=""></span><span class="tx"><small>이어보기 · 동화</small><b>${esc(b.title)}</b><small>${at}</small>${rec&&rec.n>1?`<span class="prog"><i style="width:${Math.min(100,(rec.idx+1)/rec.n*100).toFixed(1)}%"></i></span>`:''}</span><span class="go" aria-hidden="true">›</span>`;
+ }else{R.hidden=true}
+ $('#contEmpty').hidden=!(L.hidden&&R.hidden);
+ $('#homeBooks').innerHTML=recentBooks().map(bookCard).join('');
+ $('#homeErr').hidden=booksStatus!=='error';
 }
-function selectEp(i,play,set){
- if(set)my.set=set;my.eps=my.all[my.set];
- const e=my.eps[i];if(!e)return;
- if(au.dataset.id!==e.id){
-  my.cur=i;au.dataset.id=e.id;au.src=e.audio+(e.v?'?v='+e.v:'');
-  const pend=Number(ls.get(posKey(e)))||0;
-  au.addEventListener('loadedmetadata',()=>{if(pend>0&&pend<au.duration-5)au.currentTime=pend},{once:true});
-  my.last=0;
+
+/* ===== 팟캐스트 탭: 시리즈별 접이식 목록(처음엔 모두 접힘) ===== */
+function epRow(e){
+ const pos=Number(ls.get(posKey(e)))||0,done=!!ls.get(doneKey(e)),cur=PL.ep&&PL.ep.id===e.id;
+ return `<button class="ep${cur?' cur':''}" type="button" data-ep="${esc(e.id)}"${cur?' aria-current="true"':''}><span class="em" aria-hidden="true">${esc(e.emoji)}</span><span class="tx"><b>${esc(e.title)}</b><small>${esc(e.num)} · ${fmt(e.dur)}${done?' · <span class="done">✓ 들었어요</span>':''}</small>${pos>0&&!done?`<span class="prog" role="img" aria-label="${fmt(pos)}까지 들음"><i style="width:${Math.min(100,pos/e.dur*100).toFixed(1)}%"></i></span>`:''}</span><span class="go" aria-hidden="true">▶</span></button>`;
+}
+function renderSeries(){
+ const act=document.activeElement,fk=act&&act.closest&&act.closest('#seriesList')?(act.dataset.series?'[data-series="'+act.dataset.series+'"]':act.dataset.ep?'[data-ep="'+act.dataset.ep+'"]':null):null;
+ $('#seriesList').innerHTML=SERIES.map(s=>{
+  const st=P.status[s.file]||'loading',eps=P.series[s.key],err=st==='error',none=st==='ok'&&!eps.length,dis=st!=='ok'||none,open=!dis&&P.open.has(s.key);
+  const total=eps.reduce((a,e)=>a+e.dur,0),done=eps.filter(e=>ls.get(doneKey(e))).length;
+  const sub=err?'목록을 불러오지 못했어요':st==='loading'?'불러오는 중…':none?'준비 중이에요 · 곧 첫 이야기가 올라와요':`${eps.length}편 · 약 ${Math.round(total/60)}분${done?` · 들었어요 ${done}편`:''}`;
+  return `<section class="series"><h3 class="sh"><button class="srow" type="button" data-series="${s.key}" aria-expanded="${open}" aria-controls="ser-${s.key}"${dis?' disabled':''}><span class="art"><img src="${s.art}" alt=""></span><span class="tx"><b>${esc(s.name)}</b><small>${sub}</small></span><span class="chev" aria-hidden="true">›</span></button></h3>${err?`<button class="retry" type="button" data-retry="${s.file}">다시 불러오기</button>`:''}<div class="eps" id="ser-${s.key}"${open?'':' hidden'}>${open?eps.map(epRow).join('')+`<p class="credit">${esc(s.credit)}</p>`:''}</div></section>`;
+ }).join('');
+ if(fk){const el=$('#seriesList '+fk);if(el&&!el.disabled)el.focus()}
+}
+
+/* ===== 검색 탭: 동화 제목 + 팟캐스트 시리즈·회차 제목 ===== */
+function renderFind(){
+ const q=$('#sq').value.trim().toLowerCase(),R=$('#sRes');
+ const errs=[];if(booksStatus==='error')errs.push('동화');if(Object.values(P.status).includes('error'))errs.push('팟캐스트 일부');
+ const warn=errs.length?`<p class="note">${errs.join('·')} 목록을 불러오지 못해 나머지에서만 찾았어요.</p>`:'';
+ if(!q){R.innerHTML=`<p class="sub">동화 제목이나 팟캐스트 이름으로 찾아보세요.</p>${warn}`;return}
+ const bk=books.filter(b=>b.title.toLowerCase().includes(q));
+ const eps=allEps().filter(e=>[e.title,SER[e.series].name,e.num,e.country||''].join(' ').toLowerCase().includes(q));
+ R.innerHTML=(bk.length||eps.length?'':`<p class="empty">“${esc($('#sq').value.trim())}”에 맞는 이야기가 없어요.</p>`)+warn
+  +(bk.length?`<h3 class="rgh">동화 ${bk.length}</h3><div class="rlist">${bk.map(b=>`<a class="card" href="${esc(b.href)}" data-id="${esc(b.id)}"><span class="th"><img src="${esc(b.cover)}" alt=""></span><span class="tx"><small>동화 · 읽기</small><b>${esc(b.title)}</b></span><span class="go" aria-hidden="true">›</span></a>`).join('')}</div>`:'')
+  +(eps.length?`<h3 class="rgh">팟캐스트 ${eps.length}</h3><div class="rlist">${eps.map(e=>`<button class="card" type="button" data-ep="${esc(e.id)}"><span class="th" aria-hidden="true">${esc(e.emoji)}</span><span class="tx"><small>${esc(SER[e.series].name)} · ${esc(e.num)} · ${fmt(e.dur)}</small><b>${esc(e.title)}</b></span><span class="go" aria-hidden="true">▶</span></button>`).join('')}</div>`:'');
+}
+$('#sq').addEventListener('input',()=>{renderFind();save()});
+
+/* ===== 재생기 ===== */
+const au=$('#gkAu');
+const PL={ep:null,sid:0,ready:false,pend:0,saveAt:0,posAt:0,intent:0,scriptReq:0,abort:null,script:{},cont:ls.get('ksb-cont')==='one'?'one':'series'};
+const TAB_ID=Math.random().toString(36).slice(2);
+let chan=null;try{chan=new BroadcastChannel('ksb-audio');chan.onmessage=e=>{if(e.data&&e.data.tab!==TAB_ID)otherAudio()}}catch(e){chan=null}
+addEventListener('storage',e=>{if(e.key==='ksb-audio-owner'&&e.newValue&&e.newValue.split('|')[0]!==TAB_ID)otherAudio()});
+function otherAudio(){if(!au.paused){au.pause();toast('다른 곳에서 이야기가 재생되어 멈췄어요')}}
+function claimAudio(){try{chan&&chan.postMessage({tab:TAB_ID,t:Date.now()})}catch(e){}ls.set('ksb-audio-owner',TAB_ID+'|'+Date.now())}
+
+function savePos(){const e=PL.ep;if(e&&PL.ready&&au.dataset.id===e.id&&!au.ended)ls.set(posKey(e),String(Math.floor(au.currentTime||0)))}
+function saveSession(){if(PL.ep&&!$('#gkMini').hidden)ss.set('ksb-session',JSON.stringify({id:PL.ep.id}));else ss.del('ksb-session')}
+function curTime(){return PL.ready?au.currentTime||0:PL.pend}
+function playNow(){PL.intent=Date.now();const p=au.play();if(p&&p.catch)p.catch(err=>{if(err&&err.name==='AbortError')return;toast('재생하지 못했어요. 다시 눌러 주세요.');ui()})}
+function selectEp(e,play,manual){
+ if(!e)return;
+ const same=PL.ep&&PL.ep.id===e.id&&au.getAttribute('src');
+ if(manual&&!same&&T.active&&T.expired&&e.id!==T.ep){timerOff();toast('새 이야기를 골라 취침 타이머를 껐어요')}
+ if(!same){
+  savePos();
+  const sid=++PL.sid;PL.ready=false;PL.ep=e;au.dataset.id=e.id;
+  PL.pend=Number(ls.get(posKey(e)))||0;
+  if(PL.pend>=e.dur-5)PL.pend=0;
+  au.src=e.audio+(e.v?'?v='+e.v:'');
+  au.addEventListener('loadedmetadata',()=>{if(sid!==PL.sid)return;const d=au.duration||e.dur;if(PL.pend>0&&PL.pend<d-5)au.currentTime=PL.pend;PL.ready=true;ui()},{once:true});
+  ls.set('ksb-last-ep',e.id);
+  if(!$('#gkScr').hidden)showScript();
  }
- au.volume=1;
  $('#gkMini').hidden=false;document.body.classList.add('has-mini');
- $('#gkMiniT').textContent=e.title;
- fillSheet();setMedia(e);
- if(play)au.play().catch(()=>toast('재생하지 못했어요. 다시 눌러 주세요.'));
- ui();
+ fillSheet();setMedia(e);saveSession();
+ if(play)playNow();
+ ui();markCurrent();
 }
+function markCurrent(){$$('#seriesList .ep').forEach(b=>{const c=PL.ep&&b.dataset.ep===PL.ep.id;b.classList.toggle('cur',!!c);c?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})}
+function seriesOf(e){return P.series[e.series]||[]}
+function neighbor(d){const e=PL.ep;if(!e)return null;const l=seriesOf(e),i=l.findIndex(x=>x.id===e.id);return i<0?null:l[i+d]||null}
 function fillSheet(){
- const e=my.eps[my.cur];if(!e)return;
- $('#gkNum').textContent=e.num+(my.set==='world'?' · 아이용':' · 아이용(9분+)');$('#gkEm').textContent=e.emoji;$('#gkT').textContent=e.title;
- $('#gkSeek').max=e.dur;$('#gkDur').textContent=fmt(e.dur);
- $('#gkNote').innerHTML='<b>각색 노트</b><ul>'+e.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>';
- if(!$('#gkScr').hidden)showScript();
+ const e=PL.ep;if(!e)return;const s=SER[e.series];
+ $('#gkNum').textContent=`${s.name} · ${e.num} · ${s.label}`;$('#gkEm').textContent=e.emoji;$('#gkT').textContent=e.title;
+ $('#gkSeek').max=Math.floor(e.dur);$('#gkDur').textContent=fmt(e.dur);
+ $('#gkNote').innerHTML=e.notes.length?'<b>각색 노트</b><ul>'+e.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'';
+ $('#gkMiniT').textContent=e.title;
+ $('#gkNext').disabled=false;
 }
+function contUI(){const one=PL.cont==='one';$('#gkCont').textContent=one?'1️⃣ 한 편만 듣기':'🔁 시리즈 끝까지';$('#gkCont').setAttribute('aria-label',`연속재생: ${one?'한 편만 듣기':'시리즈 끝까지 듣기'}. 눌러서 바꾸기`)}
 function ui(){
- const e=my.eps[my.cur];if(!e)return;
- const pl=!au.paused&&!au.ended;
- $('#gkMiniPP').textContent=pl?'⏸':'▶';$('#gkPP').textContent=pl?'⏸':'▶';
- const t=au.currentTime||0;
+ const e=PL.ep;contUI();timerUI();if(!e)return;
+ const pl=!au.paused&&!au.ended,t=curTime();
+ for(const id of ['#gkMiniPP','#gkPP']){$(id).textContent=pl?'⏸':'▶';$(id).setAttribute('aria-label',pl?'일시정지':'재생')}
  $('#gkMiniS').textContent=fmt(t)+' / '+fmt(e.dur);
  if(document.activeElement!==$('#gkSeek'))$('#gkSeek').value=Math.floor(t);
  $('#gkCur').textContent=fmt(t);
- if('mediaSession' in navigator)navigator.mediaSession.playbackState=pl?'playing':'paused';
+ if('mediaSession' in navigator){try{navigator.mediaSession.playbackState=pl?'playing':'paused'}catch(_){}}
 }
 function setMedia(e){
  if(!('mediaSession' in navigator))return;
- try{
-  navigator.mediaSession.metadata=new MediaMetadata({title:e.title,artist:my.set==='world'?'세계 옛이야기':'그리스 신화 듣기',album:'반짝반짝 그림책 도서관'});
-  const set=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(_){}};
-  set('play',()=>au.play());set('pause',()=>au.pause());
-  set('seekbackward',()=>{au.currentTime=Math.max(0,au.currentTime-15)});
-  set('seekforward',()=>{au.currentTime=Math.min(au.duration||1e9,au.currentTime+15)});
-  set('previoustrack',()=>my.cur>0&&selectEp(my.cur-1,true));
-  set('nexttrack',()=>my.cur<my.eps.length-1&&selectEp(my.cur+1,true));
- }catch(_){}
+ const s=SER[e.series],ms=navigator.mediaSession;
+ try{ms.metadata=new MediaMetadata({title:e.title,artist:s.name,album:'반짝반짝 그림책 도서관',artwork:[{src:new URL(s.art,location.href).href,sizes:'512x512',type:'image/png'}]})}catch(_){}
+ const set=(a,f)=>{try{ms.setActionHandler(a,f)}catch(_){}};
+ set('play',()=>playNow());set('pause',()=>au.pause());
+ set('seekbackward',()=>seekBy(-15));set('seekforward',()=>seekBy(15));
+ set('seekto',d=>{if(d&&Number.isFinite(d.seekTime))seekTo(d.seekTime)});
+ set('previoustrack',()=>{const p=neighbor(-1);p?selectEp(p,true,true):seekTo(0)});
+ set('nexttrack',()=>{const n=neighbor(1);n?selectEp(n,true,true):toast('이 시리즈의 마지막 이야기예요')});
 }
-function setTimer(v){
- my.tmEnd=false;my.tm=null;au.volume=1;
- if(v==='end'){my.tmEnd=true;$('#gkTmLbl').textContent='이야기 끝까지'}
- else if(v==='off'){$('#gkTmLbl').textContent='취침 타이머'}
- else{my.tm=Number(v)*60;$('#gkTmLbl').textContent=v+'분'}
- document.querySelectorAll('#gkTm button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tm===v)));
- $('#gkTm').hidden=true;$('#gkTmBtn').setAttribute('aria-pressed',String(v!=='off'));
- toast(v==='off'?'타이머를 껐어요':'취침 타이머를 켰어요');
+function posState(){if(!('mediaSession' in navigator)||!navigator.mediaSession.setPositionState||!PL.ready)return;try{const d=au.duration;if(Number.isFinite(d)&&d>0)navigator.mediaSession.setPositionState({duration:d,playbackRate:au.playbackRate||1,position:Math.min(d,au.currentTime||0)})}catch(_){}}
+function seekTo(v){v=Math.max(0,v);if(PL.ready){au.currentTime=Math.min((au.duration||PL.ep.dur)-1,v);posState()}else{PL.pend=Math.min(PL.ep.dur-1,v)}ui()}
+function seekBy(d){if(PL.ep)seekTo(curTime()+d)}
+
+/* ----- 취침 타이머: 실제로 소리가 나는 구간의 단조 시각(performance.now)만 더한다 ----- */
+const T={active:false,rem:0,seg:null,expired:false};
+const remaining=()=>T.rem-(T.seg!=null?performance.now()-T.seg:0);
+function saveTimer(){if(T.active)ls.set('ksb-timer',JSON.stringify({rem:Math.max(0,remaining()),expired:T.expired,ep:T.ep||null}));else ls.del('ksb-timer')}
+function openSeg(){if(T.active&&T.seg==null&&!T.expired&&!au.paused&&!au.seeking&&au.readyState>=3)T.seg=performance.now()}
+function closeSeg(){if(T.seg!=null){T.rem-=performance.now()-T.seg;T.seg=null;saveTimer()}checkExpiry()}
+function checkExpiry(){if(T.active&&!T.expired&&remaining()<=0){if(T.seg!=null){T.rem-=performance.now()-T.seg;T.seg=null}T.expired=true;T.ep=PL.ep?PL.ep.id:null;saveTimer();toast('타이머가 다 됐어요. 듣던 이야기가 끝나면 멈춰요 🌙')}timerUI()}
+function timerStart(min){T.active=true;T.rem=min*60000;T.seg=null;T.expired=false;T.ep=null;openSeg();saveTimer();timerUI()}
+function timerOff(){T.active=false;T.rem=0;T.seg=null;T.expired=false;T.ep=null;saveTimer();timerUI()}
+function timerUI(){
+ const b=$('#gkTmBtn'),l=$('#gkTmLbl');
+ if(!T.active){l.textContent='취침 타이머';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','취침 타이머 켜기(20분)');return}
+ b.setAttribute('aria-pressed','true');
+ if(T.expired){const left=PL.ep&&PL.ready&&au.duration?au.duration-au.currentTime:null;l.textContent='00:00 · 이번 편 끝까지'+(left!=null?` (남은 ${fmt(left)})`:'');b.setAttribute('aria-label','취침 타이머 만료: 이번 이야기가 끝나면 멈춰요. 눌러서 바꾸거나 끄기')}
+ else{const s=Math.ceil(Math.max(0,remaining())/1000);l.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');b.setAttribute('aria-label',`취침 타이머 ${Math.floor(s/60)}분 ${s%60}초 남음. 눌러서 시간 바꾸기 또는 끄기`)}
 }
+function openTimerPop(open){
+ $('#gkTm').hidden=!open;$('#gkTmErr').hidden=true;
+ if(open){$('#gkTmIn').value=T.expired?20:Math.max(1,Math.ceil(remaining()/60000));$('#gkTmIn').focus();$('#gkTmIn').select&&$('#gkTmIn').select()}
+}
+$('#gkTmBtn').addEventListener('click',()=>{if(!T.active){timerStart(20);toast('취침 타이머 20분을 켰어요');return}openTimerPop($('#gkTm').hidden)});
+$('#gkTmSet').addEventListener('click',()=>{
+ const raw=String($('#gkTmIn').value).trim();
+ if(!/^\d+$/.test(raw)||+raw<1||+raw>180){$('#gkTmErr').textContent='1부터 180까지의 정수(분)로 적어 주세요. 지금 타이머는 그대로예요.';$('#gkTmErr').hidden=false;return}
+ timerStart(+raw);openTimerPop(false);$('#gkTmBtn').focus();toast(`취침 타이머 ${+raw}분을 새로 시작했어요`);
+});
+$('#gkTmIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#gkTmSet').click()}});
+$('#gkTmOff').addEventListener('click',()=>{timerOff();openTimerPop(false);$('#gkTmBtn').focus();toast('취침 타이머를 껐어요')});
+$('#gkTmCancel').addEventListener('click',()=>{openTimerPop(false);$('#gkTmBtn').focus()});
+(function restoreTimer(){try{const t=JSON.parse(ls.get('ksb-timer')||'null');if(t&&Number.isFinite(t.rem)){T.active=true;T.rem=Math.max(0,Math.min(180*60000,t.rem));T.expired=!!t.expired||T.rem<=0;T.ep=t.ep||null}}catch(e){}})();
+window.__ksbTimer=T; /* 시험용 관찰 지점(값을 바꾸는 기능 없음) */
+setInterval(()=>{if(T.active){if(!T.expired)checkExpiry();else timerUI()}},1000);
+
+/* ----- 오디오 이벤트 ----- */
+au.addEventListener('playing',()=>{openSeg();ui()});
+au.addEventListener('play',()=>{
+ // 다른 앱이 끝난 뒤 브라우저가 스스로 다시 트는 경우는 막는다(사용자·잠금화면 조작만 재생)
+ if(Date.now()-PL.intent>2500){au.pause();return}
+ claimAudio();ui();
+});
+['pause','waiting','stalled','error','emptied','seeking','abort'].forEach(ev=>au.addEventListener(ev,closeSeg));
+au.addEventListener('seeked',()=>{openSeg();posState()});
+au.addEventListener('pause',()=>{savePos();saveTimer();saveSession();ui();if(!au.ended)refreshLists()});
 au.addEventListener('timeupdate',()=>{
- const t=au.currentTime,d=t-my.last;my.last=t;
- if(my.tm!=null&&!au.paused&&d>0&&d<2){
-  my.tm-=d;
-  if(my.tm<30)try{au.volume=Math.max(.1,my.tm/30)}catch(_){}
-  if(my.tm<=0){my.tm=null;au.pause();au.volume=1;$('#gkTmLbl').textContent='취침 타이머';$('#gkTmBtn').setAttribute('aria-pressed','false');toast('타이머가 끝났어요. 잘 자요 🌙')}
- }
- const e=my.eps[my.cur];
- if(e&&Date.now()-my.saveAt>5000){my.saveAt=Date.now();ls.set(posKey(e),String(Math.floor(t)))}
+ openSeg();checkExpiry();
+ if(PL.ready&&Date.now()-PL.saveAt>5000){PL.saveAt=Date.now();savePos();saveTimer()}
+ if(Date.now()-PL.posAt>4000){PL.posAt=Date.now();posState()}
  ui();
 });
-au.addEventListener('play',ui);
-au.addEventListener('pause',()=>{const e=my.eps[my.cur];if(e&&!au.ended)ls.set(posKey(e),String(Math.floor(au.currentTime)));ui()});
 au.addEventListener('ended',()=>{
- const e=my.eps[my.cur];if(e){ls.set(doneKey(e),'1');ls.set(posKey(e),'0');renderEps()}
- if(my.tmEnd){my.tmEnd=false;$('#gkTmLbl').textContent='취침 타이머';$('#gkTmBtn').setAttribute('aria-pressed','false');toast('이야기가 끝났어요. 잘 자요 🌙');ui();return}
- if(my.cur<my.eps.length-1){toast('★ 다음 이야기를 들려줄게요');selectEp(my.cur+1,true)}else{toast('★ 모두 들었어요');ui()}
+ closeSeg();
+ const e=PL.ep;if(!e)return;
+ ls.set(doneKey(e),'1');ls.set(posKey(e),'0');
+ const next=neighbor(1);
+ // 판정 순서: (1) 타이머 만료 (2) 한 편만 (3) 시리즈 마지막 (4) 같은 시리즈 다음 회차
+ if(T.active&&T.expired){timerOff();toast('타이머가 끝나 이번 이야기에서 멈췄어요. 잘 자요 🌙')}
+ else if(PL.cont==='one'){if(T.active)timerOff();toast('★ 이야기가 끝났어요')}
+ else if(!next){if(T.active)timerOff();toast('★ 이 시리즈를 모두 들었어요')}
+ else{toast('★ 다음 이야기를 들려줄게요');refreshLists();selectEp(next,true,false);return}
+ refreshLists();ui();saveSession();
 });
-au.addEventListener('error',()=>{if(au.src)toast('음성을 불러오지 못했어요.')});
+au.addEventListener('error',()=>{if(au.getAttribute('src'))toast('음성을 불러오지 못했어요. 다시 눌러 주세요.');PL.ready=false;ui()});
+function refreshLists(){renderSeries();if(tab==='home')renderHome();else if(tab==='find')renderFind()}
+
+/* ----- 대본: 화면에 보일 때만 TTS 표시를 숨긴다(원본 파일은 그대로) ----- */
+const CUES={'short pause':'','pause':'','long pause':'','laugh':'(웃음)','sigh':'(한숨)'};
+const SPEAKER=/^((?:[가-힣A-Za-z0-9]{1,10}(?: [가-힣A-Za-z0-9]{1,10})?)(?:\s*,\s*[가-힣A-Za-z0-9]{1,10}(?: [가-힣A-Za-z0-9]{1,10})?)*)\s*:\s*(.+)$/;
+function cueLine(s){return esc(s).replace(/&lt;([A-Za-z][A-Za-z ]{0,18})&gt;/g,(m,t)=>{const k=t.trim().toLowerCase();return k in CUES?(CUES[k]?`<span class="cue">${CUES[k]}</span>`:' '):m}).replace(/ {2,}/g,' ').trim()}
+function scriptHTML(txt){
+ return txt.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+  if(/^#\s/.test(l)||/^##\s+(?!\d)/.test(l))return'';
+  if(/^##\s/.test(l))return'<h4>'+esc(l.replace(/^##\s*/,''))+'</h4>';
+  const m=l.length<400&&SPEAKER.exec(l);
+  if(m){const names=m[1].split(/\s*,\s*/);return`<p><span class="sp">${esc(names.length>1?names.join('·'):names[0])}</span> ${cueLine(m[2])}</p>`}
+  return'<p>'+cueLine(l)+'</p>';
+ }).join('');
+}
 function showScript(){
- const e=my.eps[my.cur];if(!e)return;
- const draw=txt=>{
-  $('#gkScrTxt').innerHTML=txt.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
-   if(/^#\s/.test(l)||/^##\s+(?!\d)/.test(l))return '';
-   if(/^##\s/.test(l))return '<h4>'+esc(l.replace(/^##\s*/,''))+'</h4>';
-   const m=l.match(/^([^\s:#]{1,8}):\s*(.*)$/);
-   return m?'<p><span class="sp">'+m[1]+'</span> '+esc(m[2])+'</p>':'<p>'+esc(l)+'</p>';
-  }).join('');
- };
- if(my.script[e.id])return draw(my.script[e.id]);
+ const e=PL.ep;if(!e)return;const req=++PL.scriptReq;
+ if(PL.abort)try{PL.abort.abort()}catch(_){}
+ const draw=t=>{if(req!==PL.scriptReq||PL.ep!==e)return;$('#gkScrTxt').innerHTML=scriptHTML(t)};
+ if(PL.script[e.id])return draw(PL.script[e.id]);
  $('#gkScrTxt').textContent='대본을 불러오는 중이에요…';
- fetch(e.script).then(r=>r.text()).then(t=>{my.script[e.id]=t;draw(t)}).catch(()=>{$('#gkScrTxt').textContent='대본을 불러오지 못했어요.'});
+ PL.abort=window.AbortController?new AbortController():null;
+ fetch(e.script,PL.abort?{signal:PL.abort.signal}:{}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(t=>{PL.script[e.id]=t;draw(t)})
+  .catch(err=>{if(req===PL.scriptReq&&PL.ep===e&&!(err&&err.name==='AbortError'))$('#gkScrTxt').textContent='대본을 불러오지 못했어요.'});
 }
 function openSheet(open){
  $('#gkBack').hidden=!open;
- if(open){fillSheet();ui();$('#gkSheet').focus()}else $('#gkOpen').focus();
+ if(open){fillSheet();ui();$('#gkSheet').focus()}else{openTimerPop(false);$('#gkOpen').focus()}
 }
-document.addEventListener('click',e=>{
- const t=e.target.closest('[data-tab]');if(t){setTab(t.dataset.tab);return}
- const ep=e.target.closest('[data-ep]');if(ep){const i=Number(ep.dataset.ep);selectEp(i,true,ep.dataset.set);openSheet(true);return}
- const tm=e.target.closest('[data-tm]');if(tm){setTimer(tm.dataset.tm);return}
-});
+const toggle=()=>{if(!PL.ep)return;au.paused?playNow():au.pause()};
+$('#gkMiniPP').addEventListener('click',toggle);$('#gkPP').addEventListener('click',toggle);
+$('#gkMiniX').addEventListener('click',()=>{au.pause();savePos();saveTimer();$('#gkMini').hidden=true;document.body.classList.remove('has-mini');ss.del('ksb-session');refreshLists();toast('듣기를 멈추고 위치를 저장했어요')});
 $('#gkOpen').addEventListener('click',()=>openSheet(true));
 $('#gkClose').addEventListener('click',()=>openSheet(false));
 $('#gkBack').addEventListener('click',e=>{if(e.target===$('#gkBack'))openSheet(false)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#gkBack').hidden)openSheet(false)});
-const toggle=()=>{au.paused?au.play().catch(()=>toast('재생하지 못했어요.')):au.pause()};
-$('#gkMiniPP').addEventListener('click',toggle);$('#gkPP').addEventListener('click',toggle);
-$('#gkB').addEventListener('click',()=>{au.currentTime=Math.max(0,au.currentTime-15)});
-$('#gkF').addEventListener('click',()=>{au.currentTime=Math.min((au.duration||1e9)-1,au.currentTime+15)});
-$('#gkSeek').addEventListener('input',e=>{au.currentTime=Number(e.target.value)});
-$('#gkNext').addEventListener('click',()=>{my.cur<my.eps.length-1?selectEp(my.cur+1,true):toast('마지막 이야기예요')});
-$('#gkTmBtn').addEventListener('click',()=>{$('#gkTm').hidden=!$('#gkTm').hidden});
-$('#gkScrBtn').addEventListener('click',()=>{const h=$('#gkScr').hidden;$('#gkScr').hidden=!h;$('#gkScrBtn').setAttribute('aria-pressed',String(h));if(h)showScript()});
-setTab(tab);
-addEventListener('hashchange',()=>{const t=HT[location.hash]||'books';if(t!==tab)setTab(t)});
-fetch('books.json').then(r=>r.json()).then(d=>{books=d;filtersUI();render();resume();if(back&&Number.isFinite(saved.y))requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,saved.y)))})
- .catch(()=>{$('#empty').hidden=false;$('#empty').textContent='책 목록을 불러오지 못했어요. 새로고침 해주세요.'});
+addEventListener('keydown',e=>{if(e.key!=='Escape'||$('#gkBack').hidden)return;if(!$('#gkTm').hidden){openTimerPop(false);$('#gkTmBtn').focus()}else openSheet(false)});
+$('#gkB').addEventListener('click',()=>seekBy(-15));$('#gkF').addEventListener('click',()=>seekBy(15));
+$('#gkSeek').addEventListener('input',e=>seekTo(Number(e.target.value)));
+$('#gkNext').addEventListener('click',()=>{const n=neighbor(1);n?selectEp(n,true,true):toast('이 시리즈의 마지막 이야기예요')});
+$('#gkCont').addEventListener('click',()=>{PL.cont=PL.cont==='one'?'series':'one';ls.set('ksb-cont',PL.cont);contUI();toast(PL.cont==='one'?'한 편만 듣고 멈춰요':'시리즈 끝까지 이어서 들려줄게요')});
+$('#gkScrBtn').addEventListener('click',()=>{const h=$('#gkScr').hidden;$('#gkScr').hidden=!h;$('#gkSheet').classList.toggle('scr-open',h);$('#gkScrBtn').setAttribute('aria-pressed',String(h));$('#gkScrBtn').textContent=h?'📖 대본 접기':'📖 대본 보기';if(h)showScript()});
+
+/* ===== 공통 클릭 ===== */
+function leaving(){if(!au.paused)au.pause();savePos();saveTimer();saveSession();save()}
+document.addEventListener('click',e=>{
+ const tb=e.target.closest('[data-tab]');if(tb){setTab(tb.dataset.tab,{focus:tb.dataset.tab==='find'});return}
+ const f=e.target.closest('.filter');if(f){topic=f.dataset.f;history.replaceState(null,'',hashFor());filtersUI();render();save();return}
+ const sr=e.target.closest('[data-series]');if(sr&&!sr.disabled){const k=sr.dataset.series;P.open.has(k)?P.open.delete(k):P.open.add(k);renderSeries();history.replaceState(null,'',hashFor());save();return}
+ const rt=e.target.closest('[data-retry]');if(rt){loadPod(rt.dataset.retry);return}
+ const ep=e.target.closest('[data-ep]');if(ep){const x=P.byId.get(ep.dataset.ep);if(x){selectEp(x,true,true);openSheet(true)}return}
+ const a=e.target.closest('a[data-id]');if(a){ls.set('last',a.dataset.id);leaving()}
+});
+addEventListener('pagehide',leaving);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){savePos();saveTimer();saveSession();save()}});
+addEventListener('pageshow',e=>{if(e.persisted){resume();renderHome();renderSeries()}});
+addEventListener('hashchange',()=>{const r=route(location.hash);if(r.topic){topic=r.topic;filtersUI();render()}if(r.open){P.open.add(r.open)}setTab(r.tab,{keepHash:true});renderSeries()});
+
+/* ===== 시작 ===== */
+(function init(){
+ let r=route(location.hash);
+ if(back){
+  if(typeof saved.q==='string')$('#q').value=saved.q;if(TOPICS.some(t=>t[0]===saved.topic))topic=saved.topic;
+  $('#sort').value=['new','name','shuffle'].includes(saved.sort)?saved.sort:'new';
+  if(typeof saved.sq==='string')$('#sq').value=saved.sq;
+  if(Array.isArray(saved.open))saved.open.forEach(k=>SER[k]&&P.open.add(k));
+  r={tab:TABS[saved.tab]?saved.tab:'books'};
+ }else{if(r.topic)topic=r.topic;if(r.open)P.open.add(r.open)}
+ setTab(r.tab,{keepScroll:true});contUI();timerUI();renderSeries();renderFind();
+ const bl=fetch('books.json').then(x=>{if(!x.ok)throw new Error('HTTP '+x.status);return x.json()}).then(d=>{books=Array.isArray(d)?d:[];booksStatus='ok';filtersUI();render();resume()})
+  .catch(()=>{booksStatus='error';$('#empty').hidden=false;$('#empty').textContent='책 목록을 불러오지 못했어요. 새로고침 해주세요.'});
+ const pl=loadPod().then(()=>{ // 같은 탭에서 동화를 보고 돌아오면 듣던 회차를 자동 재생 없이 미니 플레이어로 복원
+  try{const s=JSON.parse(ss.get('ksb-session')||'null');const e=s&&P.byId.get(s.id);if(e)selectEp(e,false,false)}catch(_){}
+ });
+ Promise.allSettled([bl,pl]).then(()=>{renderHome();renderFind();if(back&&Number.isFinite(saved.y))requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,saved.y)))});
+})();
 </script>
 </body>
 </html>

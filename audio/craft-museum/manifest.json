@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "player_version": "1.2.2",
+ "player_version": "1.3.0",
  "book_id": "craft-museum",
  "scope": "장 제목(h2)과 본문(.body p). 장면 id가 없어 main > section:nth-of-type(N) 순번 선택자로 연결하고 scene1~12로 부른다. 제외: 책 제목·소개(머리말, main 밖), 장 번호(.num), 푸터.",
  "engine": "MeloTTS",

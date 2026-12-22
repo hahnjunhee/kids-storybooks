@@ -43,7 +43,7 @@ def verify_modes_only(path, max_bytes=None):
     html = open(path, encoding="utf8").read()
     check("삽입 블록은 스타일 1 + 본문 1", len(BLOCK_RE.findall(html)) == 2)
     check("중복 삽입 없음", html.count('id="narration-manifest"') == 1 and html.count("<!--narration:begin-->") == 1)
-    m = re.search(r'<script type="application/json" id="narration-manifest"([^>]*)>(.*?)</script>', html, re.S)
+    m = re.search(r'<script type="application/json" id="narration-manifest"((?:\s+[\w-]+="[^"]*")*)\s*>(.*?)</script>', html, re.S)
     man = json.loads(m.group(2).replace("<\\/", "</")) if m else None
     check("manifest 존재", man is not None)
     if m:
@@ -93,7 +93,7 @@ def main():
     check("중복 삽입 없음", html.count('id="narration-manifest"') == 1 and html.count("<!--narration:begin-->") == 1)
 
     # 2. HTML 내 manifest
-    m = re.search(r'<script type="application/json" id="narration-manifest"([^>]*)>(.*?)</script>', html, re.S)
+    m = re.search(r'<script type="application/json" id="narration-manifest"((?:\s+[\w-]+="[^"]*")*)\s*>(.*?)</script>', html, re.S)
     emb = json.loads(m.group(2).replace("<\\/", "</")) if m else None
     if m:
         import html as _h

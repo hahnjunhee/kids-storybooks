@@ -10,7 +10,7 @@
  * 모든 저장소 접근은 try/catch, 오류는 UI 안내로 처리한다. */
 (function () {
   'use strict';
-  var VERSION = '1.2.3';
+  var VERSION = '1.3.0';
   if (window.__narrationLoaded) return;
   var mEl = document.getElementById('narration-manifest');
   if (!mEl) return;
@@ -36,6 +36,18 @@
   container = container || sections[0].parentNode;
 
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* ---------- 같은 사이트의 다른 탭·도서관 팟캐스트와 소리가 겹치지 않게(최근에 재생을 누른 쪽 우선) ---------- */
+  var TAB_ID = Math.random().toString(36).slice(2), onOtherAudio = function () {}, chan = null;
+  try { chan = new BroadcastChannel('ksb-audio'); chan.onmessage = function (e) { if (e.data && e.data.tab !== TAB_ID) onOtherAudio(); }; } catch (e) { chan = null; }
+  window.addEventListener('storage', function (e) { if (e.key === 'ksb-audio-owner' && e.newValue && e.newValue.split('|')[0] !== TAB_ID) onOtherAudio(); });
+  function claimAudio() {
+    try { if (chan) chan.postMessage({ tab: TAB_ID, t: Date.now() }); } catch (e) {}
+    store('ksb-audio-owner', TAB_ID + '|' + Date.now());
+  }
+
+  /* ---------- 읽던 장면·읽기 방식 기억(기기별 localStorage, 책 파일 이름 기준) ---------- */
+  var READ_KEY = (function () { try { var f = decodeURIComponent(location.pathname.split('/').pop() || ''); return f ? 'ksb-read:' + f : ''; } catch (e) { return ''; } })();
 
   /* ---------- 상단바(읽기 방식 + 낭독 컨트롤 자리) ---------- */
   var bar = d.createElement('div');
@@ -132,10 +144,15 @@
     var el = sections[si];
     if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
   }
+  function saveRead() {
+    if (!READ_KEY || !restored) return;
+    var i = mode === 'page' ? pageIdx : visibleIdx();
+    store(READ_KEY, JSON.stringify({ v: 1, mode: mode, idx: i, id: sections[i] && sections[i].id || '', n: sections.length, t: Date.now() }));
+  }
   function setPage(si, source) { // 페이지 모드에서 쪽 이동
     si = Math.max(0, Math.min(sections.length - 1, si));
     if (si === pageIdx && source === 'user') return;
-    pageIdx = si; renderMode(); showSection(si, false);
+    pageIdx = si; renderMode(); showSection(si, false); saveRead();
     if (source === 'user') { try { nar.userPage(si); } catch (e) { failNarration(e); } }
   }
   function setMode(m) {
@@ -146,6 +163,7 @@
       var done = false;
       try { done = nar.modeChanged(); } catch (e) { failNarration(e); }
       if (!done) showSection(pageIdx, false);
+      saveRead();
     });
   }
 
@@ -173,6 +191,31 @@
     if (mode === 'page' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); setPage(pageIdx + (e.key === 'ArrowRight' ? 1 : -1), 'user'); }
   });
   window.addEventListener('resize', setBarHeight);
+  var saveTimer = 0, userMoved = false;
+  window.addEventListener('scroll', function () { if (mode !== 'scroll') return; clearTimeout(saveTimer); saveTimer = setTimeout(saveRead, 400); }, { passive: true });
+  ['wheel', 'touchstart', 'keydown'].forEach(function (t) { d.addEventListener(t, function () { userMoved = true; }, { passive: true }); });
+  window.addEventListener('pagehide', saveRead);
+  d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'hidden') saveRead(); });
+
+  /* 처음 열 때: 주소에 직접 앵커(#…)가 있으면 그 위치가 우선. 없으면 이 기기에서 마지막으로 보던 장면과 읽기 방식으로 돌아간다. */
+  var restored = false;
+  function restoreRead() {
+    var rec = null;
+    try { rec = READ_KEY ? JSON.parse(store(READ_KEY) || 'null') : null; } catch (e) { rec = null; }
+    var anchor = false;
+    try { anchor = !!(location.hash && location.hash.length > 1 && d.getElementById(decodeURIComponent(location.hash.slice(1)))); } catch (e) { anchor = false; }
+    if (anchor || !rec || typeof rec !== 'object') { restored = true; return; }
+    var idx = -1;
+    if (rec.id) sections.forEach(function (s, i) { if (s.id === rec.id) idx = i; });
+    if (idx < 0 && typeof rec.idx === 'number' && rec.idx >= 0 && rec.idx < sections.length && (!rec.n || rec.n === sections.length)) idx = rec.idx;
+    if (idx < 0) idx = 0;
+    if (rec.mode === 'page') { mode = 'page'; pageIdx = idx; renderMode(); requestAnimationFrame(function () { showSection(idx, false); restored = true; }); return; }
+    if (idx > 0) {
+      var go = function () { if (!userMoved) showSection(idx, false); };
+      requestAnimationFrame(function () { go(); restored = true; });
+      if (d.readyState !== 'complete') window.addEventListener('load', function () { requestAnimationFrame(go); }, { once: true });
+    } else restored = true;
+  }
 
   /* =====================================================================
    * 2) 낭독 모듈 — 음성이 있을 때만. 실패하면 낭독 UI만 끈다.
@@ -219,7 +262,7 @@
     }
     function updateHighlight() {
       clearHighlight();
-      if (!editorial || cur < 0 || loaded !== cur || !['playing','paused'].includes(state)) return;
+      if (cur < 0 || loaded !== cur || !['playing','paused'].includes(state)) return;
       var s = scenes[cur], nodes = [], times = s.paragraph_start_seconds;
       if (s.heading_selector) { var h = s.el.querySelector(s.heading_selector); if (h && h.textContent.trim()) nodes.push(h); }
       (s.paragraph_selectors || []).forEach(function(sel) {
@@ -298,6 +341,8 @@
       showError('음성을 불러오지 못했어요.');
     }));
     au.addEventListener('playing', g(function () { if (state === 'error') return; state = 'playing'; clearError(); updateUI(); prefetch(); }));
+    au.addEventListener('play', g(claimAudio));
+    onOtherAudio = g(function () { if (!au.paused) { au.pause(); if (state === 'playing') state = 'paused'; say('다른 곳에서 이야기가 재생되어 낭독을 멈췄어요.'); updateUI(); } });
     au.addEventListener('loadedmetadata', g(function () { au.playbackRate = rate; }));
     function prefetch() {
       var n = cont ? nextOk(cur) : -1;
@@ -408,6 +453,7 @@
   }
 
   renderMode();
+  try { restoreRead(); } catch (e) { restored = true; }
   if (offReason) console.warn('narration: 낭독을 끄고 읽기 방식만 제공 —', offReason);
   else if (M.scenes.length) { try { initNarration(); } catch (e) { failNarration(e); } } // 장면이 없으면(템플릿·읽기 전용) 읽기 방식만
   setBarHeight();

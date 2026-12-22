@@ -7,6 +7,7 @@
 사용(저장소 루트):
   낭독 포함: python tools/narration/build.py --adapter tools/narration/adapters/electric-eel.json --review-status pilot_unlistened
   읽기 방식만(템플릿·음성 준비 전): python tools/narration/build.py --modes-only --html templates/storybook.html --book-id template
+  플레이어 코드만 갱신(본문·manifest 내용·사이드카 유지): python tools/narration/build.py --refresh books/*.html templates/storybook.html
 요건: beautifulsoup4(공용 모듈), Node/npx(terser로 player.js 압축)
 """
 import argparse
@@ -90,8 +91,41 @@ def inject(html_path, man, editorial=False):
     print(f"  전체 크기: {orig}B -> {len(base.encode('utf8'))}B")
 
 
+MANIFEST_RE = re.compile(r'(<script type="application/json" id="narration-manifest"(?:\s+[\w-]+="[^"]*")*\s*>)(.*?)(</script>)', re.S)
+SCRIPT_RE = re.compile(re.escape(BODY_BEGIN) + r'(.*?</script>)<script>(.*?)</script>' + re.escape(BODY_END), re.S)
+STYLE_RE = re.compile(re.escape(STYLE_BEGIN) + r'<style>(.*?)</style>' + re.escape(STYLE_END), re.S)
+
+
+def refresh(html_path):
+    """이미 삽입된 책의 플레이어 코드(스타일·스크립트)만 새 소스로 바꾸고 manifest는 player_version 값만 갱신한다.
+    본문·삽화·음성 경로·장면 시간·검수 상태(review_status)와 사이드카 manifest는 건드리지 않는다."""
+    raw = open(html_path, encoding="utf8").read()
+    if raw.count(BODY_BEGIN) != 1 or raw.count(STYLE_BEGIN) != 1:
+        raise SystemExit("삽입 블록이 정확히 1개가 아님: " + html_path)
+    js, css = minify_js(), minify_css()
+    if "</script" in js.lower():
+        raise SystemExit("압축된 스크립트에 </script 문자열이 있어 삽입할 수 없음")
+    out = STYLE_RE.sub(lambda m: STYLE_BEGIN + "<style>" + css + "</style>" + STYLE_END, raw, count=1)
+    m = MANIFEST_RE.search(out)
+    if not m:
+        raise SystemExit("manifest를 찾지 못함: " + html_path)
+    old = json.loads(m.group(2))
+    new_json = re.sub(r'"player_version":"[^"]*"', '"player_version":"%s"' % common.PLAYER_VERSION, m.group(2), count=1)
+    new = json.loads(new_json)
+    old.pop("player_version", None); new.pop("player_version", None)
+    if old != new:
+        raise SystemExit("manifest가 버전 외에 바뀜: " + html_path)
+    out = out[:m.start(2)] + new_json + out[m.end(2):]
+    out = SCRIPT_RE.sub(lambda m2: BODY_BEGIN + m2.group(1) + "<script>" + js + "</script>" + BODY_END, out, count=1)
+    if strip_blocks(out) != strip_blocks(raw):
+        raise SystemExit("삽입 블록 밖이 바뀜: " + html_path)
+    open(html_path, "w", encoding="utf8").write(out)
+    print(f"플레이어 갱신: {html_path} ({len(raw.encode('utf8'))}B -> {len(out.encode('utf8'))}B)")
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--refresh", nargs="+", metavar="HTML", help="이미 삽입된 책의 플레이어 코드만 새로 고침(manifest는 player_version만, 사이드카는 그대로)")
     ap.add_argument("--editorial", action="store_true", help="Validate explicit DL-003 opt-in")
     ap.add_argument("--adapter", help="낭독 포함 빌드: 책 어댑터 JSON")
     ap.add_argument("--review-status", choices=REVIEW, default=None)
@@ -101,6 +135,10 @@ def main():
     ap.add_argument("--container", default="main")
     ap.add_argument("--sections", default="main > section")
     a = ap.parse_args()
+    if a.refresh:
+        for h in a.refresh:
+            refresh(h)
+        return
     if a.modes_only:
         if not a.html:
             raise SystemExit("--modes-only에는 --html이 필요함")

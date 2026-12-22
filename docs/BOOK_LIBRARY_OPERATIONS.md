@@ -34,17 +34,18 @@ tools/narration/
 6. 이름 노출·이미지 누락·모바일·PC·글자 크기·인쇄·링크를 검증한다.
 7. 공개 GitHub Pages URL(낭독 포함 작품은 음성 파일 접근 포함)의 실제 작동 여부를 확인한다. 확인하지 못하면 미검증으로 보고한다.
 
-## 신화 듣기 탭 (예외)
-- 책장 상단 탭으로 `index.html`에 탭·미니 플레이어가 들어 있다. 새 그림책 등록 때는 이 파일을 수정하지 않는다는 위 규칙을 그대로 따른다.
-- 새 에피소드 등록: `classical-mythology/episodes.json`에 항목 추가 → `classical-mythology/audio/<id>.opus`, `classical-mythology/scripts/<id>.md` 추가. 항목 필드는 id·num·title·desc·emoji·dur(초)·audio·script·notes(각색 노트).
+## 도서관 화면과 팟캐스트 (예외)
+- `index.html` 하단 메뉴는 **홈 | 동화 | 팟캐스트 | 검색** 4개로 고정한다. 콘텐츠가 늘어도 메뉴를 늘리지 않는다. 홈(이어듣기·이어보기·최근 동화 4권)·동화(기존 책장)·팟캐스트(시리즈별 접이식 목록)·검색(동화 제목+팟캐스트 시리즈·회차 제목)은 모두 `books.json`과 아래 두 `episodes.json`을 읽어 그린다. 새 그림책·새 회차 등록 때 `index.html`은 수정하지 않는다는 위 규칙을 그대로 따른다.
+- 기존 주소 호환: `#myth`·`#folktales`는 팟캐스트 탭의 해당 시리즈를 펼치고, `#friendship`·`#habit`·`#feelings`·`#science`는 동화 탭의 주제 필터로 연다.
+- 팟캐스트 시리즈는 **그리스 신화 / 세계 옛이야기 1 / 세계 옛이야기 2** 세 행이다. 공개 회차가 0편인 시리즈는 '준비 중'으로 보이고 펼쳐지지 않는다.
+- 신화 새 회차: `classical-mythology/episodes.json`에 항목 추가 → `classical-mythology/audio/<id>.opus`, `classical-mythology/scripts/<id>.md` 추가. 항목 필드는 id·num·title·desc·emoji·dur(초)·audio·script·notes(각색 노트). id는 `s<시즌>e<회차>` 형식이어야 하며 이 번호로 시즌1→시즌2 순서와 연속재생 순서가 정해진다(시즌 간 연속재생 허용).
+- 세계 옛이야기 새 회차: `world-folktales/episodes.json`에 항목 추가 → `world-folktales/audio/<slug>.opus`, `world-folktales/scripts/<slug>.md` 추가. id는 `wf-` 접두어. **16화부터는 `"series": "folktales-2"`를 반드시 적는다.** `series`가 없는 행은 기존 1~15화만 옛이야기 1로 인정하고, 그 밖의 행은 목록에 나오지 않는다. 옛이야기 1의 마지막 회차에서 옛이야기 2로 자동으로 넘어가지 않는다.
+- 형식이 틀린 행(음원·대본 경로가 해당 폴더 밖, 중복 id, 길이 없음)은 목록에 나오지 않는다. 공개 승인 전 회차를 JSON에 넣지 않는다.
 - 음성은 Opus 32kbps(사용자 제작·등록), 파일당 25MB 미만. 마스터는 저장소에 넣지 않는다.
-- 공개 범위: 아이용 9분+ 각색본의 음성·대본만. 원문 번역은 넣지 않는다.
-- 대본 머리말에 아이의 나이·생년월을 쓰지 않는다("만 4~5세용"처럼 범위로 쓴다).
-- 배포 후 공개 URL에서 탭 이동·음성 재생·대본 표시까지 확인한다. 확인하지 못하면 미검증으로 보고한다.
-
-## 세계 옛이야기 탭 (예외)
-- 신화 듣기와 같은 구조의 세 번째 탭(`#folktales`). 새 에피소드: `world-folktales/episodes.json`에 항목 추가 → `world-folktales/audio/<slug>.opus`, `world-folktales/scripts/<slug>.md` 추가. 필드는 신화 듣기와 같다. id는 다른 탭과 겹치지 않게 `wf-` 접두어를 쓴다.
-- 공개 범위·음성 형식·대본 머리말 규칙은 신화 듣기와 같다.
+- 공개 범위: 아이용 각색본의 음성·대본만. 원문 번역은 넣지 않는다. 잠금화면 대표 그림은 직접 만든 `assets/podcast/podcast-*.png`만 쓴다.
+- 대본 머리말에 아이의 나이·생년월을 쓰지 않는다("만 4~5세용"처럼 범위로 쓴다). 대본의 TTS 표시(`<short pause>`, `<laugh>`, `<sigh>`)는 화면에서만 숨기거나 바꿔 보여 주며 원본 대본은 그대로 둔다.
+- 진도·설정은 이 기기의 브라우저에만 저장된다. 기존 키(`gk-pos-*`, `gk-done-*`, `gk-ver-*`, `last`, `nar-rate`, 세션의 `library-v32`)는 그대로 쓰고, 새 키는 `ksb-` 접두어(`ksb-last-ep`, `ksb-cont`, `ksb-timer`, `ksb-session`, `ksb-read:<책 파일명>`, `ksb-audio-owner`)를 쓴다.
+- 배포 후 공개 URL에서 네 탭 이동·음성 재생·대본 표시까지 확인한다. 확인하지 못하면 미검증으로 보고한다.
 
 ## 현재 수록
 | 제목 | 파일 |
