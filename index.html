@@ -320,6 +320,7 @@ function lastListen(){
 function recentBooks(){return books.map((b,i)=>({b,i})).sort((x,y)=>(y.b.publishedAt||'').localeCompare(x.b.publishedAt||'')||y.i-x.i).slice(0,4).map(x=>x.b)}
 const failedCovers=new Set();
 const artSrc=e=>e.cover?e.cover+(e.coverVersion?'?v='+e.coverVersion:''):'';
+const hasCover=e=>!!(e&&artSrc(e)&&!failedCovers.has(artSrc(e)));
 function artMarkup(e,decorative=true){
  const src=artSrc(e);
  return src&&!failedCovers.has(src)?`<img src="${esc(src)}" alt="${decorative?'':esc(e.title+' 콜라주 커버')}" data-ep-art="${esc(src)}" data-emoji="${esc(e.emoji)}">`:esc(e.emoji)
@@ -334,7 +335,7 @@ document.addEventListener('error',ev=>{
  const src=img.dataset.epArt;failedCovers.add(src);
  // 오래된 회차 이미지 오류가 현재 커버를 덮어쓰지 않음.
  for(const item of $$('img[data-ep-art]'))if(item.dataset.epArt===src)item.replaceWith(document.createTextNode(item.dataset.emoji||'🎧'));
- if(PL.ep&&artSrc(PL.ep)===src)setMedia(PL.ep)
+ if(PL.ep&&artSrc(PL.ep)===src){setMedia(PL.ep);syncCoverButton();syncCoverMode()}
 },true);
 function renderHome(){
  const e=lastListen(),L=$('#contListen');
@@ -384,7 +385,7 @@ $('#sq').addEventListener('input',()=>{renderFind();save()});
 
 /* ===== 재생기 ===== */
 const au=$('#gkAu');
-const PL={ep:null,sid:0,ready:false,pend:0,saveAt:0,posAt:0,intent:0,scriptReq:0,abort:null,script:{},scriptId:null,scriptScroll:0,cont:ls.get('ksb-cont')==='one'?'one':'series'};
+const PL={ep:null,sid:0,ready:false,pend:0,saveAt:0,posAt:0,intent:0,scriptReq:0,abort:null,script:{},scriptId:null,scriptScroll:0,coverWanted:false,cont:ls.get('ksb-cont')==='one'?'one':'series'};
 const TAB_ID=Math.random().toString(36).slice(2);
 let chan=null;try{chan=new BroadcastChannel('ksb-audio');chan.onmessage=e=>{if(e.data&&e.data.tab!==TAB_ID)otherAudio()}}catch(e){chan=null}
 addEventListener('storage',e=>{if(e.key==='ksb-audio-owner'&&e.newValue&&e.newValue.split('|')[0]!==TAB_ID)otherAudio()});
@@ -411,7 +412,7 @@ function selectEp(e,play,manual){
   if(!$('#gkScr').hidden)showScript();
  }
  $('#gkMini').hidden=!$('#gkBack').hidden;document.body.classList.toggle('has-mini',!$('#gkMini').hidden);
- fillSheet();setMedia(e);saveSession();
+ fillSheet();setMedia(e);syncCoverMode();saveSession();
  if(play)playNow();
  ui();markCurrent();
 }
@@ -421,7 +422,7 @@ function neighbor(d){const e=PL.ep;if(!e)return null;const l=seriesOf(e),i=l.fin
 function fillSheet(){
  const e=PL.ep;if(!e)return;const s=SER[e.series];
  $('#gkNum').textContent=`${s.name} · ${e.num} · ${s.label}`;
- setArt($('#gkEm'),e);setArt($('#gkLargeArt'),e,false);setArt($('#gkMiniArt'),e);
+ setArt($('#gkEm'),e);setArt($('#gkLargeArt'),e,false);setArt($('#gkMiniArt'),e);syncCoverButton();
  $('#gkT').textContent=e.title;
  $('#gkSeek').max=Math.floor(e.dur);$('#gkDur').textContent=fmt(e.dur);
  $('#gkNote').innerHTML=e.notes.length?'<b>각색 노트</b><ul>'+e.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'';
@@ -542,7 +543,18 @@ function showScript(){
  fetch(e.script,PL.abort?{signal:PL.abort.signal}:{}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(t=>{PL.script[e.id]=t;draw(t)})
   .catch(err=>{if(req===PL.scriptReq&&PL.ep===e&&!(err&&err.name==='AbortError'))$('#gkScrTxt').textContent='대본을 불러오지 못했어요.'});
 }
+function syncCoverButton(){
+ const button=$('#gkEm'),available=hasCover(PL.ep),detail=$('#gkBack').classList.contains('detail');
+ button.disabled=detail||!available;button.tabIndex=button.disabled?-1:0;
+ button.setAttribute('aria-label',available?'앨범 커버 크게 보기':'등록된 커버 없음');
+}
+function preferredCover(){return PL.coverWanted&&hasCover(PL.ep)?'cover':null}
+function syncCoverMode(){
+ const back=$('#gkBack');if(back.hidden||!$('#gkScr').hidden)return;
+ const mode=preferredCover();if(back.classList.contains('detail')!==!!mode)setDetail(mode);
+}
 function setDetail(mode){
+ if(mode==='cover'&&!hasCover(PL.ep))mode=null;
  const detail=!!mode,scr=mode==='script',back=$('#gkBack'),sheet=$('#gkSheet'),wasScript=!$('#gkScr').hidden;
  if(wasScript&&!scr)PL.scriptScroll=$('#gkScr').scrollTop;
  back.classList.toggle('detail',detail);document.body.classList.toggle('player-detail',detail);
@@ -550,16 +562,16 @@ function setDetail(mode){
  for(const el of $$('header,main,footer,nav.bottom,#gkMini'))el.inert=detail;
  $('#gkScr').hidden=!scr;sheet.classList.toggle('scr-open',scr);$('#gkScrBtn').setAttribute('aria-pressed',String(scr));$('#gkScrBtn').textContent=scr?'📖 대본 접기':'📖 대본';
  $('#gkClose').textContent=detail?'✕':'⌄';$('#gkClose').setAttribute('aria-label',detail?'상세 보기 닫기':'재생기 접기');
- $('#gkEm').tabIndex=detail?-1:0;$('#gkEm').disabled=detail;
+ syncCoverButton();
  if(scr&&!wasScript)showScript();
  if(detail)$('#gkClose').focus({preventScroll:true});
 }
-function openSheet(open){
+function openSheet(open,fromEpisode=false){
  const back=$('#gkBack'),wasOpen=!back.hidden;
- if(!open){openTimerPop(false);setDetail(null)}
+ if(!open){PL.coverWanted=false;openTimerPop(false);setDetail(null)}
  back.hidden=!open;$('#gkMini').hidden=open;
  document.body.classList.toggle('has-player',open);document.body.classList.toggle('has-mini',!open&&!!PL.ep);
- if(open){fillSheet();ui();if(!wasOpen)setDetail('cover')}else if(PL.ep)$('#gkOpen').focus({preventScroll:true});
+ if(open){fillSheet();ui();if(!wasOpen||fromEpisode){PL.coverWanted=true;const mode=preferredCover();setDetail(mode);if(!mode)$('#gkSheet').focus({preventScroll:true})}}else if(PL.ep)$('#gkOpen').focus({preventScroll:true});
 }
 const playerObserver=typeof ResizeObserver==='function'?new ResizeObserver(()=>{const sheet=$('#gkSheet');if(!$('#gkBack').hidden&&!$('#gkBack').classList.contains('detail'))document.documentElement.style.setProperty('--player-h',Math.ceil(sheet.getBoundingClientRect().height)+'px')}):null;
 if(playerObserver)playerObserver.observe($('#gkSheet'));
@@ -567,8 +579,9 @@ const toggle=()=>{if(!PL.ep)return;au.paused?playNow():au.pause()};
 $('#gkMiniPP').addEventListener('click',toggle);$('#gkPP').addEventListener('click',toggle);
 $('#gkMiniX').addEventListener('click',()=>{au.pause();savePos();saveTimer();$('#gkMini').hidden=true;document.body.classList.remove('has-mini');ss.del('ksb-session');refreshLists();toast('듣기를 멈추고 위치를 저장했어요')});
 $('#gkOpen').addEventListener('click',()=>openSheet(true));
-$('#gkClose').addEventListener('click',()=>{if($('#gkBack').classList.contains('detail')){const scriptOpen=!$('#gkScr').hidden;setDetail(null);$(scriptOpen?'#gkScrBtn':'#gkEm').focus({preventScroll:true})}else openSheet(false)});
-$('#gkEm').addEventListener('click',()=>setDetail('cover'));
+function closeScript(){setDetail(preferredCover());$('#gkScrBtn').focus({preventScroll:true})}
+$('#gkClose').addEventListener('click',()=>{if(!$('#gkScr').hidden){closeScript()}else if($('#gkBack').classList.contains('detail')){PL.coverWanted=false;setDetail(null);$(hasCover(PL.ep)?'#gkEm':'#gkClose').focus({preventScroll:true})}else openSheet(false)});
+$('#gkEm').addEventListener('click',()=>{if(hasCover(PL.ep)){PL.coverWanted=true;setDetail('cover')}});
 $('#gkBack').addEventListener('click',e=>{if(e.target===$('#gkBack')&&$('#gkBack').classList.contains('detail'))$('#gkClose').click()});
 addEventListener('keydown',e=>{
  if($('#gkBack').hidden||!$('#gkTm').hidden)return;
@@ -585,7 +598,7 @@ $('#gkSeek').addEventListener('input',e=>seekTo(Number(e.target.value)));
 $('#gkPrev').addEventListener('click',()=>{const p=neighbor(-1);if(p)selectEp(p,true,true)});
 $('#gkNext').addEventListener('click',()=>{const n=neighbor(1);n?selectEp(n,true,true):toast('이 시리즈의 마지막 이야기예요')});
 $('#gkCont').addEventListener('click',()=>{PL.cont=PL.cont==='one'?'series':'one';ls.set('ksb-cont',PL.cont);contUI();toast(PL.cont==='one'?'한 편만 듣고 멈춰요':'시리즈 끝까지 이어서 들려줄게요')});
-$('#gkScrBtn').addEventListener('click',()=>{const opening=$('#gkScr').hidden;setDetail(opening?'script':null);if(!opening)$('#gkScrBtn').focus({preventScroll:true})});
+$('#gkScrBtn').addEventListener('click',()=>{if($('#gkScr').hidden)setDetail('script');else closeScript()});
 
 /* ===== 공통 클릭 ===== */
 function leaving(){if(!au.paused)au.pause();savePos();saveTimer();saveSession();save()}
@@ -594,7 +607,7 @@ document.addEventListener('click',e=>{
  const f=e.target.closest('.filter');if(f){topic=f.dataset.f;history.replaceState(null,'',hashFor());filtersUI();render();save();return}
  const sr=e.target.closest('[data-series]');if(sr&&!sr.disabled){const k=sr.dataset.series;P.open.has(k)?P.open.delete(k):P.open.add(k);renderSeries();history.replaceState(null,'',hashFor());save();return}
  const rt=e.target.closest('[data-retry]');if(rt){loadPod(rt.dataset.retry);return}
- const ep=e.target.closest('[data-ep]');if(ep){const x=P.byId.get(ep.dataset.ep);if(x){selectEp(x,true,true);openSheet(true)}return}
+ const ep=e.target.closest('[data-ep]');if(ep){const x=P.byId.get(ep.dataset.ep);if(x){selectEp(x,true,true);openSheet(true,true)}return}
  const a=e.target.closest('a[data-id]');if(a){ls.set('last',a.dataset.id);leaving()}
 });
 addEventListener('pagehide',leaving);
