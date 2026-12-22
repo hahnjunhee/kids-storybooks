@@ -71,18 +71,26 @@ nav.bottom button[aria-current=page]{color:var(--accent)}nav.bottom button[aria-
 .gkmini{position:fixed;left:8px;right:8px;bottom:calc(var(--nav-h) + var(--safe-b) + 8px);z-index:24;max-width:560px;margin:auto;padding:6px 8px;border-radius:16px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(23,50,77,.25)}
 .gkmini .t{flex:1;min-width:0;text-align:left;border:0;background:none;color:#fff;min-height:48px;padding:0 6px}.gkmini .t b{display:block;font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gkmini .t small{opacity:.85;font-size:12px}
 .gkmini .pp{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:16px;flex:none}.gkmini .cl{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:#fff;font-size:16px;flex:none}
-/* 전체 플레이어 */
-.gkback{position:fixed;inset:0;z-index:40;background:rgba(15,30,50,.5);display:flex;align-items:flex-end;justify-content:center}
-.gksheet{width:100%;max-width:560px;max-height:92%;overflow-y:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:0 16px calc(22px + var(--safe-b))}
-.gkfix{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:12px;padding-bottom:6px}
-.gksheet .x{float:right;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:16px;color:var(--ink)}
-#gkNum{text-align:center;padding-top:12px}#gkT{margin:2px 0 0;text-align:center;font-size:20px;color:var(--ink)}
-.gkbig{width:132px;height:132px;border-radius:28px;margin:10px auto 6px;display:grid;place-items:center;font-size:64px;background:var(--soft)}
-.gksheet.scr-open .gkbig{display:none}
-.gksheet input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin-top:6px}.gktimes{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
-.gkctr{display:flex;justify-content:center;align-items:center;gap:14px;margin:4px 0 10px}.gkctr button{width:50px;height:50px;border-radius:50%;border:0;background:var(--soft);color:var(--accent);font-size:13px;font-weight:800}.gkctr .pl{width:66px;height:66px;background:var(--accent);color:#fff;font-size:24px}
-.gktl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.gktl button{min-height:46px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:13.5px;line-height:1.25;color:var(--ink);padding:4px 6px}.gktl button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
-.gkpop{margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff}.gkpop label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+/* 전체 플레이어 (풀스크린 3:4 커버 + 하단 슬림 컨트롤) */
+.gkback{position:fixed;inset:0;z-index:40;background:rgba(15,30,50,.6);display:flex;align-items:stretch;justify-content:center}
+.gksheet{width:100%;max-width:560px;height:100%;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.gkhdr{flex:none;display:flex;align-items:center;gap:8px;padding:calc(10px + var(--safe-t)) 14px 6px}
+.gkhdr .ht{flex:1;min-width:0;text-align:center;padding-left:38px}
+.gksheet .x{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--soft);font-size:15px;color:var(--ink)}
+#gkNum{font-size:12px;line-height:1.2}#gkT{margin:2px 0 0;font-size:18px;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gkart{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px 18px 10px;overflow:hidden}
+.gkbig{width:132px;height:132px;border-radius:28px;display:grid;place-items:center;font-size:64px;background:var(--soft)}
+.gkbig.has-cover{width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:3/4;border-radius:20px;overflow:hidden;box-shadow:0 12px 30px rgba(15,30,50,.18);background:var(--soft);display:block}
+.gkbig.has-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.gksheet.scr-open .gkart{display:none}
+#gkScr{flex:1;min-height:0;overflow-y:auto;padding:4px 16px 16px}
+.gkfoot{flex:none;background:var(--card);border-top:1px solid var(--line);padding:8px 14px calc(10px + var(--safe-b));display:flex;flex-direction:column;gap:6px}
+.gkseekrow{display:flex;align-items:center;gap:8px;height:22px}
+.gkseekrow input[type=range]{flex:1;min-width:0;accent-color:var(--accent);height:22px;margin:0}
+.gkseekrow span{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:30px}.gkseekrow span:last-child{text-align:right}
+.gkctr{display:flex;justify-content:center;align-items:center;gap:14px;height:50px}.gkctr button{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);color:var(--accent);font-size:12px;font-weight:800}.gkctr .pl{width:50px;height:50px;background:var(--accent);color:#fff;font-size:20px}.gkctr .nx{background:#fff;border:1px solid var(--line);color:var(--ink);font-size:15px}
+.gktl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.gktl button{min-height:32px;height:32px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:650;line-height:1;color:var(--ink);padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gktl button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.gkpop{margin-top:2px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff}.gkpop label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
 .gkpop .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.gkpop input{width:96px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font-size:16px}
 .gkpop button{min-height:44px;padding:0 14px;border-radius:22px;border:0;background:var(--soft);color:var(--accent);font-weight:700}.gkpop button.pri{background:var(--accent);color:#fff}
 .gkpop .err{color:#A32020;font-size:13px;margin:6px 0 0}.gkpop .hint{color:var(--muted);font-size:12.5px;margin:6px 0 0}
@@ -145,20 +153,22 @@ nav.bottom button[aria-current=page]{color:var(--accent)}nav.bottom button[aria-
 
 <div class="gkmini" id="gkMini" hidden><button class="t" id="gkOpen" type="button" aria-label="전체 재생기 열기"><b id="gkMiniT"></b><small id="gkMiniS"></small></button><button class="pp" id="gkMiniPP" type="button" aria-label="재생">▶</button><button class="cl" id="gkMiniX" type="button" aria-label="듣기 끝내고 미니 플레이어 닫기">✕</button></div>
 <div class="gkback" id="gkBack" hidden><section class="gksheet" id="gkSheet" role="dialog" aria-modal="true" aria-labelledby="gkT" tabindex="-1">
-<div class="gkfix">
-<button class="x" id="gkClose" type="button" aria-label="전체 재생기 닫기">✕</button><div class="meta" id="gkNum"></div><h2 id="gkT"></h2>
-<div class="gkbig" id="gkEm" aria-hidden="true"></div>
-<input type="range" id="gkSeek" min="0" max="1" step="1" value="0" aria-label="듣기 위치"><div class="gktimes"><span id="gkCur">0:00</span><span id="gkDur">0:00</span></div>
-<div class="gkctr"><button id="gkB" type="button" aria-label="15초 뒤로">−15</button><button class="pl" id="gkPP" type="button" aria-label="재생">▶</button><button id="gkF" type="button" aria-label="15초 앞으로">+15</button></div>
-<div class="gktl"><button id="gkScrBtn" type="button" aria-pressed="false">📖 대본 보기</button><button id="gkNext" type="button">다음 이야기 ⏭</button>
-<button id="gkCont" type="button"></button><button id="gkTmBtn" type="button" aria-pressed="false" aria-haspopup="dialog">🌙 <span id="gkTmLbl">취침 타이머</span></button></div>
+<div class="gkhdr">
+<div class="ht"><div class="meta" id="gkNum"></div><h2 id="gkT"></h2></div>
+<button class="x" id="gkClose" type="button" aria-label="전체 재생기 닫기">✕</button>
+</div>
+<div class="gkart"><div class="gkbig" id="gkEm" aria-hidden="true"></div></div>
+<div id="gkScr" hidden><div class="gkscript" id="gkScrTxt"></div><div class="gknote" id="gkNote"></div></div>
+<div class="gkfoot">
+<div class="gkseekrow"><span id="gkCur">0:00</span><input type="range" id="gkSeek" min="0" max="1" step="1" value="0" aria-label="듣기 위치"><span id="gkDur">0:00</span></div>
+<div class="gkctr"><button id="gkB" type="button" aria-label="15초 뒤로">−15</button><button class="pl" id="gkPP" type="button" aria-label="재생">▶</button><button id="gkF" type="button" aria-label="15초 앞으로">+15</button><button class="nx" id="gkNext" type="button" aria-label="다음 이야기">⏭</button></div>
+<div class="gktl"><button id="gkScrBtn" type="button" aria-pressed="false">📖 대본</button><button id="gkCont" type="button"></button><button id="gkTmBtn" type="button" aria-pressed="false" aria-haspopup="dialog">🌙 <span id="gkTmLbl">타이머</span></button></div>
 <div class="gkpop" id="gkTm" role="group" aria-label="취침 타이머 시간" hidden>
 <label for="gkTmIn">취침 타이머 시간(분)</label>
 <div class="row"><input id="gkTmIn" type="number" inputmode="numeric" min="1" max="180" step="1"><button class="pri" id="gkTmSet" type="button">이 시간으로</button><button id="gkTmOff" type="button">타이머 끄기</button><button id="gkTmCancel" type="button">닫기</button></div>
 <p class="err" id="gkTmErr" role="alert" hidden></p><p class="hint">1~180분. 시간이 다 되면 듣던 이야기가 끝날 때 멈춰요.</p>
 </div>
 </div>
-<div id="gkScr" hidden><div class="gkscript" id="gkScrTxt"></div><div class="gknote" id="gkNote"></div></div>
 </section></div>
 <div class="gktoast" id="gkToast" role="status" aria-live="polite"></div>
 <audio id="gkAu" preload="none" playsinline></audio>
@@ -199,7 +209,8 @@ function ingest(file,data){
   else{key=e.series!=null?e.series:(LEGACY_FT1.has(e.id)?'folktales-1':null);if(key!=='folktales-1'&&key!=='folktales-2')key=null;const n=/(\d+)\s*화/.exec(e.num||'');order=n?+n[1]:1e6+j}
   if(!key){console.warn('목록에서 뺀 행(시리즈 확인 불가)',e.id);return}
   if(e.v&&ls.get('gk-ver-'+e.id)!==String(e.v)){ls.del(posKey(e));ls.del(doneKey(e));ls.set('gk-ver-'+e.id,String(e.v))}
-  const ep=Object.assign({},e,{series:key,order,j,notes:Array.isArray(e.notes)?e.notes:[],num:String(e.num||''),emoji:String(e.emoji||'🎧')});
+  const cover=okStr(e.cover,/^[\w\/.-]+\.(webp|png|jpe?g)$/)&&e.cover.startsWith(dir)?e.cover:null;
+  const ep=Object.assign({},e,{series:key,order,j,notes:Array.isArray(e.notes)?e.notes:[],num:String(e.num||''),emoji:String(e.emoji||'🎧'),cover});
   P.byId.set(ep.id,ep);out.push(ep);
  });
  out.forEach(ep=>P.series[ep.series].push(ep));
@@ -378,13 +389,17 @@ function seriesOf(e){return P.series[e.series]||[]}
 function neighbor(d){const e=PL.ep;if(!e)return null;const l=seriesOf(e),i=l.findIndex(x=>x.id===e.id);return i<0?null:l[i+d]||null}
 function fillSheet(){
  const e=PL.ep;if(!e)return;const s=SER[e.series];
- $('#gkNum').textContent=`${s.name} · ${e.num} · ${s.label}`;$('#gkEm').textContent=e.emoji;$('#gkT').textContent=e.title;
+ $('#gkNum').textContent=`${s.name} · ${e.num} · ${s.label}`;
+ const em=$('#gkEm');
+ if(e.cover){em.classList.add('has-cover');em.innerHTML=`<img src="${esc(e.cover+(e.v?'?v='+e.v:''))}" alt="${esc(e.title)} 콜라주 커버">`;em.removeAttribute('aria-hidden')}
+ else{em.classList.remove('has-cover');em.textContent=e.emoji;em.setAttribute('aria-hidden','true')}
+ $('#gkT').textContent=e.title;
  $('#gkSeek').max=Math.floor(e.dur);$('#gkDur').textContent=fmt(e.dur);
  $('#gkNote').innerHTML=e.notes.length?'<b>각색 노트</b><ul>'+e.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'';
  $('#gkMiniT').textContent=e.title;
  $('#gkNext').disabled=false;
 }
-function contUI(){const one=PL.cont==='one';$('#gkCont').textContent=one?'1️⃣ 한 편만 듣기':'🔁 시리즈 끝까지';$('#gkCont').setAttribute('aria-label',`연속재생: ${one?'한 편만 듣기':'시리즈 끝까지 듣기'}. 눌러서 바꾸기`)}
+function contUI(){const one=PL.cont==='one';$('#gkCont').textContent=one?'1️⃣ 한 편만':'🔁 연속재생';$('#gkCont').setAttribute('aria-label',`연속재생: ${one?'한 편만 듣기':'시리즈 끝까지 듣기'}. 눌러서 바꾸기`)}
 function ui(){
  const e=PL.ep;contUI();timerUI();if(!e)return;
  const pl=!au.paused&&!au.ended,t=curTime();
@@ -420,7 +435,7 @@ function timerStart(min){T.active=true;T.rem=min*60000;T.seg=null;T.expired=fals
 function timerOff(){T.active=false;T.rem=0;T.seg=null;T.expired=false;T.ep=null;saveTimer();timerUI()}
 function timerUI(){
  const b=$('#gkTmBtn'),l=$('#gkTmLbl');
- if(!T.active){l.textContent='취침 타이머';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','취침 타이머 켜기(20분)');return}
+ if(!T.active){l.textContent='타이머';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','취침 타이머 켜기(20분)');return}
  b.setAttribute('aria-pressed','true');
  if(T.expired){const left=PL.ep&&PL.ready&&au.duration?au.duration-au.currentTime:null;l.textContent='00:00 · 이번 편 끝까지'+(left!=null?` (남은 ${fmt(left)})`:'');b.setAttribute('aria-label','취침 타이머 만료: 이번 이야기가 끝나면 멈춰요. 눌러서 바꾸거나 끄기')}
  else{const s=Math.ceil(Math.max(0,remaining())/1000);l.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');b.setAttribute('aria-label',`취침 타이머 ${Math.floor(s/60)}분 ${s%60}초 남음. 눌러서 시간 바꾸기 또는 끄기`)}
@@ -511,7 +526,7 @@ $('#gkB').addEventListener('click',()=>seekBy(-15));$('#gkF').addEventListener('
 $('#gkSeek').addEventListener('input',e=>seekTo(Number(e.target.value)));
 $('#gkNext').addEventListener('click',()=>{const n=neighbor(1);n?selectEp(n,true,true):toast('이 시리즈의 마지막 이야기예요')});
 $('#gkCont').addEventListener('click',()=>{PL.cont=PL.cont==='one'?'series':'one';ls.set('ksb-cont',PL.cont);contUI();toast(PL.cont==='one'?'한 편만 듣고 멈춰요':'시리즈 끝까지 이어서 들려줄게요')});
-$('#gkScrBtn').addEventListener('click',()=>{const h=$('#gkScr').hidden;$('#gkScr').hidden=!h;$('#gkSheet').classList.toggle('scr-open',h);$('#gkScrBtn').setAttribute('aria-pressed',String(h));$('#gkScrBtn').textContent=h?'📖 대본 접기':'📖 대본 보기';if(h)showScript()});
+$('#gkScrBtn').addEventListener('click',()=>{const h=$('#gkScr').hidden;$('#gkScr').hidden=!h;$('#gkSheet').classList.toggle('scr-open',h);$('#gkScrBtn').setAttribute('aria-pressed',String(h));$('#gkScrBtn').textContent=h?'📖 대본 접기':'📖 대본';if(h)showScript()});
 
 /* ===== 공통 클릭 ===== */
 function leaving(){if(!au.paused)au.pause();savePos();saveTimer();saveSession();save()}
