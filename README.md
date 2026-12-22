@@ -29,6 +29,9 @@ GitHub Pages 기반 공개 정적 그림책 도서관입니다. 모바일에서 
 - 공개하는 것은 아이용 9분+ 버전의 음성과 대본뿐이다. 원문 번역 대본은 이 저장소에 넣지 않는다(비공개 저장소에만 보관).
 - 마스터 음성은 저장소에 넣지 않는다. 새 에피소드는 `classical-mythology/episodes.json`에 한 항목을 추가하고 음성·대본 파일을 넣는다.
 
+## 호기심 탐험대 (듣기 탭 과학 시리즈)
+목록 `curious-explorer/episodes.json` · 음성 `curious-explorer/audio/` · 대본 `curious-explorer/scripts/`. 원본은 비공개 저장소에서 관리하며 여기에는 공개용 음성과 대본만 둔다.
+
 ## 세계 옛이야기 탭
 책장 상단의 세 번째 탭이다(`#folktales`). 세계 각 나라 옛이야기를 아이용으로 다시 쓴 각색본의 음성과 대본을 제공하며, 신화 듣기와 같은 플레이어를 쓴다.
 - 목록: `world-folktales/episodes.json` · 음성: `world-folktales/audio/<slug>.opus` · 대본: `world-folktales/scripts/<slug>.md`

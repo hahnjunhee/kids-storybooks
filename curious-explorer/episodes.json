@@ -1,0 +1,63 @@
+[
+ {
+  "id": "ce-food-to-poo",
+  "num": "1화",
+  "title": "먹은 음식은 어떻게 똥이 될까?",
+  "desc": "입에서 창자까지, 음식을 따라가는 몸속 상상 여행",
+  "emoji": "🍙",
+  "dur": 462,
+  "audio": "curious-explorer/audio/food-to-poo.opus",
+  "script": "curious-explorer/scripts/food-to-poo.md",
+  "notes": [
+   "아이의 질문을 따라가는 과학 이야기예요.",
+   "세 명의 진행자가 함께 들려줘요.",
+   "몸속 여행 같은 장면은 설명을 돕는 상상이에요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "ce-floating-ice",
+  "num": "2화",
+  "title": "얼음은 왜 물 위에 떠 있을까?",
+  "desc": "물컵 속 얼음이 둥둥 뜨는 비밀",
+  "emoji": "🧊",
+  "dur": 491,
+  "audio": "curious-explorer/audio/floating-ice.opus",
+  "script": "curious-explorer/scripts/floating-ice.md",
+  "notes": [
+   "아이의 질문을 따라가는 과학 이야기예요.",
+   "세 명의 진행자가 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "ce-glowing-fungi",
+  "num": "3화",
+  "title": "밤에 스스로 빛나는 버섯이 있을까?",
+  "desc": "깜깜한 숲에서 빛나는 버섯 이야기",
+  "emoji": "🍄",
+  "dur": 455,
+  "audio": "curious-explorer/audio/glowing-fungi.opus",
+  "script": "curious-explorer/scripts/glowing-fungi.md",
+  "notes": [
+   "아이의 질문을 따라가는 과학 이야기예요.",
+   "세 명의 진행자가 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "ce-recorded-voice",
+  "num": "4화",
+  "title": "녹음한 내 목소리는 왜 다르게 들릴까?",
+  "desc": "내 목소리가 낯설게 들리는 까닭",
+  "emoji": "🎙️",
+  "dur": 426,
+  "audio": "curious-explorer/audio/recorded-voice.opus",
+  "script": "curious-explorer/scripts/recorded-voice.md",
+  "notes": [
+   "아이의 질문을 따라가는 과학 이야기예요.",
+   "세 명의 진행자가 함께 들려줘요."
+  ],
+  "v": 1
+ }
+]
