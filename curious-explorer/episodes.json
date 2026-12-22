@@ -6,6 +6,7 @@
   "desc": "입에서 창자까지, 음식을 따라가는 몸속 상상 여행",
   "emoji": "🍙",
   "cover": "curious-explorer/covers/food-to-poo.webp",
+  "coverVersion": 2,
   "dur": 462,
   "audio": "curious-explorer/audio/food-to-poo.opus",
   "script": "curious-explorer/scripts/food-to-poo.md",
