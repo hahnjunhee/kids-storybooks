@@ -5,6 +5,8 @@
   "title": "불을 잡아라",
   "desc": "작은 거북이와 카멜레온이 구름 위의 불을 가져온 이야기 (서아프리카 베냉 폰족)",
   "emoji": "🔥",
+  "cover": "world-folktales/covers/catching-fire.webp",
+  "coverVersion": 1,
   "dur": 480,
   "audio": "world-folktales/audio/catching-fire.opus",
   "script": "world-folktales/scripts/catching-fire.md",

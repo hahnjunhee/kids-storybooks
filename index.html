@@ -559,7 +559,7 @@ function openSheet(open){
  if(!open){openTimerPop(false);setDetail(null)}
  back.hidden=!open;$('#gkMini').hidden=open;
  document.body.classList.toggle('has-player',open);document.body.classList.toggle('has-mini',!open&&!!PL.ep);
- if(open){fillSheet();ui();if(!wasOpen)$('#gkSheet').focus({preventScroll:true})}else if(PL.ep)$('#gkOpen').focus({preventScroll:true});
+ if(open){fillSheet();ui();if(!wasOpen)setDetail('cover')}else if(PL.ep)$('#gkOpen').focus({preventScroll:true});
 }
 const playerObserver=typeof ResizeObserver==='function'?new ResizeObserver(()=>{const sheet=$('#gkSheet');if(!$('#gkBack').hidden&&!$('#gkBack').classList.contains('detail'))document.documentElement.style.setProperty('--player-h',Math.ceil(sheet.getBoundingClientRect().height)+'px')}):null;
 if(playerObserver)playerObserver.observe($('#gkSheet'));
