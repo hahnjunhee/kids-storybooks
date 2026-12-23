@@ -48,19 +48,29 @@ tools/narration/
 - 배포 후 공개 URL에서 네 탭 이동·음성 재생·대본 표시까지 확인한다. 확인하지 못하면 미검증으로 보고한다.
 
 ## 현재 수록
-| 제목 | 파일 |
-| --- | --- |
-| 루루야, 나도 같이 놀아도 돼? | `books/lulu-friends.html` |
-| 루아와 해달의 신비로운 바다숲 | `books/sea-otter.html` |
-| 반짝반짝 영흥도 바다 여행 | `books/yeongheung-seaside.html` |
-| 꽃을 피우다, 정원사 | `books/craft-museum-gardener.html` |
-| 루아와 공룡이 남긴 비밀 (v1.5) | `books/korean-dinosaur-storybook.html` |
+등록 권수·제목·링크의 정본은 [`books.json`](../books.json)이며(2026-12-23 기준 **14권**), 아래 표는 `books.json` 등록 순서를 옮긴 참고표다. 책을 추가하면 `books.json`을 먼저 갱신하고 이 표도 같은 PR에서 맞춘다.
 
-| 찌릿찌릿! 전기뱀장어의 비밀 (v1.0.1) | `books/korean-electric-eel-storybook.html` |
+| 시리즈 | 제목 | 파일 |
+| --- | --- | --- |
+| 루루의 반짝반짝 마음 | 루루야, 나도 같이 놀아도 돼? | `books/lulu-friends.html` |
+| 반짝반짝 과학 생활 그림책 | 루아와 해달의 신비로운 바다숲 | `books/sea-otter.html` |
+| 반짝반짝 과학 생활 그림책 | 반짝반짝 영흥도 바다 여행 | `books/yeongheung-seaside.html` |
+| 반짝반짝 생활 그림책 | 꽃을 피우다, 정원사 | `books/craft-museum-gardener.html` |
+| 반짝반짝 과학 생활 그림책 | 루아와 공룡이 남긴 비밀 (v1.5) | `books/korean-dinosaur-storybook.html` |
+| 반짝반짝 과학 그림책 | 찌릿찌릿! 전기뱀장어의 비밀 (v1.0.1) | `books/korean-electric-eel-storybook.html` |
+| 반짝반짝 과학 생활 그림책 | 혈액 속 친구들과의 하루 | `books/blood-friends-v2.0.html` |
+| 반짝반짝 생활 그림책 | 루아의 반짝이는 분홍 자전거 | `books/lua-pink-bicycle.html` |
+| 루아의 생활동화 | 꿈에서 만난 꼬마 루아 | `books/dream-mealtime.html` |
+| 루아의 작은 과학 탐험 | 몸속 비밀 터널 | `books/body-secret-tunnel.html` |
+| 루아의 크리스마스 | 루아와 세상에 하나뿐인 크리스마스 | `books/christmas-rua.html` |
+| 루아의 작은 발견, 자라는 마음 | 나무야, 춥지 않아? | `books/lua-cold-tree.html` |
+| 루아의 작은 발견, 자라는 마음 | 모모와 여러 빛깔의 친구들 | `books/momo-colors.html` |
+| 루아의 크리스마스 | 도서관에는 보물이 가득해! | `books/library-treasures.html` |
 
 공룡동화 `-v1.5.html`은 대표 파일과 내용이 동일한 보존본, `-v1.3.html`은 이전 버전이다. 책장 링크는 대표 파일만 사용한다.
 
 ## 변경 및 공개
+- 작업을 시작하기 전에 `git fetch origin`으로 원격 `main`의 최신 커밋을 확인하고, 그 기준에서 작업 브랜치를 만든다. 로컬 클론의 오래된 상태를 최신 기준으로 오인하지 않는다.
 - 큰 변경은 브랜치·PR을 권장한다. 사용자 승인 없는 공개 게시를 하지 않는다.
 - 커밋에는 변경한 작품·장면·문서 범위를 적는다.
 - 기존 URL을 이름 없는 경로로 바꾸면 과거 링크가 깨질 수 있다.
