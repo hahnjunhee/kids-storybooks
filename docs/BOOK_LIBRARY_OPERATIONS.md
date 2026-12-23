@@ -37,9 +37,10 @@ tools/narration/
 ## 도서관 화면과 팟캐스트 (예외)
 - `index.html` 하단 메뉴는 **홈 | 동화 | 팟캐스트 | 검색** 4개로 고정한다. 콘텐츠가 늘어도 메뉴를 늘리지 않는다. 홈(이어듣기·이어보기·최근 동화 4권)·동화(기존 책장)·팟캐스트(시리즈별 접이식 목록)·검색(동화 제목+팟캐스트 시리즈·회차 제목)은 모두 `books.json`과 아래 두 `episodes.json`을 읽어 그린다. 새 그림책·새 회차 등록 때 `index.html`은 수정하지 않는다는 위 규칙을 그대로 따른다.
 - 기존 주소 호환: `#myth`·`#folktales`는 팟캐스트 탭의 해당 시리즈를 펼치고, `#friendship`·`#habit`·`#feelings`·`#science`는 동화 탭의 주제 필터로 연다.
-- 팟캐스트 시리즈는 **그리스 신화 / 세계 옛이야기 1 / 세계 옛이야기 2** 세 행이다. 공개 회차가 0편인 시리즈는 '준비 중'으로 보이고 펼쳐지지 않는다.
+- 팟캐스트 시리즈는 **그리스 신화 / 세계 옛이야기 1 / 세계 옛이야기 2 / 옛날옛날 이야기 / 호기심 탐험대** 행이다. 공개 회차가 0편인 시리즈는 '준비 중'으로 보이고 펼쳐지지 않는다.
 - 신화 새 회차: `classical-mythology/episodes.json`에 항목 추가 → `classical-mythology/audio/<id>.opus`, `classical-mythology/scripts/<id>.md` 추가. 항목 필드는 id·num·title·desc·emoji·dur(초)·audio·script·notes(각색 노트). id는 `s<시즌>e<회차>` 형식이어야 하며 이 번호로 시즌1→시즌2 순서와 연속재생 순서가 정해진다(시즌 간 연속재생 허용).
 - 세계 옛이야기 새 회차: `world-folktales/episodes.json`에 항목 추가 → `world-folktales/audio/<slug>.opus`, `world-folktales/scripts/<slug>.md` 추가. id는 `wf-` 접두어. **16화부터는 `"series": "folktales-2"`를 반드시 적는다.** `series`가 없는 행은 기존 1~15화만 옛이야기 1로 인정하고, 그 밖의 행은 목록에 나오지 않는다. 옛이야기 1의 마지막 회차에서 옛이야기 2로 자동으로 넘어가지 않는다.
+- 옛날옛날 이야기(우리나라 옛이야기) 새 회차: `korean-folktales/episodes.json`에 항목 추가 → `korean-folktales/audio/<slug>.opus`, `korean-folktales/scripts/<slug>.md` 추가. id는 `kf-` 접두어. 제작·검토 원본은 `hahnjunhee/my-claude`의 `podcasts/korean-folktales/`이며, 권리 `확인`(저작권이 끝난 기준 판본)과 공개 승인을 받은 회차만 넣는다. 앨범 그림 `assets/podcast/album-korean-folktales.png`는 2026-12-23 임시 그림이다.
 - 형식이 틀린 행(음원·대본 경로가 해당 폴더 밖, 중복 id, 길이 없음)은 목록에 나오지 않는다. 공개 승인 전 회차를 JSON에 넣지 않는다.
 - 음성은 Opus 32kbps(사용자 제작·등록), 파일당 25MB 미만. 마스터는 저장소에 넣지 않는다.
 - 공개 범위: 아이용 각색본의 음성·대본만. 원문 번역은 넣지 않는다. 잠금화면 대표 그림은 직접 만든 `assets/podcast/podcast-*.png`만 쓴다.
