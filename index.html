@@ -199,11 +199,12 @@ const SERIES=[
  {key:'myth',name:'그리스 신화',file:'classical-mythology/episodes.json',art:'assets/podcast/album-myth.png',label:'아이용(9분+)',credit:'원작: National Geographic Kids 팟캐스트 《Greeking Out》을 아이용으로 다시 쓴 각색본이에요.'},
  {key:'folktales-1',name:'세계 옛이야기 1',file:'world-folktales/episodes.json',art:'assets/podcast/album-folktales-1.png',label:'아이용',credit:'세계 여러 나라에서 전해 내려온 옛이야기를 아이용으로 다시 쓴 각색본이에요.'},
  {key:'folktales-2',name:'세계 옛이야기 2',file:'world-folktales/episodes.json',art:'assets/podcast/album-folktales-2.png',label:'아이용',credit:'세계 여러 나라에서 전해 내려온 옛이야기를 아이용으로 다시 쓴 각색본이에요.'},
+ {key:'korean',name:'옛날옛날 이야기',file:'korean-folktales/episodes.json',art:'assets/podcast/album-korean-folktales.png',label:'아이용',credit:'우리나라에서 전해 내려온 옛이야기를 저작권이 끝난 옛 판본을 바탕으로 아이용으로 다시 쓴 각색본이에요.'},
  {key:'science',name:'호기심 탐험대',file:'curious-explorer/episodes.json',art:'assets/podcast/album-science.png',label:'아이용',credit:'아이의 궁금증을 세 진행자가 함께 풀어보는 과학 이야기예요.'}];
 const SER=Object.fromEntries(SERIES.map(s=>[s.key,s]));
 // series 필드가 없던 기존 공개 1~15화만 옛이야기 1로 본다. 새 회차는 series를 적어야 보인다.
 const LEGACY_FT1=new Set(['wf-catching-fire','wf-blowing-hot-and-cold','wf-little-cu','wf-written-in-the-stars','wf-round-mossy-stone','wf-rice-cakes-oni','wf-nine-sticks','wf-magic-cloth','wf-very-busy-fairies','wf-mountain-spring','wf-unselfish-shellfish','wf-the-drum','wf-porcupines-plan','wf-cup-of-poi','wf-bright-yellow-hat']);
-const P={series:{myth:[],'folktales-1':[],'folktales-2':[],science:[]},status:{},byId:new Map(),open:new Set()};
+const P={series:{myth:[],'folktales-1':[],'folktales-2':[],korean:[],science:[]},status:{},byId:new Map(),open:new Set()};
 let books=[],booksStatus='loading';
 const posKey=e=>'gk-pos-'+e.id,doneKey=e=>'gk-done-'+e.id;
 
@@ -216,6 +217,7 @@ function ingest(file,data){
   if(P.byId.has(e.id)){console.warn('목록에서 뺀 행(중복 ID)',e.id);return}
   let key=null,order=0;
   if(dir==='classical-mythology/'){const m=/^s(\d+)e(\d+)$/.exec(e.id);if(m&&(e.series==null||e.series==='myth')){key='myth';order=+m[1]*1000+ +m[2]}}
+  else if(dir==='korean-folktales/'){key='korean';const n=/(\d+)\s*화/.exec(e.num||'');order=n?+n[1]:1e6+j}
   else if(dir==='curious-explorer/'){key='science';const n=/(\d+)\s*화/.exec(e.num||'');order=n?+n[1]:1e6+j}
   else{key=e.series!=null?e.series:(LEGACY_FT1.has(e.id)?'folktales-1':null);if(key!=='folktales-1'&&key!=='folktales-2')key=null;const n=/(\d+)\s*화/.exec(e.num||'');order=n?+n[1]:1e6+j}
   if(!key){console.warn('목록에서 뺀 행(시리즈 확인 불가)',e.id);return}
