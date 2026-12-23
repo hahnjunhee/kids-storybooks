@@ -225,5 +225,85 @@
    "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
   ],
   "v": 1
+ },
+ {
+  "id": "wf-counting-crocodiles",
+  "series": "folktales-2",
+  "num": "16화",
+  "title": "악어 세기",
+  "desc": "작은 쥐사슴이 악어들을 하나씩 세며 강을 건너요 (인도네시아·말레이시아)",
+  "emoji": "🐊",
+  "dur": 633,
+  "audio": "world-folktales/audio/counting-crocodiles.opus",
+  "script": "world-folktales/scripts/counting-crocodiles.md",
+  "notes": [
+   "인도네시아·말레이시아의 쥐사슴 이야기를 바탕으로 한 현대 각색을 아이용으로 다시 쓴 이야기예요.",
+   "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "wf-goat-in-the-garden",
+  "series": "folktales-2",
+  "num": "17화",
+  "title": "정원의 염소",
+  "desc": "채소밭을 차지한 고집쟁이 염소, 누가 내보낼까요? (유럽·아메리카 여러 곳)",
+  "emoji": "🐐",
+  "dur": 609,
+  "audio": "world-folktales/audio/goat-in-the-garden.opus",
+  "script": "world-folktales/scripts/goat-in-the-garden.md",
+  "notes": [
+   "유럽과 아메리카 여러 곳에 전해지는 옛이야기를 아이용으로 다시 쓴 각색본이에요.",
+   "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "wf-laughing-bird",
+  "series": "folktales-2",
+  "num": "18화",
+  "title": "웃는 새",
+  "desc": "웃음이 그치지 않는 새 쿠카부라 이야기 (호주 원주민 전승)",
+  "emoji": "😄",
+  "dur": 656,
+  "audio": "world-folktales/audio/laughing-bird.opus",
+  "script": "world-folktales/scripts/laughing-bird.md",
+  "notes": [
+   "호주 원주민 전승에서 비롯된 현대 각색을 아이용으로 다시 쓴 이야기예요.",
+   "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "wf-cow-wells-and-cow-bells",
+  "series": "folktales-2",
+  "num": "19화",
+  "title": "소 우물과 소 방울",
+  "desc": "소가 나온다는 우물과 질문 같은 별난 이름 (에티오피아·에리트레아)",
+  "emoji": "🐄",
+  "dur": 605,
+  "audio": "world-folktales/audio/cow-wells-and-cow-bells.opus",
+  "script": "world-folktales/scripts/cow-wells-and-cow-bells.md",
+  "notes": [
+   "에티오피아와 에리트레아에서 전해 오는 옛이야기를 아이용으로 다시 쓴 각색본이에요.",
+   "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "wf-laughing-canoe",
+  "series": "folktales-2",
+  "num": "20화",
+  "title": "웃는 카누",
+  "desc": "말하고 웃는 카누와 어부 이야기 (브라질)",
+  "emoji": "🛶",
+  "dur": 629,
+  "audio": "world-folktales/audio/laughing-canoe.opus",
+  "script": "world-folktales/scripts/laughing-canoe.md",
+  "notes": [
+   "브라질에서 전해 오는 이야기에서 비롯된 현대 각색을 아이용으로 다시 쓴 이야기예요.",
+   "세 명의 진행자와 이야기 속 친구들이 함께 들려줘요."
+  ],
+  "v": 1
  }
 ]
