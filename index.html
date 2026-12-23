@@ -47,7 +47,7 @@ footer{text-align:center;padding:12px;font-size:12px;color:var(--muted)}
 /* 팟캐스트 접이식 목록 */
 .series{border:1px solid var(--line);border-radius:16px;background:#fff;margin:10px 0;overflow:hidden}
 .sh{margin:0;font-size:inherit}.srow{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:10px 12px;border:0;background:none;text-align:left}
-.srow .art{width:52px;height:52px;border-radius:12px;flex:none;overflow:hidden;background:var(--soft)}.srow .art img{width:100%;height:100%;display:block}
+.srow .art{width:64px;height:64px;border-radius:12px;flex:none;overflow:hidden;background:var(--soft)}.srow .art img{width:100%;height:100%;display:block}
 .srow .tx{flex:1;min-width:0}.srow b{display:block;font-size:16px}.srow small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 .srow .chev{font-size:22px;color:var(--accent);transition:transform .2s;width:24px;text-align:center}.srow[aria-expanded=true] .chev{transform:rotate(90deg)}
 .srow:disabled{opacity:.62}.srow:disabled .chev{visibility:hidden}
@@ -196,10 +196,10 @@ const base=h=>{try{return decodeURIComponent(String(h).split('/').pop())}catch(e
 /* ===== 데이터: 기존 JSON 3개를 그대로 읽는다(새 원장 없음) ===== */
 const TOPICS=[['all','전체'],['friendship','친구와 용기'],['habit','생활습관'],['feelings','마음과 감정'],['science','과학 탐험']];
 const SERIES=[
- {key:'myth',name:'그리스 신화',file:'classical-mythology/episodes.json',art:'assets/podcast/podcast-myth.png',label:'아이용(9분+)',credit:'원작: National Geographic Kids 팟캐스트 《Greeking Out》을 아이용으로 다시 쓴 각색본이에요.'},
- {key:'folktales-1',name:'세계 옛이야기 1',file:'world-folktales/episodes.json',art:'assets/podcast/podcast-folktales.png',label:'아이용',credit:'세계 여러 나라에서 전해 내려온 옛이야기를 아이용으로 다시 쓴 각색본이에요.'},
- {key:'folktales-2',name:'세계 옛이야기 2',file:'world-folktales/episodes.json',art:'assets/podcast/podcast-folktales.png',label:'아이용',credit:'세계 여러 나라에서 전해 내려온 옛이야기를 아이용으로 다시 쓴 각색본이에요.'},
- {key:'science',name:'호기심 탐험대',file:'curious-explorer/episodes.json',art:'assets/podcast/podcast-science.svg',label:'아이용',credit:'아이의 궁금증을 세 진행자가 함께 풀어보는 과학 이야기예요.'}];
+ {key:'myth',name:'그리스 신화',file:'classical-mythology/episodes.json',art:'assets/podcast/album-myth.png',label:'아이용(9분+)',credit:'원작: National Geographic Kids 팟캐스트 《Greeking Out》을 아이용으로 다시 쓴 각색본이에요.'},
+ {key:'folktales-1',name:'세계 옛이야기 1',file:'world-folktales/episodes.json',art:'assets/podcast/album-folktales-1.png',label:'아이용',credit:'세계 여러 나라에서 전해 내려온 옛이야기를 아이용으로 다시 쓴 각색본이에요.'},
+ {key:'folktales-2',name:'세계 옛이야기 2',file:'world-folktales/episodes.json',art:'assets/podcast/album-folktales-2.png',label:'아이용',credit:'세계 여러 나라에서 전해 내려온 옛이야기를 아이용으로 다시 쓴 각색본이에요.'},
+ {key:'science',name:'호기심 탐험대',file:'curious-explorer/episodes.json',art:'assets/podcast/album-science.png',label:'아이용',credit:'아이의 궁금증을 세 진행자가 함께 풀어보는 과학 이야기예요.'}];
 const SER=Object.fromEntries(SERIES.map(s=>[s.key,s]));
 // series 필드가 없던 기존 공개 1~15화만 옛이야기 1로 본다. 새 회차는 series를 적어야 보인다.
 const LEGACY_FT1=new Set(['wf-catching-fire','wf-blowing-hot-and-cold','wf-little-cu','wf-written-in-the-stars','wf-round-mossy-stone','wf-rice-cakes-oni','wf-nine-sticks','wf-magic-cloth','wf-very-busy-fairies','wf-mountain-spring','wf-unselfish-shellfish','wf-the-drum','wf-porcupines-plan','wf-cup-of-poi','wf-bright-yellow-hat']);
