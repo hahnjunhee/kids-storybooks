@@ -43,7 +43,7 @@ tools/narration/
 - 옛날옛날 이야기(우리나라 옛이야기) 새 회차: `korean-folktales/episodes.json`에 항목 추가 → `korean-folktales/audio/<slug>.opus`, `korean-folktales/scripts/<slug>.md` 추가. id는 `kf-` 접두어. 제작·검토 원본은 `hahnjunhee/my-claude`의 `podcasts/korean-folktales/`이며, 권리가 정리되고(저작권이 끝난 기준 판본, 또는 출처 표기를 붙인 한국민족문화대백과사전 공공누리 제1유형 본문) 공개 승인을 받은 회차만 넣는다. 백과사전을 쓴 회차는 `notes`와 대본 끝에 `출처: 「항목명」, ⓒ한국민족문화대백과사전`을 적는다. 권리 `미확인` 회차(현재 5화 삼년고개)는 넣지 않는다. 앨범 그림 `assets/podcast/album-korean-folktales.png`는 2026-12-23 임시 그림이다.
 - 형식이 틀린 행(음원·대본 경로가 해당 폴더 밖, 중복 id, 길이 없음)은 목록에 나오지 않는다. 공개 승인 전 회차를 JSON에 넣지 않는다.
 - 음성은 Opus 32kbps(사용자 제작·등록), 파일당 25MB 미만. 마스터는 저장소에 넣지 않는다.
-- 공개 범위: 아이용 각색본의 음성·대본만. 원문 번역은 넣지 않는다. 잠금화면 대표 그림은 직접 만든 `assets/podcast/podcast-*.png`만 쓴다.
+- 공개 범위: 아이용 각색본의 음성·대본만. 원문 번역은 넣지 않는다. 잠금화면 대표 그림은 저장소에 공개한 직접 제작 앨범 그림(`assets/podcast/album-*.png`)과 공개 회차 커버만 쓴다.
 - 대본 머리말에 아이의 나이·생년월을 쓰지 않는다("만 4~5세용"처럼 범위로 쓴다). 대본의 TTS 표시(`<short pause>`, `<laugh>`, `<sigh>`)는 화면에서만 숨기거나 바꿔 보여 주며 원본 대본은 그대로 둔다.
 - 진도·설정은 이 기기의 브라우저에만 저장된다. 기존 키(`gk-pos-*`, `gk-done-*`, `gk-ver-*`, `last`, `nar-rate`, 세션의 `library-v32`)는 그대로 쓰고, 새 키는 `ksb-` 접두어(`ksb-last-ep`, `ksb-cont`, `ksb-timer`, `ksb-session`, `ksb-read:<책 파일명>`, `ksb-audio-owner`)를 쓴다.
 - 배포 후 공개 URL에서 네 탭 이동·음성 재생·대본 표시까지 확인한다. 확인하지 못하면 미검증으로 보고한다.
