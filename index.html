@@ -269,6 +269,7 @@ function setTab(t,opts){
  if(!opts.keepHash)history.replaceState(null,'',hashFor());
  if(!opts.keepScroll)scrollTo(0,0);
  if(tab==='find'&&opts.focus)$('#sq').focus();
+ if(tab==='home')renderHome(); // 같은 페이지에서 듣고 읽은 기록을 홈 탭에 바로 반영
  save();
 }
 
@@ -397,7 +398,17 @@ function claimAudio(){try{chan&&chan.postMessage({tab:TAB_ID,t:Date.now()})}catc
 function savePos(){const e=PL.ep;if(e&&PL.ready&&au.dataset.id===e.id&&!au.ended)ls.set(posKey(e),String(Math.floor(au.currentTime||0)))}
 function saveSession(){if(PL.ep&&(!$('#gkMini').hidden||!$('#gkBack').hidden))ss.set('ksb-session',JSON.stringify({id:PL.ep.id}));else ss.del('ksb-session')}
 function curTime(){return PL.ready?au.currentTime||0:PL.pend}
-function playNow(){PL.intent=Date.now();const p=au.play();if(p&&p.catch)p.catch(err=>{if(err&&err.name==='AbortError')return;toast('재생하지 못했어요. 다시 눌러 주세요.');ui()})}
+function playNow(){
+ PL.intent=Date.now();const e=PL.ep;
+ if(e&&au.error&&au.dataset.id===e.id){ // 음원을 불러오지 못했던 회차: 저장 위치부터 다시 불러와 재생(재시도)
+  const pos=Number(ls.get(posKey(e)))||0,sid=PL.sid;
+  const start=()=>{PL.intent=Date.now();const p=au.play();if(p&&p.catch)p.catch(err=>{if(err&&err.name==='AbortError')return;toast(au.error?'음성을 불러오지 못했어요. 다시 눌러 주세요.':'재생하지 못했어요. 다시 눌러 주세요.');ui()})};
+  PL.ready=false;au.src=e.audio+(e.v?'?v='+e.v:'');au.load();
+  au.addEventListener('loadedmetadata',()=>{if(sid!==PL.sid)return;const d=au.duration||e.dur;if(pos>0&&pos<d-5)au.currentTime=pos;PL.pend=pos;PL.ready=true;start();ui()},{once:true});
+  ui();return;
+ }
+ const p=au.play();if(p&&p.catch)p.catch(err=>{if(err&&err.name==='AbortError')return;toast(au.error?'음성을 불러오지 못했어요. 다시 눌러 주세요.':'재생하지 못했어요. 다시 눌러 주세요.');ui()})
+}
 function selectEp(e,play,manual){
  if(!e)return;
  const same=PL.ep&&PL.ep.id===e.id&&au.getAttribute('src');
@@ -469,7 +480,7 @@ function timerUI(){
  const b=$('#gkTmBtn'),l=$('#gkTmLbl');
  if(!T.active){l.textContent='타이머';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','취침 타이머 켜기(20분)');return}
  b.setAttribute('aria-pressed','true');
- if(T.expired){const left=PL.ep&&PL.ready&&au.duration?au.duration-au.currentTime:null;l.textContent='이번 편 끝까지'+(left!=null?` ${fmt(left)}`:'');b.setAttribute('aria-label','취침 타이머 만료: 이번 이야기가 끝나면 멈춰요. 눌러서 바꾸거나 끄기')}
+ if(T.expired){const left=PL.ep&&PL.ready&&au.duration?au.duration-au.currentTime:null;l.textContent='00:00 · 이번 편 끝까지'+(left!=null?` ${fmt(left)}`:'');b.setAttribute('aria-label','취침 타이머 만료: 이번 이야기가 끝나면 멈춰요. 눌러서 바꾸거나 끄기')}
  else{const s=Math.ceil(Math.max(0,remaining())/1000);l.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');b.setAttribute('aria-label',`취침 타이머 ${Math.floor(s/60)}분 ${s%60}초 남음. 눌러서 시간 바꾸기 또는 끄기`)}
 }
 function openTimerPop(open){
