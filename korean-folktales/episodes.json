@@ -62,5 +62,21 @@
    "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
   ],
   "v": 1
+ },
+ {
+  "id": "kf-three-year-hill",
+  "num": "5화",
+  "title": "삼년고개",
+  "desc": "무서운 고개 이야기를 숫자 놀이로 뒤집은 아이 이야기 (우리나라 옛이야기)",
+  "emoji": "⛰️",
+  "dur": 425,
+  "audio": "korean-folktales/audio/three-year-hill.opus",
+  "script": "korean-folktales/scripts/three-year-hill.md",
+  "notes": [
+   "우리나라에서 전해 내려온 옛이야기를 아이용으로 다시 쓴 각색본이에요.",
+   "1946년·1953년 옛 국어 교과서에 실린 이야기를 바탕으로 새로 썼어요.",
+   "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+  ],
+  "v": 1
  }
 ]
