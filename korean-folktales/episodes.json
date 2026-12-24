@@ -14,5 +14,53 @@
    "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
   ],
   "v": 1
+ },
+ {
+  "id": "kf-seolmundae-halmang",
+  "num": "2화",
+  "title": "설문대할망 — 제주에 산을 빚은 거인 할머니",
+  "desc": "치마로 흙을 날라 제주에 산을 빚은 거인 할머니 이야기 (우리나라 옛이야기)",
+  "emoji": "🌋",
+  "dur": 427,
+  "audio": "korean-folktales/audio/seolmundae-halmang.opus",
+  "script": "korean-folktales/scripts/seolmundae-halmang.md",
+  "notes": [
+   "우리나라에서 전해 내려온 옛이야기를 아이용으로 다시 쓴 각색본이에요.",
+   "출처: 「설문대할망 설화」, ⓒ한국민족문화대백과사전",
+   "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "kf-farting-daughter-in-law",
+  "num": "3화",
+  "title": "방귀쟁이 며느리",
+  "desc": "아주 큰 방귀로 높은 가지의 배를 떨어뜨린 새댁 이야기 (우리나라 옛이야기)",
+  "emoji": "🍐",
+  "dur": 453,
+  "audio": "korean-folktales/audio/farting-daughter-in-law.opus",
+  "script": "korean-folktales/scripts/farting-daughter-in-law.md",
+  "notes": [
+   "우리나라에서 전해 내려온 옛이야기를 아이용으로 다시 쓴 각색본이에요.",
+   "출처: 「방귀쟁이 며느리 설화」, ⓒ한국민족문화대백과사전",
+   "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "kf-red-bean-porridge-grandma",
+  "num": "4화",
+  "title": "팥죽 할머니와 호랑이",
+  "desc": "팥죽을 나눠 먹은 여덟 친구가 할머니를 지켜 주는 이야기 (우리나라 옛이야기)",
+  "emoji": "🥣",
+  "dur": 535,
+  "audio": "korean-folktales/audio/red-bean-porridge-grandma.opus",
+  "script": "korean-folktales/scripts/red-bean-porridge-grandma.md",
+  "notes": [
+   "우리나라에서 전해 내려온 옛이야기를 아이용으로 다시 쓴 각색본이에요.",
+   "출처: 「팥죽할머니와 호랑이 설화」, ⓒ한국민족문화대백과사전",
+   "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+  ],
+  "v": 1
  }
 ]
