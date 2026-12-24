@@ -39,7 +39,7 @@ GitHub Pages 기반 공개 정적 그림책 도서관입니다. 모바일에서 
 - 회차별 표지는 `world-folktales/covers/`의 세로형 WebP이다. 작은 국기 배지는 해당 이야기가 전해진 것으로 소개된 나라·지역의 현재 지리적 표시이며, 민담의 단일 기원이나 소유권을 뜻하지 않는다. 복수 전승권은 각각의 깃발, 특정 국가를 정하기 어려운 문화권은 지구본으로 표시했다. 깃발 이미지: [Flagpedia / Flagcdn](https://flagpedia.net/download/api).
 
 ## 옛날옛날 이야기 (듣기 탭 우리나라 옛이야기)
-우리나라 옛이야기를 아이용으로 다시 쓴 각색본이다. 기준 판본은 저작권이 끝난 옛 판본만 쓴다.
+우리나라 옛이야기를 아이용으로 다시 쓴 각색본이다. 바탕 자료는 저작권이 끝난 옛 판본(1화) 또는 한국민족문화대백과사전 본문(공공누리 제1유형, 2~4화)이며, 백과사전을 쓴 회차는 `notes`와 대본 끝에 `출처: 「항목명」, ⓒ한국민족문화대백과사전`을 적는다.
 - 목록: `korean-folktales/episodes.json` · 음성: `korean-folktales/audio/<slug>.opus` · 대본: `korean-folktales/scripts/<slug>.md`
 - 제작·검토 원본은 `hahnjunhee/my-claude`의 `podcasts/korean-folktales/`에 있다. 앨범 그림은 임시 그림이며, 회차 표지는 아직 없다(이모지로 표시).
 
