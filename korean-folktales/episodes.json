@@ -126,5 +126,21 @@
    "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
   ],
   "v": 1
+ },
+ {
+  "id": "kf-price-of-smell",
+  "num": "9화",
+  "title": "냄새 맡은 값",
+  "desc": "생선구이 냄새만 맡았는데 계산서를 받은 아저씨 이야기 (우리나라에도 비슷하게 전해지는 옛이야기)",
+  "emoji": "🐟",
+  "dur": 413,
+  "audio": "korean-folktales/audio/price-of-smell.opus",
+  "script": "korean-folktales/scripts/price-of-smell.md",
+  "notes": [
+   "우리나라에도 비슷하게 전해지는 이야기예요.",
+   "1887년 영어 책 『Japanese Fairy World』에 실린 일본 이야기를 바탕으로, 배경을 우리나라 장터로 바꿔 새로 썼어요.",
+   "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+  ],
+  "v": 1
  }
 ]
