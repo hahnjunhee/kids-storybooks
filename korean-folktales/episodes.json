@@ -78,5 +78,53 @@
    "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
   ],
   "v": 1
+ },
+ {
+  "id": "kf-goblin-club",
+  "num": "6화",
+  "title": "도깨비 방망이",
+  "desc": "딱! 소리 하나에 도깨비들이 우르르 달아난 이야기 (우리나라 옛이야기)",
+  "emoji": "🌰",
+  "dur": 488,
+  "audio": "korean-folktales/audio/goblin-club.opus",
+  "script": "korean-folktales/scripts/goblin-club.md",
+  "notes": [
+   "우리나라에서 전해 내려온 옛이야기를 아이용으로 다시 쓴 각색본이에요.",
+   "1926년 옛 동화집에 실린 이야기를 바탕으로 새로 썼어요.",
+   "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "kf-rabbit-liver",
+  "num": "7화",
+  "title": "토끼의 간",
+  "desc": "거북 등을 타고 바다로 나간 토끼 이야기 (우리나라 옛이야기)",
+  "emoji": "🐰",
+  "dur": 512,
+  "audio": "korean-folktales/audio/rabbit-liver.opus",
+  "script": "korean-folktales/scripts/rabbit-liver.md",
+  "notes": [
+   "우리나라에서 전해 내려온 옛이야기를 아이용으로 다시 쓴 각색본이에요.",
+   "고려 시대 역사책 『삼국사기』에 실린 이야기를 바탕으로 새로 썼어요.",
+   "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "kf-dog-cat-marble",
+  "num": "8화",
+  "title": "개와 고양이와 구슬",
+  "desc": "사라진 구슬을 찾아 나선 개와 고양이 이야기 (우리나라 옛이야기)",
+  "emoji": "🔮",
+  "dur": 638,
+  "audio": "korean-folktales/audio/dog-cat-marble.opus",
+  "script": "korean-folktales/scripts/dog-cat-marble.md",
+  "notes": [
+   "우리나라에서 전해 내려온 옛이야기를 아이용으로 다시 쓴 각색본이에요.",
+   "1889년에 나온 옛이야기 책 『Korean Tales』에 실린 이야기를 바탕으로 새로 썼어요.",
+   "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+  ],
+  "v": 1
  }
 ]
