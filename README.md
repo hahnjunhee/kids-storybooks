@@ -41,7 +41,7 @@ GitHub Pages 기반 공개 정적 그림책 도서관입니다. 모바일에서 
 ## 옛날옛날 이야기 (듣기 탭 우리나라 옛이야기)
 우리나라 옛이야기를 아이용으로 다시 쓴 각색본이다. 바탕 자료는 저작권이 끝난 옛 판본(1화·5~9화) 또는 한국민족문화대백과사전 본문(공공누리 제1유형, 2~4화)이며, 9화는 일본 이야기를 실은 1887년 영어 책을 바탕으로 배경을 우리나라 장터로 바꾼 각색이다. 백과사전을 쓴 회차는 `notes`와 대본 끝에 `출처: 「항목명」, ⓒ한국민족문화대백과사전`을 적는다.
 - 목록: `korean-folktales/episodes.json` · 음성: `korean-folktales/audio/<slug>.opus` · 대본: `korean-folktales/scripts/<slug>.md`
-- 제작·검토 원본은 `hahnjunhee/my-claude`의 `podcasts/korean-folktales/`에 있다. 앨범 그림은 임시 그림이다. 회차 표지는 `korean-folktales/covers/<slug>.webp`(864×1152)이며 1·2화만 있고, 나머지 회차는 이모지로 표시한다.
+- 제작·검토 원본은 `hahnjunhee/my-claude`의 `podcasts/korean-folktales/`에 있다. 앨범 그림은 임시 그림이다. 회차 표지는 `korean-folktales/covers/<slug>.webp`(864×1152)이며 1~3화만 있고, 나머지 회차는 이모지로 표시한다.
 
 ## GitHub Pages
 `main` 브랜치 루트에서 공개합니다. 커밋 완료와 실제 공개 URL 작동 여부는 구분하여 확인합니다.
