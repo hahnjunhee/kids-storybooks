@@ -224,7 +224,7 @@ function ingest(file,data){
   else{key=e.series!=null?e.series:(LEGACY_FT1.has(e.id)?'folktales-1':null);if(key!=='folktales-1'&&key!=='folktales-2')key=null;const n=/(\d+)\s*화/.exec(e.num||'');order=n?+n[1]:1e6+j}
   if(!key){console.warn('목록에서 뺀 행(시리즈 확인 불가)',e.id);return}
   if(e.v&&ls.get('gk-ver-'+e.id)!==String(e.v)){ls.del(posKey(e));ls.del(doneKey(e));ls.set('gk-ver-'+e.id,String(e.v))}
-  const cover=okStr(e.cover,/^[\w\/.-]+\.(webp|png|jpe?g)$/)&&e.cover.startsWith(dir)?e.cover:null;
+  const cover=okStr(e.cover,/^[\w\/.-]+\.(webp|png|jpe?g)$/)&&(e.cover.startsWith(dir)||(dir==='starlight-stories/'&&/^assets\/starlight-stories\/[\w-]+\.webp$/.test(e.cover)))?e.cover:null;
   const coverVersion=Number.isInteger(e.coverVersion)&&e.coverVersion>0?e.coverVersion:null;
   const ep=Object.assign({},e,{series:key,order,j,notes:Array.isArray(e.notes)?e.notes:[],num:String(e.num||''),emoji:String(e.emoji||'🎧'),cover,coverVersion});
   P.byId.set(ep.id,ep);out.push(ep);
