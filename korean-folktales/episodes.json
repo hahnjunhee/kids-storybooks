@@ -59,6 +59,8 @@
   "title": "팥죽 할머니와 호랑이",
   "desc": "팥죽을 나눠 먹은 여덟 친구가 할머니를 지켜 주는 이야기 (우리나라 옛이야기)",
   "emoji": "🥣",
+  "cover": "korean-folktales/covers/red-bean-porridge-grandma.webp",
+  "coverVersion": 1,
   "dur": 535,
   "audio": "korean-folktales/audio/red-bean-porridge-grandma.opus",
   "script": "korean-folktales/scripts/red-bean-porridge-grandma.md",
