@@ -68,5 +68,77 @@
       "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
     ],
     "v": 2
+  },
+  {
+    "id": "st-cancer-leo",
+    "num": "5화",
+    "title": "작은 게와 커다란 사자 — 사자자리",
+    "desc": "목소리 큰 사자와 용감한 작은 게가 함께 돌다리를 놓는 이야기 (봄 별자리)",
+    "emoji": "🦁",
+    "cover": "assets/starlight-stories/leo.webp",
+    "coverVersion": 1,
+    "dur": 521,
+    "audio": "starlight-stories/audio/cancer-leo.opus",
+    "script": "starlight-stories/scripts/cancer-leo.md",
+    "notes": [
+      "옛 그리스의 헤라클레스와 사자, 게 이야기를 바탕으로 새로 썼어요.",
+      "사자와 게가 함께 돌다리를 만드는 장면은 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1
+  },
+  {
+    "id": "st-big-dipper",
+    "num": "6화",
+    "title": "하늘을 돌고 도는 큰곰 — 큰곰자리",
+    "desc": "곰이 된 엄마와 아들이 별 인사로 서로를 알아보는 이야기 (봄 별자리)",
+    "emoji": "🐻",
+    "cover": "assets/starlight-stories/big-dipper.webp",
+    "coverVersion": 1,
+    "dur": 528,
+    "audio": "starlight-stories/audio/big-dipper.opus",
+    "script": "starlight-stories/scripts/big-dipper.md",
+    "notes": [
+      "옛 그리스의 칼리스토와 아르카스 이야기를 바탕으로 새로 썼어요.",
+      "할아버지와 별 세기 놀이, 꼬리가 길어지는 장면은 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1
+  },
+  {
+    "id": "st-virgo-libra",
+    "num": "7화",
+    "title": "곡식을 든 소녀와 저울 — 처녀자리",
+    "desc": "밀 이삭과 저울을 든 소녀에게 나누는 마음을 배우는 이야기 (봄 별자리)",
+    "emoji": "🌾",
+    "cover": "assets/starlight-stories/libra.webp",
+    "coverVersion": 1,
+    "dur": 524,
+    "audio": "starlight-stories/audio/virgo-libra.opus",
+    "script": "starlight-stories/scripts/virgo-libra.md",
+    "notes": [
+      "옛 그리스의 아스트라이아 이야기를 바탕으로 새로 썼어요.",
+      "테오와 멜리아가 곡식을 나누는 이야기는 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1
+  },
+  {
+    "id": "st-scorpius-ophiuchus",
+    "num": "8화",
+    "title": "전갈과 뱀을 안은 치료자 — 전갈자리",
+    "desc": "꼬마별을 돕고 싶은 전갈이 기다리는 법을 배우는 이야기 (여름 별자리)",
+    "emoji": "🦂",
+    "cover": "assets/starlight-stories/scorpius.webp",
+    "coverVersion": 1,
+    "dur": 521,
+    "audio": "starlight-stories/audio/scorpius-ophiuchus.opus",
+    "script": "starlight-stories/scripts/scorpius-ophiuchus.md",
+    "notes": [
+      "옛 그리스의 전갈과 아스클레피오스 이야기를 바탕으로 새로 썼어요.",
+      "전갈과 꼬마별, 선생님의 세 가지 약속은 새로 지은 이야기예요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1
   }
 ]
