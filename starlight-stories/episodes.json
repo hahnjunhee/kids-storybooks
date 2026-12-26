@@ -57,6 +57,8 @@
     "title": "서로 빛을 나눈 쌍둥이 — 쌍둥이자리",
     "desc": "폭풍 속에서 친구들을 돕고 함께 별이 된 두 형제 이야기 (겨울 별자리)",
     "emoji": "👬",
+    "cover": "assets/starlight-stories/gemini.webp",
+    "coverVersion": 1,
     "dur": 578,
     "audio": "starlight-stories/audio/gemini.opus",
     "script": "starlight-stories/scripts/gemini.md",
