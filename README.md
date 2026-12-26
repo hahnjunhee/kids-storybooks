@@ -43,6 +43,11 @@ GitHub Pages 기반 공개 정적 그림책 도서관입니다. 모바일에서 
 - 목록: `korean-folktales/episodes.json` · 음성: `korean-folktales/audio/<slug>.opus` · 대본: `korean-folktales/scripts/<slug>.md`
 - 제작·검토 원본은 `hahnjunhee/my-claude`의 `podcasts/korean-folktales/`에 있다. 앨범 그림은 임시 그림이다. 회차 표지는 `korean-folktales/covers/<slug>.webp`(864×1152)이며 1~4화만 있고, 나머지 회차는 이모지로 표시한다.
 
+## 별빛 이야기 (듣기 탭 별자리 이야기)
+별자리에 얽힌 옛이야기를 아이용으로 새로 쓰고 밤하늘 관측 이야기를 더한 시리즈다. 현재 1~4화(오리온·황소·큰개·쌍둥이자리)를 공개한다.
+- 목록: `starlight-stories/episodes.json` · 음성: `starlight-stories/audio/<slug>.opus` · 대본: `starlight-stories/scripts/<slug>.md`
+- 제작·검토 원본은 `hahnjunhee/my-claude`의 `podcasts/starlight-stories/`에 있다. 회차 표지는 아직 없어 이모지로 보인다.
+
 ## GitHub Pages
 `main` 브랜치 루트에서 공개합니다. 커밋 완료와 실제 공개 URL 작동 여부는 구분하여 확인합니다.
 

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "st-orion",
+    "num": "1화",
+    "title": "세 별을 단 사냥꾼 — 오리온",
+    "desc": "길 잃은 꼬마별을 함께 찾는 오리온과 전갈 이야기 (겨울 별자리)",
+    "emoji": "🏹",
+    "dur": 621,
+    "audio": "starlight-stories/audio/orion.opus",
+    "script": "starlight-stories/scripts/orion.md",
+    "notes": [
+      "옛 그리스의 오리온과 전갈 별자리 이야기를 바탕으로 새로 썼어요.",
+      "꼬마별을 돕고 차례를 약속하는 장면은 새로 지은 이야기예요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1
+  },
+  {
+    "id": "st-taurus",
+    "num": "2화",
+    "title": "붉은 눈의 황소와 일곱 자매 — 황소자리",
+    "desc": "하얀 황소를 타고 바다를 건너 가족을 만나는 유로파 이야기 (겨울 별자리)",
+    "emoji": "🐂",
+    "dur": 615,
+    "audio": "starlight-stories/audio/taurus.opus",
+    "script": "starlight-stories/scripts/taurus.md",
+    "notes": [
+      "옛 그리스의 바다를 건너는 황소 이야기를 바탕으로 새로 썼어요.",
+      "할머니와 함께 바다를 건너 가족을 만나는 이야기는 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1
+  },
+  {
+    "id": "st-sirius",
+    "num": "3화",
+    "title": "사냥꾼 곁의 충직한 개 — 큰개자리",
+    "desc": "안개 속에서 서로를 찾아가는 오리온과 개 라일 이야기 (겨울 별자리)",
+    "emoji": "🐕",
+    "dur": 592,
+    "audio": "starlight-stories/audio/sirius.opus",
+    "script": "starlight-stories/scripts/sirius.md",
+    "notes": [
+      "옛 그리스의 오리온과 개 별자리 이야기를 바탕으로 새로 썼어요.",
+      "안개 속에서 다시 만나는 모험은 새로 지은 이야기예요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1
+  },
+  {
+    "id": "st-gemini",
+    "num": "4화",
+    "title": "서로 빛을 나눈 쌍둥이 — 쌍둥이자리",
+    "desc": "폭풍 속에서 친구들을 돕고 함께 별이 된 두 형제 이야기 (겨울 별자리)",
+    "emoji": "👬",
+    "dur": 578,
+    "audio": "starlight-stories/audio/gemini.opus",
+    "script": "starlight-stories/scripts/gemini.md",
+    "notes": [
+      "옛 그리스의 카스토르와 폴룩스 이야기를 바탕으로 새로 썼어요.",
+      "배 위에서 친구를 돕는 자세한 장면은 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1
+  }
+]
