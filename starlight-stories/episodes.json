@@ -140,5 +140,69 @@
       "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
     ],
     "v": 1
+  },
+  {
+    "id": "st-sagittarius",
+    "num": "9화",
+    "title": "하늘을 올려다본 탐험가 — 궁수자리",
+    "desc": "손뼉으로 뮤즈 누나들의 노래를 도운 크로토스 이야기 (여름 별자리)",
+    "emoji": "🏹",
+    "dur": 545,
+    "audio": "starlight-stories/audio/sagittarius.opus",
+    "script": "starlight-stories/scripts/sagittarius.md",
+    "notes": [
+      "옛 그리스의 크로토스와 뮤즈 이야기를 바탕으로 새로 썼어요.",
+      "잔치에서 함께 연습하는 장면은 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1
+  },
+  {
+    "id": "st-cygnus",
+    "num": "10화",
+    "title": "친구를 찾아 은하수를 나는 백조 — 백조자리",
+    "desc": "멀리 떠난 친구에게 매일 노래로 인사하는 퀴크노스 이야기 (여름 별자리)",
+    "emoji": "🦢",
+    "dur": 599,
+    "audio": "starlight-stories/audio/cygnus.opus",
+    "script": "starlight-stories/scripts/cygnus.md",
+    "notes": [
+      "옛 그리스의 퀴크노스와 파에톤 이야기를 바탕으로 새로 썼어요.",
+      "두 친구의 약속과 인사, 흰 백조의 안내는 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1
+  },
+  {
+    "id": "st-capricorn-aquarius",
+    "num": "11화",
+    "title": "물동이와 물고기 꼬리 염소 — 물병자리",
+    "desc": "목마른 사람들과 물을 나누는 가니메데와 피리 부는 판 이야기 (가을 별자리)",
+    "emoji": "🏺",
+    "dur": 547,
+    "audio": "starlight-stories/audio/capricorn-aquarius.opus",
+    "script": "starlight-stories/scripts/capricorn-aquarius.md",
+    "notes": [
+      "옛 그리스의 가니메데와 판 이야기를 바탕으로 새로 썼어요.",
+      "물을 나누고 샘에 다녀오는 이야기와 판이 물보라를 맞는 장면은 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1
+  },
+  {
+    "id": "st-pisces",
+    "num": "12화",
+    "title": "손을 놓지 않는 두 물고기 — 물고기자리",
+    "desc": "바람 부는 강가에서 엄마와 아들을 도운 두 물고기 이야기 (가을 별자리)",
+    "emoji": "🐟",
+    "dur": 541,
+    "audio": "starlight-stories/audio/pisces.opus",
+    "script": "starlight-stories/scripts/pisces.md",
+    "notes": [
+      "옛 그리스의 아프로디테와 에로스, 두 물고기 이야기를 바탕으로 새로 썼어요.",
+      "마법 리본의 별빛과 서로 기다려 주는 장면은 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1
   }
 ]
