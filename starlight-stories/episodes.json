@@ -111,8 +111,8 @@
     "title": "곡식을 든 소녀와 저울 — 처녀자리",
     "desc": "밀 이삭과 저울을 든 소녀에게 나누는 마음을 배우는 이야기 (봄 별자리)",
     "emoji": "🌾",
-    "cover": "assets/starlight-stories/libra.webp",
-    "coverVersion": 1,
+    "cover": "assets/starlight-stories/virgo.webp",
+    "coverVersion": 2,
     "dur": 524,
     "audio": "starlight-stories/audio/virgo-libra.opus",
     "script": "starlight-stories/scripts/virgo-libra.md",
@@ -155,7 +155,9 @@
       "잔치에서 함께 연습하는 장면은 새로 지었어요.",
       "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
     ],
-    "v": 1
+    "v": 1,
+    "cover": "assets/starlight-stories/sagittarius.webp",
+    "coverVersion": 1
   },
   {
     "id": "st-cygnus",
@@ -187,7 +189,9 @@
       "물을 나누고 샘에 다녀오는 이야기와 판이 물보라를 맞는 장면은 새로 지었어요.",
       "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
     ],
-    "v": 1
+    "v": 1,
+    "cover": "assets/starlight-stories/aquarius.webp",
+    "coverVersion": 1
   },
   {
     "id": "st-pisces",
