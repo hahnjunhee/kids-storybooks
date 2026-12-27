@@ -31,7 +31,9 @@
       "할머니와 함께 바다를 건너 가족을 만나는 이야기는 새로 지었어요.",
       "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
     ],
-    "v": 1
+    "v": 1,
+    "cover": "assets/starlight-stories/taurus.webp",
+    "coverVersion": 1
   },
   {
     "id": "st-sirius",
@@ -207,6 +209,8 @@
       "마법 리본의 별빛과 서로 기다려 주는 장면은 새로 지었어요.",
       "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
     ],
-    "v": 1
+    "v": 1,
+    "cover": "assets/starlight-stories/pisces.webp",
+    "coverVersion": 1
   }
 ]
