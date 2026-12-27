@@ -212,5 +212,59 @@
     "v": 1,
     "cover": "assets/starlight-stories/pisces.webp",
     "coverVersion": 1
+  },
+  {
+    "id": "st-aries",
+    "num": "13화",
+    "title": "하늘로 간 황금빛 양 — 양자리",
+    "desc": "구름 위로 남매를 태워 간 황금빛 양 이야기 (가을 별자리)",
+    "emoji": "🐏",
+    "dur": 549,
+    "audio": "starlight-stories/audio/aries.opus",
+    "script": "starlight-stories/scripts/aries.md",
+    "notes": [
+      "옛 그리스의 프릭소스와 헬레, 황금빛 양 이야기를 바탕으로 새로 썼어요.",
+      "들판의 구름 놀이와 안개 속에서 엄마를 기다린 일은 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1,
+    "cover": "assets/starlight-stories/aries.webp",
+    "coverVersion": 1
+  },
+  {
+    "id": "st-cassiopeia",
+    "num": "14화",
+    "title": "별빛 의자에 앉은 여왕 — 카시오페이아자리",
+    "desc": "별빛 의자에 앉은 여왕이 요정들에게 사과하고 화해하는 이야기 (가을 별자리)",
+    "emoji": "👑",
+    "dur": 573,
+    "audio": "starlight-stories/audio/cassiopeia.opus",
+    "script": "starlight-stories/scripts/cassiopeia.md",
+    "notes": [
+      "옛 그리스의 카시오페이아 여왕 이야기를 바탕으로 새로 썼어요.",
+      "별빛 의자와 바다 요정과의 화해, 하늘 의자 약속은 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1,
+    "cover": "assets/starlight-stories/cassiopeia.webp",
+    "coverVersion": 1
+  },
+  {
+    "id": "st-pegasus",
+    "num": "15화",
+    "title": "샘물을 찾은 날개 달린 말 — 페가수스자리",
+    "desc": "메마른 산에 샘물을 찾아 준 날개 달린 말 이야기 (가을 별자리)",
+    "emoji": "🐎",
+    "dur": 553,
+    "audio": "starlight-stories/audio/pegasus.opus",
+    "script": "starlight-stories/scripts/pegasus.md",
+    "notes": [
+      "옛 그리스의 페가수스와 뮤즈 이야기를 바탕으로 새로 썼어요.",
+      "가뭄과 샘 찾기, 샘 이름 짓기와 감사 노래는 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1,
+    "cover": "assets/starlight-stories/pegasus.webp",
+    "coverVersion": 1
   }
 ]
