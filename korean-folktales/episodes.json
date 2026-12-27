@@ -93,6 +93,8 @@
   "title": "도깨비 방망이",
   "desc": "딱! 소리 하나에 도깨비들이 우르르 달아난 이야기 (우리나라 옛이야기)",
   "emoji": "🌰",
+  "cover": "korean-folktales/covers/goblin-club.webp",
+  "coverVersion": 1,
   "dur": 488,
   "audio": "korean-folktales/audio/goblin-club.opus",
   "script": "korean-folktales/scripts/goblin-club.md",
