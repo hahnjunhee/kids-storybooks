@@ -266,5 +266,55 @@
     "v": 1,
     "cover": "assets/starlight-stories/pegasus.webp",
     "coverVersion": 1
+  },
+  {
+    "id": "st-chilseong",
+    "num": "16화",
+    "title": "엄마를 위해 놓은 별빛 다리 — 북두칠성",
+    "desc": "일곱 아들이 어머니를 위해 돌다리를 놓는 이야기 (시즌 2 · 우리 하늘의 별자리)",
+    "emoji": "🥄",
+    "dur": 543,
+    "audio": "starlight-stories/audio/chilseong.opus",
+    "script": "starlight-stories/scripts/chilseong.md",
+    "notes": [
+      "경주에 전해 오는 다리 이야기를 조금 바꾸어 새로 썼어요.",
+      "할머니를 찾아가는 일과 어른들과 다리를 놓는 장면은 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1,
+    "cover": "assets/starlight-stories/big-dipper.webp",
+    "coverVersion": 1
+  },
+  {
+    "id": "st-samtae",
+    "num": "17화",
+    "title": "해를 지킨 세 쌍둥이 — 삼태성",
+    "desc": "저마다 다른 재주로 해를 되찾는 세 쌍둥이 이야기 (시즌 2 · 우리 하늘의 별자리)",
+    "emoji": "☀️",
+    "dur": 533,
+    "audio": "starlight-stories/audio/samtae.opus",
+    "script": "starlight-stories/scripts/samtae.md",
+    "notes": [
+      "중국 연변 조선족에게 전해 오는 삼태성 이야기를 조금 바꾸어 새로 썼어요.",
+      "간지럼으로 해를 되찾는 장면과 별 계단 결말은 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1
+  },
+  {
+    "id": "st-jomsaengi",
+    "num": "18화",
+    "title": "초엿새 달과 작은 별들의 약속 — 좀생이별",
+    "desc": "할머니와 초승달과 좀생이별을 살펴보는 보리 이야기 (시즌 2 · 우리 하늘의 별자리)",
+    "emoji": "🌙",
+    "dur": 538,
+    "audio": "starlight-stories/audio/jomsaengi.opus",
+    "script": "starlight-stories/scripts/jomsaengi.md",
+    "notes": [
+      "달과 좀생이별을 보던 옛 풍속을 바탕으로 새로 썼어요.",
+      "보리와 할머니가 별을 보는 이야기는 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1
   }
 ]
