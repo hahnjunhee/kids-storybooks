@@ -216,5 +216,38 @@
    "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
   ],
   "v": 1
+ },
+ {
+  "id": "kf-herder-and-weaver",
+  "num": "14화",
+  "title": "견우와 직녀",
+  "desc": "은하수 양쪽에 떨어진 두 사람을 위해 새들이 다리를 놓는 이야기 (우리나라 옛이야기)",
+  "emoji": "🌌",
+  "dur": 620,
+  "audio": "korean-folktales/audio/herder-and-weaver.opus",
+  "script": "korean-folktales/scripts/herder-and-weaver.md",
+  "notes": [
+   "우리나라에서 전해 내려온 옛이야기를 아이용으로 다시 쓴 각색본이에요.",
+   "1926년 옛 동화집에 실린 이야기와 한국민족문화대백과사전을 바탕으로 새로 썼어요.",
+   "출처: 「견우직녀 설화」, 「칠석」, ⓒ한국민족문화대백과사전",
+   "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+  ],
+  "v": 1
+ },
+ {
+  "id": "kf-story-pouch",
+  "num": "15화",
+  "title": "이야기 주머니",
+  "desc": "주머니에 갇힌 이야기들이 장난을 치는 이야기 (우리나라 옛이야기)",
+  "emoji": "👝",
+  "dur": 557,
+  "audio": "korean-folktales/audio/story-pouch.opus",
+  "script": "korean-folktales/scripts/story-pouch.md",
+  "notes": [
+   "우리나라에서 전해 내려온 옛이야기를 아이용으로 다시 쓴 각색본이에요.",
+   "출처: 「이야기 주머니 설화」, ⓒ한국민족문화대백과사전",
+   "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+  ],
+  "v": 1
  }
 ]
