@@ -114,6 +114,7 @@
   "title": "여전사 아탈란테",
   "desc": "숲에서 자란 빠른 여전사와 황금 사과 달리기 경주",
   "emoji": "🏹",
+  "cover": "classical-mythology/covers/s2e3.webp",
   "dur": 763,
   "audio": "classical-mythology/audio/s2e3.opus",
   "script": "classical-mythology/scripts/s2e3.md",
