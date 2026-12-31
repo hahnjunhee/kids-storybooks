@@ -99,6 +99,7 @@
   "title": "오르페우스와 에우리디케",
   "desc": "리라를 연주하는 음악가가 사랑하는 사람을 찾아 저승으로 가요",
   "emoji": "🎶",
+  "cover": "classical-mythology/covers/s2e2.webp",
   "dur": 760,
   "audio": "classical-mythology/audio/s2e2.opus",
   "script": "classical-mythology/scripts/s2e2.md",
