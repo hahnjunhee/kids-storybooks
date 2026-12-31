@@ -319,5 +319,209 @@
     ],
     "v": 1,
     "series": "starlight-2"
+  },
+  {
+    "id": "st-cheonrang",
+    "num": "4화",
+    "title": "하늘의 늑대와 별지기 — 천랑성",
+    "desc": "잃어버린 별 이름을 찾아가는 별지기 이야기 (우리 하늘의 별자리)",
+    "emoji": "🐺",
+    "dur": 529,
+    "audio": "starlight-stories/audio/cheonrang.opus",
+    "script": "starlight-stories/scripts/cheonrang.md",
+    "notes": [
+      "옛 기록과 옛 별지도에 남은 천랑성과 호시성 이름을 바탕으로 새로 썼어요.",
+      "별지도에서 닳은 이름을 옛 노래로 되찾는 아람이와 솔이의 이야기는 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1,
+    "series": "starlight-2"
+  },
+  {
+    "id": "st-namdu",
+    "num": "5화",
+    "title": "남쪽 국자와 바둑 두는 할아버지 — 남두육성",
+    "desc": "바둑 할아버지에게 건강을 비는 하온이 이야기 (우리 하늘의 별자리)",
+    "emoji": "♟️",
+    "dur": 539,
+    "audio": "starlight-stories/audio/namdu.opus",
+    "script": "starlight-stories/scripts/namdu.md",
+    "notes": [
+      "옛이야기 「북두칠성과 단명소년」을 바탕으로 새로 썼어요.",
+      "아빠와 산에 오르고 따뜻한 차와 밤을 나누는 장면은 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1,
+    "series": "starlight-2"
+  },
+  {
+    "id": "st-gyeonu-jiknyeo",
+    "num": "6화",
+    "title": "은하수 건너 온 편지 — 견우·직녀",
+    "desc": "까치 도리와 은하수 편지를 주고받는 이야기 (우리 하늘의 별자리)",
+    "emoji": "💌",
+    "dur": 541,
+    "audio": "starlight-stories/audio/gyeonu-jiknyeo.opus",
+    "script": "starlight-stories/scripts/gyeonu-jiknyeo.md",
+    "notes": [
+      "칠석에 견우와 직녀를 보던 옛 전승과 풍속을 바탕으로 새로 썼어요.",
+      "미리와 작은 까치 도리가 견우·직녀에게 편지를 보내는 이야기는 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1,
+    "series": "starlight-2"
+  },
+  {
+    "id": "st-simsu",
+    "num": "7화",
+    "title": "붉은 별에 찾아온 손님 — 심수·혜성가",
+    "desc": "혜성에 놀란 화랑들을 노래로 달래는 이야기 (우리 하늘의 별자리)",
+    "emoji": "☄️",
+    "dur": 542,
+    "audio": "starlight-stories/audio/simsu.opus",
+    "script": "starlight-stories/scripts/simsu.md",
+    "notes": [
+      "삼국유사에 남은 융천사의 혜성가 기록을 바탕으로 새로 썼어요.",
+      "달 아래에서 나눈 말과 융천사의 새 노래는 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1,
+    "series": "starlight-2"
+  },
+  {
+    "id": "st-noinseong",
+    "num": "8화",
+    "title": "남쪽 바다 끝의 할아버지 별 — 노인성",
+    "desc": "제주 바다에서 노인성을 기다리는 해솔이 이야기 (우리 하늘의 별자리)",
+    "emoji": "🌊",
+    "dur": 517,
+    "audio": "starlight-stories/audio/noinseong.opus",
+    "script": "starlight-stories/scripts/noinseong.md",
+    "notes": [
+      "제주에 남은 노인성 관측 기록을 바탕으로 새로 썼어요.",
+      "해솔이와 할아버지, 한양에서 온 별지기의 이야기는 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1,
+    "series": "starlight-2"
+  },
+  {
+    "id": "st-mungok",
+    "num": "9화",
+    "title": "별이 내려온 마을 — 문곡성·강감찬",
+    "desc": "별이 내려온 밤에 태어난 은천이의 이야기 (우리 하늘의 별자리)",
+    "emoji": "⭐",
+    "dur": 525,
+    "audio": "starlight-stories/audio/mungok.opus",
+    "script": "starlight-stories/scripts/mungok.md",
+    "notes": [
+      "고려사에 전하는 별이 내려온 밤 아기의 옛이야기를 바탕으로 새로 썼어요.",
+      "은천이가 이웃의 막힌 수레를 비켜 가게 해 주는 장면은 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1,
+    "series": "starlight-2"
+  },
+  {
+    "id": "st-kim-yusin",
+    "num": "10화",
+    "title": "하늘로 돌아간 별 — 김유신의 연",
+    "desc": "별똥별에 놀란 사람들의 마음을 달래는 이야기 (우리 하늘의 별자리)",
+    "emoji": "🪁",
+    "dur": 521,
+    "audio": "starlight-stories/audio/kim-yusin.opus",
+    "script": "starlight-stories/scripts/kim-yusin.md",
+    "notes": [
+      "삼국사기에 전해 오는 김유신과 큰 별 이야기를 바탕으로 새로 썼어요.",
+      "별을 세는 다온이가 본 것을 그림으로 보여 주는 이야기는 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1,
+    "series": "starlight-2"
+  },
+  {
+    "id": "st-sasindo",
+    "num": "11화",
+    "title": "하늘의 네 방향을 지키는 친구 — 사신·28수",
+    "desc": "네 방향 친구와 잃어버린 별지도를 찾는 이야기 (우리 하늘의 별자리)",
+    "emoji": "🐉",
+    "dur": 548,
+    "audio": "starlight-stories/audio/sasindo.opus",
+    "script": "starlight-stories/scripts/sasindo.md",
+    "notes": [
+      "고구려 무덤 벽화에 남은 사신과 스물여덟 수 그림을 바탕으로 새로 지었어요.",
+      "유나와 할아버지가 그림 속 여행으로 별지도를 완성하는 이야기는 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1,
+    "series": "starlight-2"
+  },
+  {
+    "id": "st-ogeoseong",
+    "num": "12화",
+    "title": "하늘의 다섯 수레 — 오거성",
+    "desc": "다섯 수레 별로 곡식을 기억하는 새봄이 이야기 (우리 하늘의 별자리)",
+    "emoji": "🌱",
+    "dur": 521,
+    "audio": "starlight-stories/audio/ogeoseong.opus",
+    "script": "starlight-stories/scripts/ogeoseong.md",
+    "notes": [
+      "조선왕조실록에 남은 오거성 관측 기록과 옛 별 이름을 바탕으로 새로 썼어요.",
+      "새봄이가 다섯 수레 그림으로 곡식을 기억하고 씨앗 그림을 나누는 이야기는 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1,
+    "series": "starlight-2"
+  },
+  {
+    "id": "st-cheonjin",
+    "num": "13화",
+    "title": "은하수에 놓인 나루터 — 천진성",
+    "desc": "은하수 나루터 별을 편지에 그려 보내는 이야기 (우리 하늘의 별자리)",
+    "emoji": "⛵",
+    "dur": 520,
+    "audio": "starlight-stories/audio/cheonjin.opus",
+    "script": "starlight-stories/scripts/cheonjin.md",
+    "notes": [
+      "옛 별지도와 조선왕조실록에 남은 천진성 기록을 바탕으로 새로 썼어요.",
+      "나래와 도담이가 편지에 아홉 점 별지도를 그려 넣는 이야기는 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1,
+    "series": "starlight-2"
+  },
+  {
+    "id": "st-malgup",
+    "num": "14화",
+    "title": "하늘에 남은 작은 말발자국 — 말굽칠성",
+    "desc": "강아지 마루와 하늘 발자국 찾는 수아 이야기 (우리 하늘의 별자리)",
+    "emoji": "🐾",
+    "dur": 551,
+    "audio": "starlight-stories/audio/malgup.opus",
+    "script": "starlight-stories/scripts/malgup.md",
+    "notes": [
+      "요즘 별을 소개하는 책에 나오는 말굽칠성 이름에서 출발해 새로 지었어요.",
+      "수아와 강아지 마루가 여름 밤 하늘에서 말굽 별을 찾는 이야기는 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1,
+    "series": "starlight-2"
+  },
+  {
+    "id": "st-cheonsang-yeolcha",
+    "num": "15화",
+    "title": "돌에 새긴 우리 별지도 — 천상열차분야지도",
+    "desc": "돌에 별지도를 새기며 하늘을 보는 단이 이야기 (우리 하늘의 별자리)",
+    "emoji": "🪨",
+    "dur": 518,
+    "audio": "starlight-stories/audio/cheonsang-yeolcha.opus",
+    "script": "starlight-stories/scripts/cheonsang-yeolcha.md",
+    "notes": [
+      "국보 천상열차분야지도 각석과 권근이 남긴 기록을 바탕으로 새로 썼어요.",
+      "할아버지와 손녀 단이, 별지기의 이야기와 단이가 자기 별지도를 그리는 장면은 새로 지었어요.",
+      "세 명의 진행자와 이야기 속 인물들이 함께 들려줘요."
+    ],
+    "v": 1,
+    "series": "starlight-2"
   }
 ]
