@@ -159,6 +159,7 @@
   "title": "헤라클레스 1부",
   "desc": "힘센 영웅 헤라클레스의 어린 시절과 첫 번째 과제들",
   "emoji": "🦁",
+  "cover": "classical-mythology/covers/s3e1.webp",
   "dur": 735,
   "audio": "classical-mythology/audio/s3e1.opus",
   "script": "classical-mythology/scripts/s3e1.md",
