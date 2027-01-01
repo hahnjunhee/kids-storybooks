@@ -91,17 +91,18 @@ nav.bottom button[aria-current=page]{color:var(--accent)}nav.bottom button[aria-
 .plbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 0;display:flex;flex-direction:column;justify-content:space-evenly}
 .big-art{aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;border-radius:22px;margin:0 auto 8px;background:var(--soft);box-shadow:0 8px 22px rgba(23,50,77,.16);font-size:72px}.big-art img{display:block;width:100%;height:100%;object-fit:contain}
 .plbody>*{flex:none}.plbody .big-art{width:max(150px,min(100%,calc((100vh - var(--player-rest) - var(--safe-b) - var(--safe-t))*3/4)));width:max(150px,min(100%,calc((100dvh - var(--player-rest) - var(--safe-b) - var(--safe-t))*3/4)))}
-#gkT{margin:0;font-size:21px;font-weight:800;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.plsub{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.re{flex:none;display:flex;align-items:center;gap:5px;min-height:44px;padding:0 14px;border:1.5px solid #C3D6F1;border-radius:999px;background:#fff;color:var(--accent);font-size:12.5px;font-weight:800}.re svg{width:16px;height:16px}
+#gkT{margin:0;font-size:21px;font-weight:800;line-height:1.2;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.plstat{display:flex;align-items:center;justify-content:center;gap:6px;min-height:22px;margin-top:2px;font-size:12.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.plstat .dot{flex:none;width:7px;height:7px;border-radius:50%;background:transparent}
+.plstat.playing{color:var(--accent)}.plstat.playing .dot{background:var(--accent)}
 .plfoot{flex:none;padding:0 20px var(--safe-b)}
 .gkseek{display:block;-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0 0 -10px;background:none;cursor:pointer}
 .gkseek::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--accent) var(--p,0%),#CFDDF2 var(--p,0%))}.gkseek::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;border:2.5px solid var(--accent);background:#fff}
 .gkseek::-moz-range-track{height:6px;border-radius:3px;background:#CFDDF2}.gkseek::-moz-range-progress{height:6px;border-radius:3px;background:var(--accent)}.gkseek::-moz-range-thumb{width:14px;height:14px;border:2.5px solid var(--accent);background:#fff}
 .times{display:flex;justify-content:space-between;min-height:20px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .gkctr{display:flex;justify-content:space-between;align-items:center;height:82px}.gkctr button{flex:none;width:54px;height:54px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--accent);display:grid;place-items:center;position:relative}
-.gkctr button svg{width:36px;height:36px;stroke-width:1.7}.gkctr button text{stroke:none;fill:currentColor;font-size:7.5px;font-weight:800;text-anchor:middle}.gkctr .nx{width:48px;height:48px;border:0;background:none;color:var(--ink)}.gkctr .nx svg{width:25px;height:25px;stroke-width:2}.gkctr .pl{width:72px;height:72px;border:0;background:linear-gradient(#2B6CC6,#1F58A8);color:#fff;box-shadow:0 6px 16px rgba(31,88,168,.3)}.gkctr .pl svg{width:34px;height:34px;stroke-width:2}.gkctr button:disabled{opacity:.35}
-.gktl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding-bottom:6px}.gktl button{min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;padding:2px;color:var(--ink);font-size:11px;line-height:1.3;overflow-wrap:anywhere}.gktl svg{width:23px;height:23px;color:var(--muted)}.gktl span{color:var(--muted)}.gktl b{font-size:12px}.gktl .on b,.gktl .on svg{color:var(--accent)}
+.gkctr button svg{width:36px;height:36px;stroke-width:1.7}.gkctr button text{stroke:none;fill:currentColor;font-size:7.5px;font-weight:800;text-anchor:middle}.gkctr .nx{width:48px;height:48px;border:0;background:none;color:var(--ink)}.gkctr .nx svg{width:25px;height:25px;stroke-width:2}.gkctr .sk{border:0;background:none}.gkctr .pl{width:72px;height:72px;border:0;background:linear-gradient(#2B6CC6,#1F58A8);color:#fff;box-shadow:0 6px 16px rgba(31,88,168,.3)}.gkctr .pl svg{width:34px;height:34px;stroke-width:2}.gkctr button:disabled{opacity:.35}
+.gkpills{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:0 0 6px}.gkpills>button{flex:1 1 auto;min-width:44px;max-width:40%;min-height:44px;padding:0 5px;border:1.5px solid #C3D6F1;border-radius:999px;background:#fff;color:var(--accent);font-size:12px;font-weight:800;line-height:1.2;letter-spacing:-.2px;white-space:nowrap;display:flex;align-items:center;justify-content:center}.gkpills>button.on{background:#D9E8FC;border-color:#8FB3E6}
 /* 머리줄과 조작부를 빼고 200px이 안 남으면(낮은 화면·큰 글자) 모두 한 번에 스크롤 */
 #gkPlayerMain.flow{display:block;overflow-y:auto}.flow .pltop{position:sticky;top:0;z-index:1;background:var(--tint)}.flow .plbody{overflow:visible}
 /* 대본 */
@@ -195,11 +196,11 @@ nav.bottom button[aria-current=page]{color:var(--accent)}nav.bottom button[aria-
 <div class="pane" id="gkPlayerMain">
 <div class="pltop"><button class="fold" id="gkClose" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>접기</button><div class="meta" id="gkNum"></div><button class="mo" id="gkMore" type="button" aria-label="이 이야기 정보" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h.01M12 12h.01M18 12h.01"/></svg></button></div>
 <div class="plbody"><div class="big-art" id="gkLargeArt"></div><h2 id="gkT"></h2>
-<div class="plsub"><span id="gkSub"></span><button class="re" id="gkRe" type="button" aria-label="처음부터 듣기 (0:00으로 되감기)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 4v4.5h4.5"/></svg>처음부터</button></div></div>
+<div class="plstat" id="gkStat"><span class="dot" aria-hidden="true"></span><span id="gkStatT"></span></div></div>
 <div class="plfoot">
 <input class="gkseek" type="range" id="gkSeek" min="0" max="1" step="1" value="0" aria-label="듣기 위치"><div class="times"><span id="gkCur">0:00</span><span id="gkDur">0:00</span></div>
-<div class="gkctr"><button class="nx" id="gkPrev" type="button" aria-label="이전 이야기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5.5v13L9 12z"/></svg></button><button id="gkB" type="button" aria-label="15초 뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.2a8 8 0 1 1-1 3.8M5 4.8v4.6h4.6"/><text x="12" y="15.7">-15</text></svg></button><button class="pl" id="gkPP" type="button" aria-label="재생"></button><button id="gkF" type="button" aria-label="15초 앞으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9.2a8 8 0 1 0 1 3.8M19 4.8v4.6h-4.6"/><text x="12" y="15.7">+15</text></svg></button><button class="nx" id="gkNext" type="button" aria-label="다음 이야기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5.5v13L15 12z"/></svg></button></div>
-<div class="gktl"><button id="gkCont" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 3 3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/></svg><span>연속 재생</span><b id="gkContV"></b></button><button id="gkTmBtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><span>취침 타이머</span><b id="gkTmLbl"></b></button><button id="gkRate" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.5a9 9 0 1 1 13 0M12 13l3.5-4"/><circle cx="12" cy="13.5" r="1.2"/></svg><span>속도</span><b id="gkRateV"></b></button><button id="gkScrBtn" type="button" aria-label="대본 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5zM12 6v13.5"/></svg><span>대본</span><b>보기 ›</b></button></div>
+<div class="gkctr"><button class="nx" id="gkPrev" type="button" aria-label="이전 이야기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5.5v13L9 12z"/></svg></button><button class="sk" id="gkB" type="button" aria-label="15초 뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.2a8 8 0 1 1-1 3.8M5 4.8v4.6h4.6"/><text x="12" y="15.7">-15</text></svg></button><button class="pl" id="gkPP" type="button" aria-label="재생"></button><button class="sk" id="gkF" type="button" aria-label="15초 앞으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9.2a8 8 0 1 0 1 3.8M19 4.8v4.6h-4.6"/><text x="12" y="15.7">+15</text></svg></button><button class="nx" id="gkNext" type="button" aria-label="다음 이야기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5.5v13L15 12z"/></svg></button></div>
+<div class="gkpills"><button id="gkRe" type="button" aria-label="처음부터 듣기 (0:00으로 되감기)">처음부터</button><button id="gkScrBtn" type="button" aria-label="대본 보기">대본</button><button id="gkCont" type="button" aria-pressed="false">연속</button><button id="gkTmBtn" type="button" aria-haspopup="dialog" aria-pressed="false"><span id="gkTmLbl">취침</span></button><button id="gkRate" type="button" aria-haspopup="dialog"><span id="gkRateV">1.0x</span></button></div>
 </div></div>
 <div class="pane" id="gkPlayerScript" hidden>
 <div class="scrtop"><span class="episode-art" id="gkScrArt" aria-hidden="true"></span><div class="tx"><b id="gkScrT"></b><small id="gkScrS"></small></div><button class="pp on" id="gkScrPP" type="button" aria-label="재생"></button><button class="x" id="gkScrX" type="button">✕ 표지 크게</button></div>
@@ -228,7 +229,7 @@ const fmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(
 const base=h=>{try{return decodeURIComponent(String(h).split('/').pop())}catch(e){return String(h).split('/').pop()}};
 /* 안내 토스트. act를 주면 누를 수 있는 버튼(되돌리기)을 5초 동안 함께 보여준다 */
 const toast=(m,act)=>{const t=$('#gkToast');clearTimeout(toast.h);placeToast();t.textContent=m;if(act){const b=document.createElement('button');b.type='button';b.textContent=act.label;b.onclick=()=>{hideToast();act.run()};t.append(b)}t.classList.toggle('act',!!act);t.classList.add('on');toast.h=setTimeout(()=>act?hideToast():t.classList.remove('on'),act?5000:2600)};
-function placeToast(){const t=$('#gkToast'),h=$({player:'.plbody',script:'#gkPlayerScript',detail:'#epSheet'}[V.over]||'body');if(t.parentNode!==h)h.append(t)}
+function placeToast(){const t=$('#gkToast');if(V.over==='player'){const re=$('#gkRe');if(t.parentNode!==re.parentNode||t.previousElementSibling!==re)re.after(t);return}const h=$({script:'#gkPlayerScript',detail:'#epSheet'}[V.over]||'body');if(t.parentNode!==h)h.append(t)}
 function hideToast(){const t=$('#gkToast'),had=t.contains(document.activeElement);t.classList.remove('on','act');t.textContent='';if(had&&V.over==='player')$('#gkRe').focus({preventScroll:true})}
 const svg=(d,x='')=>`<svg viewBox="0 0 24 24" aria-hidden="true" ${x}>${d}</svg>`;
 const IC={play:svg('<path class="f" d="M8 5.5v13l10.5-6.5z"/>'),pause:svg('<path stroke-width="3.2" d="M8.7 6.5v11M15.3 6.5v11"/>'),right:svg('<path d="m9 5 7 7-7 7"/>')};
@@ -709,8 +710,8 @@ function restart(){
 }
 function setIcon(b,on){const s=on?'1':'0';if(b.dataset.i!==s){b.dataset.i=s;b.innerHTML=on?IC.pause:IC.play}b.setAttribute('aria-label',on?'일시정지':'재생')}
 function fillPlayer(){
- const e=PL.ep;if(!e)return;const meta=`${epLabel(e)} · ${fmt(e.dur)}`;
- $('#gkNum').textContent=epLabel(e,true);$('#gkT').textContent=e.title;$('#gkSub').textContent=meta;
+ const e=PL.ep;if(!e)return;
+ $('#gkNum').textContent=epLabel(e,true);$('#gkT').textContent=e.title;
  setArt($('#gkLargeArt'),e,false);setArt($('#gkMiniArt'),e);setArt($('#gkScrArt'),e);paintTint(e);
  $('#gkMiniT').textContent=e.title;$('#gkScrT').textContent=e.title;
  $('#gkSeek').max=Math.floor(e.dur);
@@ -722,12 +723,15 @@ function fillPlayer(){
 }
 function toolsUI(){
  const one=PL.cont==='one',r=PL.rate.toFixed(1);
- $('#gkContV').textContent=one?'꺼짐':'켜짐';$('#gkCont').classList.toggle('on',!one);$('#gkCont').setAttribute('aria-label',`연속 재생 ${one?'꺼짐':'켜짐'}`);$('#gkCont').setAttribute('aria-pressed',String(!one));
+ $('#gkCont').classList.toggle('on',!one);$('#gkCont').setAttribute('aria-label',`연속 재생 ${one?'꺼짐':'켜짐'}`);$('#gkCont').setAttribute('aria-pressed',String(!one));
  $('#gkRateV').textContent=r+'x';$('#gkRate').classList.toggle('on',PL.rate!==1);$('#gkRate').setAttribute('aria-label',`재생 속도 ${r}배속`);
 }
 function ui(){
  const e=PL.ep;toolsUI();timerUI();if(!e)return;
  const pl=isPlaying(),t=curTime(),left=Math.max(0,e.dur-t),time=fmt(t)+' / '+fmt(e.dur);
+ const stat=au.error?'불러오지 못했어요':au.ended?'다 들었어요':pl?(au.readyState<3?'불러오는 중':'재생 중'):'일시정지';
+ const statT=$('#gkStatT');if(statT.textContent!==stat)statT.textContent=stat;
+ $('#gkStat').classList.toggle('playing',pl&&au.readyState>=3);
  setIcon($('#gkMiniPP'),pl);setIcon($('#gkPP'),pl);setIcon($('#gkScrPP'),pl);
  $('#gkMiniS').textContent=time;$('#gkScrS').textContent=time;
  const k=$('#gkSeek');k.value=Math.floor(t);k.style.setProperty('--p',Math.min(100,t/e.dur*100).toFixed(2)+'%');k.setAttribute('aria-valuetext',`${fmt(t)}, 전체 ${fmt(e.dur)}, ${fmt(left)} 남음`);
@@ -775,8 +779,8 @@ function timerEnd(){T.active=true;T.mode='end';T.rem=0;T.seg=null;T.expired=fals
 function timerOff(){T.active=false;T.mode='time';T.rem=0;T.seg=null;T.expired=false;T.ep=null;T.set=null;saveTimer(true);timerUI()}
 function timerUI(){
  const b=$('#gkTmBtn'),l=$('#gkTmLbl');b.classList.toggle('on',T.active);b.setAttribute('aria-pressed',String(T.active));
- if(!T.active){l.textContent='꺼짐';b.setAttribute('aria-label','취침 타이머 켜기(20분)');return}
- if(T.mode==='end'||T.expired){l.textContent='이번 화 끝';b.setAttribute('aria-label','취침 타이머 — 이번 화 끝. 눌러서 바꾸거나 끄기')}
+ if(!T.active){l.textContent='취침';b.setAttribute('aria-label','취침 타이머 켜기(20분)');return}
+ if(T.mode==='end'||T.expired){l.textContent='이번 화';b.setAttribute('aria-label','취침 타이머 — 이번 화 끝. 눌러서 바꾸거나 끄기')}
  else{const s=Math.ceil(Math.max(0,remaining())/1000);l.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');b.setAttribute('aria-label',`취침 타이머 ${Math.floor(s/60)}분 ${s%60}초 남음. 눌러서 시간 바꾸기 또는 끄기`)}
 }
 /* 작은 창은 모두 native dialog라 Android 뒤로가기·Esc가 창만 닫는다(방문 기록과 무관) */
@@ -899,13 +903,13 @@ function detailToPlayer(play){const e=P.byId.get(V.view);if(!e)return;V.over='pl
 function closeOver(){closeTop(V.over,()=>{V.over=V.view=null})}
 function playToggle(id){const e=P.byId.get(id);if(!e)return;if(isActive(e)&&isPlaying())au.pause();else selectEp(e,true,true)}
 
-/* 표지를 뺀 실제 높이(머리줄·제목·부제·조작부·여백)를 재어 --player-rest에 넣는다. 제목이 두 줄로 늘거나 글자가 커져도 표지가 넘치지 않는다 */
+/* 표지를 뺀 실제 높이(머리줄·제목·상태·조작부·여백)를 재어 --player-rest에 넣는다. 제목이 두 줄로 늘거나 글자가 커져도 표지가 넘치지 않는다 */
 const fitPlayer=()=>{const m=$('#gkPlayerMain');if(!m.getClientRects().length)return;
- const top=$('.pltop'),foot=$('.plfoot'),ttl=$('#gkT'),sub=$('.plsub'),body=$('.plbody'),art=$('#gkLargeArt'),h=e=>e.getBoundingClientRect().height;
- const rest=h(top)-parseFloat(getComputedStyle(top).paddingTop)+h(foot)-parseFloat(getComputedStyle(foot).paddingBottom)+h(ttl)+h(sub)+parseFloat(getComputedStyle(body).paddingTop)+parseFloat(getComputedStyle(art).marginBottom);
+ const top=$('.pltop'),foot=$('.plfoot'),ttl=$('#gkT'),stat=$('.plstat'),body=$('.plbody'),art=$('#gkLargeArt'),h=e=>e.getBoundingClientRect().height;
+ const rest=h(top)-parseFloat(getComputedStyle(top).paddingTop)+h(foot)-parseFloat(getComputedStyle(foot).paddingBottom)+h(ttl)+h(stat)+parseFloat(getComputedStyle(body).paddingTop)+parseFloat(getComputedStyle(art).marginBottom);
  $('#gkSheet').style.setProperty('--player-rest',Math.ceil(rest)+'px');
  m.classList.toggle('flow',m.clientHeight-top.offsetHeight-foot.offsetHeight<200)};
-if(window.ResizeObserver){const o=new ResizeObserver(fitPlayer);for(const q of ['#gkPlayerMain','.plfoot','#gkT','.plsub','.pltop'])o.observe($(q))}
+if(window.ResizeObserver){const o=new ResizeObserver(fitPlayer);for(const q of ['#gkPlayerMain','.plfoot','#gkT','.plstat','.pltop'])o.observe($(q))}
 
 const toggle=()=>{if(!PL.ep)return;au.paused?playNow():au.pause()};
 for(const id of ['#gkMiniPP','#gkPP','#gkScrPP'])$(id).addEventListener('click',toggle);
