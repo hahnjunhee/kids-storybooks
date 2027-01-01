@@ -1,0 +1,6 @@
+{
+  "name": "podcast-tests",
+  "private": true,
+  "scripts": { "test": "cd ../.. && bash tools/podcast-tests/run-tests.sh" },
+  "devDependencies": { "playwright": "1.63.0" }
+}
