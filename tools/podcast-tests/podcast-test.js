@@ -124,7 +124,7 @@ const T = {
   },
   async 'M05 늦은 닫기·닫는 중 조작'() {
     const p = await open('#myth'); await play(p, 's1e1'); await p.click('#gkOpen'); await sleep(150);
-    eq('닫는 중에는 다른 조작을 받지 않음', await p.evaluate(() => { const t = au.currentTime; document.querySelector('#gkClose').click(); document.querySelector('#gkRe').click(); document.querySelector('#gkRate').click(); document.querySelector('#gkMore').click(); return [au.currentTime >= t, document.querySelectorAll('dialog[open]').length, !!PL.undo]; }), [true, 0, false]);
+    eq('닫는 중에는 다른 조작을 받지 않음', await p.evaluate(() => { const t = au.currentTime; document.querySelector('#gkClose').click(); document.querySelector('#gkRe').click(); document.querySelector('#gkRate').click(); document.querySelector('#gkMore').click(); document.querySelector('#gkNext').click(); document.querySelector('#gkF').click(); return [au.currentTime >= t && au.currentTime < t + 5 && PL.ep.id === 's1e1', document.querySelectorAll('dialog[open]').length, !!PL.undo]; }), [true, 0, false]);
     await sleep(300); eq('닫힘', await st(p), '- pod myth S1 mini');
     await p.click('#gkOpen'); await sleep(150); const n = await p.evaluate(() => { window.__back = history.back.bind(history); window.__n = 0; history.back = () => { window.__n++; }; return history.length; });
     await p.click('#gkClose'); await p.click('#gkClose'); await sleep(1400); eq('이동이 늦으면 화면만 닫고 다시 되돌리지 않음', [await st(p), await p.evaluate(() => [window.__n, history.length])], ['- pod myth S1 mini', [1, n]]);
@@ -202,6 +202,8 @@ const T = {
     await play(p, 's1e1'); await p.click('#gkMiniX'); await sleep(200);
     eq('미니 ✕ 뒤 세션 없음', await p.evaluate(() => [!!active(), sessionStorage.getItem('ksb-session')]), [false, null]);
     await p.context().close();
+    const z = await open('#myth', { seed: { 'ksb-last-ep': 's1e1', 'gk-pos-s1e1': '60', 'gk-ver-s1e1': '0' } }); eq('새 버전 표식', await ls(z, 'ksb-last-stale'), 's1e1');
+    await play(z, 's1e1'); eq('다시 들으면 표식을 지움', await ls(z, 'ksb-last-stale'), null); await z.context().close();
     const q = await open('', { seed: { 'ksb-last-ep': 's1e2', 'gk-pos-s1e2': '60', ['gk-pos-' + KR[0].id]: '60' }, route: p => p.route('**/classical-mythology/episodes.json', r => r.fulfill({ status: 500 })) });
     eq('목록 오류면 미확인', (await cand(q)).slice(0, 1), ['unknown']); ok('홈에서 다시 불러오기', await q.$('#contListen [data-retry=myth]')); return q;
   },
@@ -371,6 +373,13 @@ const T = {
     const d = await ctx.newPage(); await d.goto(HOME + '#myth'); await ready(d); await b.click('#gkOpen'); await b.click('#gkTmBtn'); await b.click('#gkTmOff'); await sleep(200); await d.evaluate(() => leaving()); eq('끈 타이머가 되살아나지 않음', await ls(b, 'ksb-timer'), null);
     await b.click('#gkTmBtn'); await b.click('#gkTmBtn'); await b.click('#gkTmEnd'); await b.click('#gkClose'); await sleep(200); await b.click('#gkMiniX'); await b.click('[data-row=s1e3] [data-ep-play]'); await playing(b); eq('닫은 회차의 이번 화 끝은 다음에 붙지 않음', await b.evaluate(() => __ksbTimer.active), false);
     return b;
+  },
+  async 'M07 다른 회차를 듣던 탭의 새로고침'() {
+    const a = await open('#myth'); await play(a, 's1e1'); const b = await a.context().newPage(); await b.goto(HOME + '#myth'); await ready(b); await play(b, 's1e2'); await sleep(200);
+    await b.click('#gkOpen'); await b.click('#gkTmBtn'); await b.click('#gkTmBtn'); await b.click('#gkTmEnd'); await sleep(200); const saved = await ls(b, 'ksb-timer');
+    await a.reload(); await ready(a); await sleep(200);
+    eq('듣는 탭의 이번 화 끝 유지', [await ls(b, 'ksb-timer') === saved, await b.evaluate(() => [__ksbTimer.active, __ksbTimer.mode]), await a.evaluate(() => [PL.ep.id, __ksbTimer.active])], [true, [true, 'end'], ['s1e1', false]]);
+    await b.bringToFront(); await toEnd(b); eq('그 회차 끝에서 정지', [(await snd(b)).id, (await snd(b)).paused], ['s1e2', true]); return b;
   },
   async 'M03 마지막에서 재청취가 남음'() {
     const q = QUEUE.myth, l = q.at(-1).id, p = await open('#myth', { seed: { ...done(ids(q)), 'gk-pos-s1e2': '30' } });

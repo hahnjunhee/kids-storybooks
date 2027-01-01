@@ -681,8 +681,9 @@ function selectEp(e,play,manual){
   killUndo();savePos();PL.ep=e;
   PL.scriptId=null;PL.paneTop={script:0,notes:0};
   PL.pend=Number(ls.get(posKey(e)))||0;if(PL.pend>=e.dur-5)PL.pend=0;
-  attach(e);if(play||manual)ls.set('ksb-last-ep',e.id);
-  if(T.active&&T.mode==='end'){if(!PL.sess&&T.ep!==e.id)timerOff();else if(T.ep!==e.id){T.ep=e.id;saveTimer(true)}}
+  attach(e);if(play||manual){ls.set('ksb-last-ep',e.id);if(ls.get('ksb-last-stale')===e.id)ls.del('ksb-last-stale')}
+  // 멈춘 채 복원할 때는 타이머 저장값을 건드리지 않는다. 다른 탭이 쓰는 중일 수 있다(init의 checkEnd가 이 탭 표시만 정리)
+  if((play||manual)&&T.active&&T.mode==='end'){if(!PL.sess&&T.ep!==e.id)timerOff();else if(T.ep!==e.id){T.ep=e.id;saveTimer(true)}}
  }
  PL.sess=true;setMedia(e);saveSession();
  if(play)playNow();
@@ -746,11 +747,11 @@ function setMedia(e){
  set('previoustrack',()=>step(-1));set('nexttrack',()=>step(1));
 }
 function clearMedia(){if(!('mediaSession' in navigator))return;const ms=navigator.mediaSession;try{ms.metadata=null}catch(_){}for(const a of ['play','pause','seekbackward','seekforward','seekto','previoustrack','nexttrack'])try{ms.setActionHandler(a,null)}catch(_){}}
-function step(d){const n=neighbor(d);if(PL.ep&&unsureStep(d))toast(UNSURE);else if(n)selectEp(n,true,true);else if(d<0)seekTo(0);else toast('마지막 이야기예요')}
+function step(d){if(closing)return;const n=neighbor(d);if(PL.ep&&unsureStep(d))toast(UNSURE);else if(n)selectEp(n,true,true);else if(d<0)seekTo(0);else toast('마지막 이야기예요')}
 function posState(){if(!('mediaSession' in navigator)||!navigator.mediaSession.setPositionState||!PL.ready)return;try{const d=au.duration;if(Number.isFinite(d)&&d>0)navigator.mediaSession.setPositionState({duration:d,playbackRate:au.playbackRate||1,position:Math.min(d,au.currentTime||0)})}catch(_){}}
 function jump(v){v=Math.max(0,v);if(PL.ready){au.currentTime=Math.min((au.duration||PL.ep.dur)-1,v);posState()}else{PL.pend=Math.min(PL.ep.dur-1,v)}ui()}
 function seekTo(v){killUndo();jump(v);if(PL.ep&&!(PL.own&&PL.ready))ls.set(posKey(PL.ep),String(Math.floor(curTime())))}
-function seekBy(d){if(PL.ep)seekTo(curTime()+d)}
+function seekBy(d){if(PL.ep&&!closing)seekTo(curTime()+d)}
 
 /* ----- 취침 타이머: 실제로 소리가 나는 구간의 단조 시각(performance.now)만 더한다. mode 'end'는 이번 화 끝에서 멈춘다 ----- */
 const T={active:false,mode:'time',rem:0,seg:null,expired:false,set:null}; // set: 사용자가 켠 타이머 하나의 표시(다른 탭과 구별)
@@ -922,7 +923,7 @@ $('#gkB').addEventListener('click',()=>seekBy(-15));$('#gkF').addEventListener('
 $('#gkSeek').addEventListener('input',e=>closing?ui():seekTo(Number(e.target.value)));
 $('#gkPrev').addEventListener('click',()=>step(-1));$('#gkNext').addEventListener('click',()=>step(1));
 $('#gkRe').addEventListener('click',restart);
-$('#gkCont').addEventListener('click',()=>{PL.cont=PL.cont==='one'?'series':'one';ls.set('ksb-cont',PL.cont);ui();toast(PL.cont==='one'?'한 편만 듣고 멈춰요':'같은 작품의 다음 이야기를 이어서 들려줄게요')});
+$('#gkCont').addEventListener('click',()=>{if(closing)return;PL.cont=PL.cont==='one'?'series':'one';ls.set('ksb-cont',PL.cont);ui();toast(PL.cont==='one'?'한 편만 듣고 멈춰요':'같은 작품의 다음 이야기를 이어서 들려줄게요')});
 $('#gkScrBtn').addEventListener('click',()=>{if(closing)return;visit('script',()=>{V.over='script'},{epId:PL.ep.id});paintOver()});
 for(const b of $$('[data-pane]')){b.addEventListener('click',()=>setPane(b.dataset.pane));b.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const o=$$('[data-pane]').find(x=>x!==b);setPane(o.dataset.pane);o.focus()})}
 
