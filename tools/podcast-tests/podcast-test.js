@@ -18,7 +18,7 @@ const VER = Object.fromEntries([...MYTH, ...WORLD, ...STAR, ...KR, ...SCI].filte
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 let fails = 0, passes = 0, browser;
-function ok(name, cond, detail) { cond ? passes++ : fails++; if (!cond || process.env.VERBOSE) console.log((cond ? '  ok   ' : '  FAIL ') + name + (cond || detail === undefined ? '' : ' — ' + JSON.stringify(detail))); }
+function ok(name, cond, detail) { cond ? passes++ : fails++; if (!cond || process.env.VERBOSE) console.log((cond ? '  ok   ' : '  FAIL ') + name + (detail === undefined ? '' : ' — ' + JSON.stringify(cond && detail && detail.want !== undefined ? detail.got : detail))); }
 const eq = (name, got, want) => ok(name, JSON.stringify(got) === JSON.stringify(want), { got, want });
 
 /* seed: localStorage 초기값. 회차 버전 키는 늘 함께 넣어 진도가 초기화되지 않게 한다 */
@@ -79,11 +79,32 @@ const T = {
       await p.route('**/starlight-stories/episodes.json', r => star++ ? r.continue() : r.fulfill({ status: 500 }));
     } });
     eq('시리즈 미표기·오타·중복 제외, 숫자 정렬', await p.evaluate(() => [GRP.world.eps.map(e => e.id), GRP.world.bad, GRP.myth.eps.map(e => e.id)]), [['wf-catching-fire', 'wf-nine-sticks', 'wf-a', 'wf-b'], 5, ['s2e2', 's2e10', 's10e1']]);
-    eq('빠진 행 앞 회차는 자동 다음을 멈춤', await p.evaluate(() => P.byId.get('wf-catching-fire').gap), true);
-    eq('오류는 그 작품군만', await p.$$eval('[data-retry]', l => l.map(x => x.dataset.retry)), ['starlight']);
-    await p.click('[data-retry=starlight]'); await ready(p);
+    eq('자리를 모르는 행이 있으면 작품군 전체를 불확실로', await p.evaluate(() => [GRP.world.unsure, GRP.myth.unsure]), [true, true]);
+    ok('일부 누락 표시', /일부를 불러오지 못했어요/.test(await text(p, '[data-group=world] small')));
+    eq('다시 불러오기는 해당 작품군만', await p.$$eval('#seriesList .retry', l => l.map(x => x.dataset.retry)), ['myth', 'world', 'starlight']);
+    await p.click('.retry[data-retry=starlight]'); await ready(p);
     eq('다시 불러오기', await p.evaluate(() => GRP.starlight.eps.length), STAR.length);
     return p;
+  },
+  async 'M01 빠진 회차의 자리'() {
+    const row = (id, x = {}) => ({ ...MYTH.find(e => e.id === id), v: undefined, ...x }), bad = id => row(id, { dur: 0 });
+    for (const [name, list, want] of [
+      ['순서가 섞인 중간 누락', [row('s1e3'), bad('s1e2'), row('s1e1'), row('s1e4')], [['s1e1', true], ['s1e3', false], ['s1e4', false]]],
+      ['첫 행 누락', [bad('s1e1'), row('s1e2'), row('s1e3')], [['s1e2', false], ['s1e3', false]]],
+      ['중복 행은 구멍이 아님', [row('s1e1'), row('s1e2'), row('s1e2'), row('s1e3')], [['s1e1', false], ['s1e2', false], ['s1e3', false]]],
+      ['고친 행이 따로 있음', [row('s1e1'), bad('s1e2'), row('s1e2')], [['s1e1', false], ['s1e2', false]]],
+      ['모두 잘못됨', [bad('s1e1'), bad('s1e2')], 'error'],
+    ]) {
+      let n = 0;
+      const p = await open('#myth', { route: p => p.route('**/classical-mythology/episodes.json', r => n++ ? r.continue() : r.fulfill({ json: list })) });
+      eq(name, await p.evaluate(() => GRP.myth.status === 'error' ? 'error' : GRP.myth.eps.map(e => [e.id, e.gap])), want);
+      if (name.startsWith('순서')) {
+        await play(p, 's1e1'); await toEnd(p); eq('누락 앞에서 멈춤', [(await snd(p)).id, (await snd(p)).paused], ['s1e1', true]); ok('멈춘 이유', /확인하지 못해/.test(await text(p, '#gkToast')));
+        await p.click('#gkOpen'); await p.click('#gkNext'); await sleep(200); eq('직접 다음도 같은 안내', [(await snd(p)).id, /확인하지 못했어요/.test(await text(p, '#gkToast'))], ['s1e1', true]); await p.click('#gkClose'); await sleep(250);
+        await p.evaluate(() => { const b = document.querySelector('.retry'); b.click(); document.querySelector('.retry').click(); }); await ready(p); eq('연달아 다시 불러와도 한 번만', await p.evaluate(() => [GRP.myth.eps.length, P.byId.get('s1e1').gap]), [MYTH.length, false]);
+      }
+      await p.context().close();
+    }
   },
   async 'M02 시즌 선택과 기억'() {
     const p = await open('#myth');
@@ -110,6 +131,14 @@ const T = {
       for (const k in sea) eq('시즌 키 ' + k, await ls(p, 'ksb-ui-season:' + k), sea[k]);
       eq('완료 표식', await ls(p, 'ksb-ui-migrated'), '1'); await p.context().close();
     }
+    const A = { 'library-v32': '{"tab":"pod","open":[]}', 'ksb-session': '{"id":"s1e1"}' };
+    let q = await open('', { session: A }); await q.click('#navPod'); await sleep(200); eq('옛 빈 배열은 접힘 유지', [await st(q), await ls(q, 'ksb-ui-group')], ['- pod - - mini', 'closed']); await q.context().close();
+    q = await open(''); eq('옛 값이 없으면 이관 안 함', await ls(q, 'ksb-ui-migrated'), null);
+    await q.reload(); await ready(q); eq('새 화면의 값도 이관 안 함', [await ls(q, 'ksb-ui-migrated'), await ls(q, 'ksb-ui-group')], [null, null]); await q.context().close();
+    for (const bad of ['{"open":"myth"}', '{"open":["nope"]}', '{{']) { q = await open('', { session: { 'library-v32': bad } }); eq('손상값 ' + bad, [await ls(q, 'ksb-ui-migrated'), q.errs], [null, []]); await q.context().close(); }
+    q = await open('', { seed: { 'ksb-ui-group': 'korean' }, session: { 'library-v32': '{"open":["starlight-2"]}' } }); eq('새 키가 있으면 옛 값 안 읽음', [await ls(q, 'ksb-ui-group'), await ls(q, 'ksb-ui-season:starlight')], ['korean', null]); await q.context().close();
+    q = await open('', { route: p => p.addInitScript(() => { const f = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (window.__fail !== false && /^ksb-ui-season/.test(k)) throw new Error('quota'); return f.call(this, k, v); }; }), session: { 'library-v32': '{"open":["starlight-2"]}' } });
+    eq('저장 실패면 완료로 적지 않음', [await ls(q, 'ksb-ui-migrated'), await ls(q, 'ksb-ui-group')], [null, null]); await q.context().close();
     const p = await open('', { seed: { 'ksb-ui-group': 'closed' }, session: { 'library-v32': '{"open":["myth"]}' } });
     await p.click('#navPod'); await sleep(200); eq('직접 접은 값이 우선', await st(p), '- pod - - -'); return p;
   },
@@ -124,6 +153,7 @@ const T = {
       ['전편 완청', { 'ksb-last-ep': all.at(-1), ...done(all) }, ['all', all[0]]],
       ['완청 회차 재청취', { 'ksb-last-ep': 's1e2', 'gk-pos-s1e2': '100', ...done(all) }, ['part', 's1e2']],
       ['마지막 기록 없음: 표시 순서 첫 작품군', { 'gk-pos-kf-none': '5', 'gk-pos-wf-the-drum': '60', 'gk-pos-s3e2': '60' }, ['part', 's3e2']],
+      ['새 버전으로 진도가 지워짐', { 'ksb-last-ep': 's1e2', 'gk-pos-s1e2': '60', 'gk-done-s1e2': '1', 'gk-ver-s1e2': '0', 'gk-pos-s1e3': '60' }, ['unknown', null]],
       ['없는 회차', { 'ksb-last-ep': 's99e1' }, ['unknown', null]],
     ];
     for (const [name, seed, want] of cases) {
@@ -192,6 +222,8 @@ const T = {
     await p.click('#gkToast button'); await sleep(300); s = await snd(p); ok('되돌림', s.t >= 200 && !s.paused, s);
     await p.click('#gkPP'); await sleep(200); await p.click('#gkRe'); await sleep(300); ok('일시정지에서도 재생', !(await snd(p)).paused);
     await p.click('#gkToast button'); await sleep(300); s = await snd(p); ok('일시정지 상태로 되돌림', s.t >= 200 && s.paused, s);
+    await p.focus('#gkRe'); await p.keyboard.press('Enter'); await sleep(150); eq('되돌리기가 초점을 뺏지 않음', await p.evaluate(() => document.activeElement.id), 'gkRe');
+    await p.keyboard.press('Tab'); eq('Tab 한 번에 되돌리기', await p.evaluate(() => document.activeElement.textContent), '되돌리기'); await p.keyboard.press('Enter'); await sleep(200); eq('실행 뒤 초점', await p.evaluate(() => document.activeElement.id), 'gkRe');
     await p.click('#gkRe'); await sleep(200); await p.click('#gkF'); await sleep(200); eq('이동하면 되돌리기 사라짐', await p.$$eval('#gkToast button', l => l.length), 0);
     await p.click('#gkRe'); await sleep(5400); eq('5초 뒤 사라짐', await p.$$eval('#gkToast button', l => l.length), 0);
     return p;
@@ -225,6 +257,8 @@ const T = {
     eq('닫기 연타는 한 번만', await st(p), '- pod - - mini');
     await p.click('#gkOpen'); await sleep(100); await p.evaluate(() => { document.querySelector('#gkClose').click(); }); await p.evaluate(() => history.back()); await sleep(400);
     eq('닫기 직후 Back은 각각 한 단계', await st(p), '- home - - mini');
+    await p.click('#gkOpen'); await sleep(100); const len = await p.evaluate(() => { const s = { ...history.state, parentId: null }; history.replaceState(s, ''); cur = s; return history.length; });
+    await p.click('#gkClose'); await sleep(300); eq('앞 칸을 확인할 수 없으면 화면만 닫음', [await st(p), await p.evaluate(() => [history.length, history.state.kind])], ['- home - - mini', [len, 'view']]);
     eq('콘솔 오류', p.errs, []); return p;
   },
   async 'M05 직접 링크·작품군 교체·이탈'() {
@@ -237,7 +271,9 @@ const T = {
     await p.goForward(); await ready(p); eq('돌아오면 멈춘 미니', [await st(p), (await snd(p)).paused], ['- pod - - mini', true]);
     await p.click('#gkOpen'); await p.click('#gkScrBtn'); await sleep(200); await p.reload(); await ready(p);
     eq('대본에서 새로고침', [await st(p), (await snd(p)).paused], ['- pod - - mini', true]);
-    await p.click('#gkMiniX'); await p.reload(); await ready(p); eq('✕ 뒤에는 복원 안 함', await st(p), '- pod - - -');
+    await back(p); eq('그 뒤 Back은 앞 칸(멈춘 재생 화면)', [await st(p), (await snd(p)).paused], ['player pod - - -', true]); await back(p); eq('한 번 더', await st(p), '- pod - - mini'); await p.evaluate(() => history.forward()); await sleep(250); ok('그 뒤 Forward에도 자동 재생 없음', (await snd(p)).paused);
+    while ((await st(p)).split(' ')[0] !== '-') await back(p);
+    await p.click('#gkMiniX'); eq('✕ 뒤 미디어 세션 정리', await p.evaluate(() => navigator.mediaSession.metadata), null); await p.reload(); await ready(p); eq('✕ 뒤에는 복원 안 함', await st(p), '- pod - - -');
     eq('콘솔 오류', p.errs, []); return p;
   },
   async 'M05 검색·홈 카드·작은 창'() {
@@ -254,6 +290,8 @@ const T = {
     }
     await p.keyboard.press('Escape'); await sleep(250); eq('Esc', await st(p), '- home - - mini');
     eq('초점 복원', await p.evaluate(() => document.activeElement.dataset.fk), 'home-open');
+    await p.click('#navPod'); await p.click('[data-season="2"]'); await p.click('#navFind'); await p.fill('#sq', '오르페우스'); await p.click('#sRes [data-ep]'); await sleep(200); await p.keyboard.press('Escape'); await sleep(250);
+    eq('검색 결과로 초점 복원', await p.evaluate(() => !!document.activeElement.closest('#sRes')), true);
     return p;
   },
   async 'M07 타이머·속도'() {
@@ -288,6 +326,47 @@ const T = {
     eq('나중 탭만 재생', [(await snd(a)).paused, (await snd(b)).paused], [true, false]);
     await b.click('#gkMiniPP'); await sleep(2700); await b.evaluate(() => document.querySelector('#gkAu').play().catch(() => {})); await sleep(200); eq('조작 없는 재생은 멈춤', (await snd(b)).paused, true); return a;
   },
+  async 'M07 두 탭의 진도·타이머'() {
+    const a = await open('#myth'), ctx = a.context(); await play(a, 's1e1'); await a.click('#gkOpen'); await a.click('#gkTmBtn'); await a.click('#gkClose'); await sleep(200);
+    const b = await ctx.newPage(); await b.goto(HOME + '#myth'); await ready(b); await play(b, 's1e1'); await sleep(200);
+    eq('새 탭이 남은 시간을 이어받음', await b.evaluate(() => Math.round(__ksbTimer.rem / 60000)), 20);
+    await b.evaluate(() => { document.querySelector('#gkAu').currentTime = 300; }); await sleep(300); await b.click('#gkOpen'); await b.click('#gkTmBtn'); await b.click('#gkTmEnd'); await b.click('#gkPP'); await sleep(300);
+    const want = [JSON.parse(await ls(b, 'ksb-timer')).mode, +await ls(b, 'gk-pos-s1e1') >= 300];
+    const stale = async n => eq(n, [(JSON.parse(await ls(b, 'ksb-timer')) || {}).mode, +await ls(b, 'gk-pos-s1e1') >= 300], want);
+    await a.evaluate(() => { leaving(); au.dispatchEvent(new Event('pause')); }); await stale('옛 탭을 떠나도 그대로');
+    const c = await ctx.newPage(); await c.goto(HOME); await ready(c); await c.evaluate(() => leaving()); await stale('듣지 않는 새 탭도 그대로'); await c.close(); await a.close(); await stale('옛 탭을 닫아도 그대로');
+    await b.reload(); await ready(b); eq('다시 열면 이번 화 끝 유지', await b.evaluate(() => [__ksbTimer.active, __ksbTimer.mode]), [true, 'end']);
+    const d = await ctx.newPage(); await d.goto(HOME + '#myth'); await ready(d); await b.click('#gkOpen'); await b.click('#gkTmBtn'); await b.click('#gkTmOff'); await sleep(200); await d.evaluate(() => leaving()); eq('끈 타이머가 되살아나지 않음', await ls(b, 'ksb-timer'), null);
+    await b.click('#gkTmBtn'); await b.click('#gkTmBtn'); await b.click('#gkTmEnd'); await b.click('#gkClose'); await sleep(200); await b.click('#gkMiniX'); await b.click('[data-row=s1e3] [data-ep-play]'); await playing(b); eq('닫은 회차의 이번 화 끝은 다음에 붙지 않음', await b.evaluate(() => __ksbTimer.active), false);
+    return b;
+  },
+  async 'M03 마지막에서 재청취가 남음'() {
+    const q = QUEUE.myth, l = q.at(-1).id, p = await open('#myth', { seed: { ...done(ids(q)), 'gk-pos-s1e2': '30' } });
+    await p.evaluate(x => selectEp(P.byId.get(x), true, true), l); await playing(p); await toEnd(p); ok('문구', /듣던 이야기가 남아 있어요/.test(await text(p, '#gkToast')), await text(p, '#gkToast'));
+    eq('카드는 남은 이야기', await p.evaluate(() => document.querySelector('[data-fk=top-open]').dataset.cont), 's1e2'); return p;
+  },
+  async 'M05 bfcache'() {
+    const b2 = await chromium.launch({ ignoreDefaultArgs: ['--disable-back-forward-cache'] }), keep = browser; browser = b2;
+    try {
+      const p = await open('#myth'); await play(p, 's1e1'); await p.evaluate(() => { window.__mark = 1; }); await p.click('#gkOpen'); await p.evaluate(u => { location.href = u; }, BASE + '/tools/podcast-tests/blank.html'); await p.waitForURL(/blank/); await sleep(300);
+      await p.evaluate(() => history.back()); await p.waitForURL(/index/); await sleep(500);
+      if (!await p.evaluate(() => window.__mark)) { console.log('  Not checked — 이 브라우저가 bfcache를 쓰지 않음'); return; }
+      const s = await snd(p); eq('멈춘 채 그 화면으로', [s.id, s.paused, (await st(p)).split(' ')[0]], ['s1e1', true, 'player']); await back(p); eq('그 뒤 Back', await st(p), '- pod myth S1 mini');
+    } finally { browser = keep; await b2.close(); }
+  },
+  async 'M02 색 대비'() {
+    const p = await open('#myth', { seed: { ...done(['s1e2']), 'gk-pos-s1e3': '90', 'ksb-last-ep': 's1e3' } });
+    const low = () => p.evaluate(() => {
+      const rgb = c => (c.match(/[\d.]+/g) || []).map(Number), L = c => { const v = c.slice(0, 3).map(x => (x /= 255) <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+      const out = new Set();
+      for (const e of document.querySelectorAll('body *')) {
+        if (!e.getClientRects().length || e.closest('[inert],:disabled,script') || ![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) || getComputedStyle(e).opacity === '0') continue;
+        let b = e, bg; for (; b; b = b.parentElement) { bg = rgb(getComputedStyle(b).backgroundColor); if (bg[3] !== 0 || b.id === 'gkSheet') break; }
+        const sh = getComputedStyle(document.querySelector('#gkSheet')).getPropertyValue('--tint'); if (b && b.id === 'gkSheet' || !b) bg = b ? rgb(sh.includes('rgb') ? sh : 'rgb(243,239,231)') : [247, 249, 252];
+        const [x, y] = [L(rgb(getComputedStyle(e).color)), L(bg)].sort((a, b) => b - a), r = (x + .05) / (y + .05); if (r < 4.5) out.add((e.id || e.className || e.tagName) + ' ' + r.toFixed(2));
+      } return [...out]; });
+    eq('목록', await low(), []); await p.click('[data-row=s1e4] .ep-open'); await sleep(200); eq('소개', await low(), []); await p.click('#epGo'); await playing(p); await sleep(300); eq('재생 화면', await low(), []); await p.click('#gkScrBtn'); await p.waitForSelector('.say'); eq('대본', await low(), []); return p;
+  },
   async 'M08 표지 요청'() {
     const req = new Set(), p = await open('#myth', { route: p => { p.on('request', r => { if (/classical-mythology\/.*\.(webp|png|jpe?g)/.test(r.url())) req.add(r.url()); }); } }); await sleep(500);
     const s1 = QUEUE.myth.filter(e => mythKey(e)[0] === 1 && e.cover).length; ok('고른 시즌 표지만', req.size <= s1, { req: req.size, s1 });
@@ -296,7 +375,7 @@ const T = {
     await q.context().close(); return p;
   },
   async 'M02 화면 크기'() {
-    for (const [w, h] of [[360, 640], [390, 700], [390, 844], [412, 915], [844, 390]]) {
+    for (const [w, h] of [[320, 568], [360, 640], [390, 700], [390, 844], [412, 915], [844, 390]]) {
       const p = await open('#folktales', { w, h }); const S = w + 'x' + h;
       const small = () => p.evaluate(() => [...document.querySelectorAll('button,a,input')].filter(e => { const r = e.getBoundingClientRect(); return e.getClientRects().length && !e.closest('[inert]') && (r.height < 43.9 || r.width < 43.9); }).map(e => e.id || e.className || e.textContent));
       const wide = () => p.evaluate(() => [document.documentElement, ...document.querySelectorAll('#gkSheet,#gkPlayerMain,.plbody,#epBody,#gkScr')].filter(e => e.scrollWidth > e.clientWidth).map(e => e.id || e.tagName));

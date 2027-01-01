@@ -10,6 +10,8 @@ bash tools/podcast-tests/run-tests.sh
 bash tools/podcast-tests/run-tests.sh M05
 ```
 
+시험이 길면 이름별로 나눠 동시에 돌려도 된다(각 시험은 서로 독립).
+
 `VERBOSE=1`은 통과 항목까지, `PORT=`는 포트를 바꾼다.
 
 ## Android 실기기에서 후보 보기
