@@ -258,6 +258,7 @@
   "title": "프로메테우스와 판도라",
   "desc": "불을 선물한 티탄과 판도라의 항아리에는 무엇이 남았을까요?",
   "emoji": "🔥",
+  "cover": "classical-mythology/covers/s4e2.webp",
   "dur": 645,
   "audio": "classical-mythology/audio/s4e2.opus",
   "script": "classical-mythology/scripts/s4e2.md",
