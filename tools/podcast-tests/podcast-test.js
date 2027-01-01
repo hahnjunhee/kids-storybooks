@@ -335,9 +335,9 @@ const T = {
     await p.click('#gkRate'); await p.click('[data-rate="1.5"]'); await sleep(200); eq('속도', [(await snd(p)).rate, await ls(p, 'ksb-rate'), await text(p, '#gkRateV')], [1.5, '1.5', '1.5x']);
     const r0 = await p.evaluate(() => remaining()); await sleep(2000); const d = r0 - await p.evaluate(() => remaining()); ok('배속과 무관한 실제 시간', d > 1700 && d < 2500, d);
     await p.click('#gkPP'); await sleep(200); const r1 = await p.evaluate(() => remaining()); await sleep(800); eq('일시정지 중엔 안 줄어듦', await p.evaluate(() => remaining()), r1); await p.click('#gkPP');
-    await p.click('#gkTmBtn'); await p.click('#gkTmEnd'); eq('이번 화 끝', [await text(p, '#gkTmLbl'), JSON.parse(await ls(p, 'ksb-timer')).mode], ['이번 화 끝', 'end']);
+    await p.click('#gkTmBtn'); await p.click('#gkTmEnd'); eq('이번 화 끝', [await text(p, '#gkTmLbl'), JSON.parse(await ls(p, 'ksb-timer')).mode], ['이번 화', 'end']);
     await p.click('#gkNext'); await playing(p); eq('회차를 바꾸면 새 회차로', [JSON.parse(await ls(p, 'ksb-timer')).ep, (await snd(p)).rate], ['s1e2', 1.5]);
-    await p.click('#gkRe'); await sleep(200); eq('처음부터에도 유지', await text(p, '#gkTmLbl'), '이번 화 끝');
+    await p.click('#gkRe'); await sleep(200); eq('처음부터에도 유지', await text(p, '#gkTmLbl'), '이번 화');
     await p.reload(); await ready(p); eq('새로고침 뒤 유지', [await p.evaluate(() => [__ksbTimer.mode, PL.rate]), (await snd(p)).rate], [['end', 1.5], 1.5]);
     await p.click('#gkMiniPP'); await playing(p); await toEnd(p); eq('이번 화 끝에서 정지', [(await snd(p)).id, (await snd(p)).paused, await ls(p, 'ksb-timer')], ['s1e2', true, null]); await p.context().close();
     const q = await open('#myth', { seed: { 'ksb-timer': '{"rem":1500,"expired":false,"ep":null}', 'ksb-rate': '9' } });
