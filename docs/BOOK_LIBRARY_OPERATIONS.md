@@ -46,7 +46,7 @@ tools/narration/
 - 음성은 Opus 32kbps(사용자 제작·등록), 파일당 25MB 미만. 마스터는 저장소에 넣지 않는다.
 - 공개 범위: 아이용 각색본의 음성·대본만. 원문 번역은 넣지 않는다. 잠금화면 대표 그림은 저장소에 공개한 직접 제작 앨범 그림(`assets/podcast/album-*.png`)과 공개 회차 커버만 쓴다.
 - 대본 머리말에 아이의 나이·생년월을 쓰지 않는다("만 4~5세용"처럼 범위로 쓴다). 대본의 TTS 표시(`<short pause>`, `<laugh>`, `<sigh>`)는 화면에서만 숨기거나 바꿔 보여 주며 원본 대본은 그대로 둔다.
-- 진도·설정은 이 기기의 브라우저에만 저장된다. 기존 키(`gk-pos-*`, `gk-done-*`, `gk-ver-*`, `last`, `nar-rate`, 세션의 `library-v32`)는 그대로 쓰고, 새 키는 `ksb-` 접두어(`ksb-last-ep`, `ksb-cont`, `ksb-timer`, `ksb-session`, `ksb-read:<책 파일명>`, `ksb-audio-owner`, `ksb-rate`, `ksb-ui-group`, `ksb-ui-season:<작품군>`, `ksb-ui-migrated`)를 쓴다.
+- 진도·설정은 이 기기의 브라우저에만 저장된다. 기존 키(`gk-pos-*`, `gk-done-*`, `gk-ver-*`, `last`, `nar-rate`, 세션의 `library-v32`)는 그대로 쓰고, 새 키는 `ksb-` 접두어(`ksb-last-ep`, `ksb-last-stale`, `ksb-cont`, `ksb-timer`, `ksb-session`, `ksb-read:<책 파일명>`, `ksb-audio-owner`, `ksb-rate`, `ksb-ui-group`, `ksb-ui-season:<작품군>`, `ksb-ui-migrated`)를 쓴다.
 - 팟캐스트 화면을 바꾸면 [tools/podcast-tests](../tools/podcast-tests/README.md)를 실행한다.
 - 배포 후 공개 URL에서 네 탭 이동·음성 재생·대본 표시까지 확인한다. 확인하지 못하면 미검증으로 보고한다.
 

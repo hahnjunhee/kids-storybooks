@@ -282,7 +282,7 @@ function ingest(g,data){
   if(!at||!at.ser)return drop('시리즈·회차 번호 확인 불가',true);
   if(nums.has(at.season+'/'+at.no))return drop('회차 번호 중복',false);
   ids.add(e.id);nums.add(at.season+'/'+at.no);
-  if(e.v&&ls.get('gk-ver-'+e.id)!==String(e.v)){ls.del(posKey(e));ls.del(doneKey(e));ls.set('gk-ver-'+e.id,String(e.v))}
+  if(e.v&&ls.get('gk-ver-'+e.id)!==String(e.v)){if(ls.get('ksb-last-ep')===e.id&&!noRecord(e))ls.set('ksb-last-stale',e.id);ls.del(posKey(e));ls.del(doneKey(e));ls.set('gk-ver-'+e.id,String(e.v))}
   const cover=okStr(e.cover,/^[\w\/.-]+\.(webp|png|jpe?g)$/)&&(e.cover.startsWith(dir)||(dir==='starlight-stories/'&&/^assets\/starlight-stories\/[\w-]+\.webp$/.test(e.cover)))?e.cover:null;
   out.push(Object.assign({},e,{series:at.ser.key,group:g.key,season:at.season,no:at.no,gap:false,notes:Array.isArray(e.notes)?e.notes:[],emoji:String(e.emoji||'🎧'),cover,coverVersion:Number.isInteger(e.coverVersion)&&e.coverVersion>0?e.coverVersion:null}));
  });
@@ -351,7 +351,9 @@ function closeTop(kind,change){
  if(closing)return;
  const h=history.state;
  if(cur&&cur.kind===kind&&cur.ownedPush&&cur.parentId&&isEntry(h)&&h.entryId===cur.entryId&&h.parentId===cur.parentId){
-  const c=closing={sourceId:cur.entryId,targetId:cur.parentId,token:++navSeq};setTimeout(()=>{if(closing===c)closing=null},1200);history.back();return;
+  const c=closing={sourceId:cur.entryId,targetId:cur.parentId,token:++navSeq};history.back();
+  // popstate가 늦으면 다시 되돌리지 않고 화면만 닫는다. 늦게 오면 그 칸을 그대로 복원한다
+  setTimeout(()=>{if(closing!==c)return;closing=null;if(cur&&cur.entryId===c.sourceId){change();put('view',{ownedPush:false});paint();restoreFocus()}},1200);return;
  }
  change();put('view',{ownedPush:false});paint();
 }
@@ -423,6 +425,7 @@ function migrateUi(old){
 }
 function storedGroup(){
  const g=ls.get('ksb-ui-group');if(g==='closed')return null;if(g&&Object.hasOwn(GRP,g))return g;
+ if(g!=null){ls.del('ksb-ui-group');return null} // 읽을 수 없는 값은 지우고 접힌 채로 연다
  return active()?active().group:null;
 }
 /* 이 화면에서 보여 줄 시즌을 정해 둔다: 링크 지정 → 직접 고른 시즌 → 이어듣기 시즌 → 첫 시즌 */
@@ -478,8 +481,8 @@ function lastRead(){
  if(!best){const b=books.find(x=>x.id===ls.get('last'));if(b)best={b,r:readRec(b)}}
  return best;
 }
-/* 기록이 하나도 없는 마지막 회차: 음성이 새 버전으로 바뀌어 진도가 지워졌거나 한 번도 저장되지 않음 */
-const noRecord=e=>ls.get(posKey(e))==null&&!isDone(e);
+/* 들은 기록이 없는 회차(▶ 직후 닫음 등). 새 버전으로 바뀌어 기록이 지워진 마지막 회차는 ksb-last-stale에 남긴다 */
+const noRecord=e=>!(posOf(e)>0)&&!isDone(e);
 const groupDone=g=>g.status==='ok'&&!g.bad&&g.eps.length>0&&g.eps.every(isDone);
 /* 작품군 안에서 이어 들을 회차(없으면 null): 카드와 같은 순서를 쓴다 */
 function groupHistory(g){const a=active(),l=a&&a.group===g.key?a:P.byId.get(ls.get('ksb-last-ep')||''),c=pick(g.eps,l);return c?c.ep:l&&l.group===g.key&&!noRecord(l)?l:null}
@@ -497,7 +500,7 @@ function candidate(){
  const a=active();if(a&&!au.ended)return{ep:a,kind:'active'};
  const id=ls.get('ksb-last-ep')||'',last=P.byId.get(id)||null;let g=last&&GRP[last.group];
  if(id&&!last){const g=GRP[groupOfId(id)];return{kind:g.status==='loading'?'loading':'unknown',group:g}}
- if(last&&noRecord(last))return{kind:'unknown',group:g};
+ if(last&&noRecord(last)){if(ls.get('ksb-last-stale')===id)return{kind:'unknown',group:g};g=null}
  if(!g)g=GROUPS.find(x=>x.eps.some(e=>isPart(e)||isDone(e)));
  if(!g)return null;
  const c=pick(g.eps,last);if(c)return c.kind==='next'&&g.bad?{kind:'unknown',group:g}:c; // 빠진 행이 있으면 다음을 단정하지 않는다
@@ -622,7 +625,7 @@ function toggleGroup(k){
  ls.set('ksb-ui-group',k);renderSeries();save();
  const row=$(`[data-group="${k}"]`),top=row.getBoundingClientRect().top,hh=$('header').offsetHeight;if(top<hh)scrollBy(0,top-hh-8);
 }
-function pickSeason(n,explicit){V.sea[V.group]=n;if(explicit){ls.set(seaKey(V.group),'S'+n);ls.del(seaKey(V.group)+':from')}put(cur.kind);renderSeries();save()}
+function pickSeason(n,explicit){if(closing)return;V.sea[V.group]=n;if(explicit){ls.set(seaKey(V.group),'S'+n);ls.del(seaKey(V.group)+':from')}put(cur.kind);renderSeries();save()}
 
 /* ===== 검색 탭: 동화 제목 + 팟캐스트 시리즈·회차 제목 ===== */
 function renderFind(){
@@ -694,7 +697,7 @@ const UNSURE='옆 이야기를 확인하지 못했어요. 목록에서 골라 �
 /* ↺ 처음부터: 회차·완청 기록·타이머·설정은 두고 위치만 0초로. 5초 안에 되돌릴 수 있다 */
 function killUndo(){if(!PL.undo)return;PL.undo=null;if($('#gkToast').classList.contains('act'))hideToast()}
 function restart(){
- const e=PL.ep;if(!e)return;const prev={ep:e,pos:curTime(),playing:isPlaying()};
+ const e=PL.ep;if(!e||closing)return;const prev={ep:e,pos:curTime(),playing:isPlaying()};
  PL.pend=0;if(PL.ready&&!au.error)au.currentTime=0;ls.set(posKey(e),'0');PL.saveAt=Date.now();
  playNow();ui();PL.undo=prev;
  toast('처음부터로 되감았어요.',{label:'되돌리기',run(){
@@ -791,9 +794,9 @@ $('#gkTmSet').addEventListener('click',()=>{
 $('#gkTmIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#gkTmSet').click()}});
 $('#gkTmEnd').addEventListener('click',()=>{timerEnd();doneTimer('이번 이야기가 끝나면 멈춰요 🌙')});
 $('#gkTmOff').addEventListener('click',()=>{timerOff();doneTimer('취침 타이머를 껐어요')});
-$('#gkRate').addEventListener('click',()=>{$('#gkRtList').innerHTML=RATES.map(r=>`<button type="button" data-rate="${r}" aria-pressed="${r===PL.rate}">${r.toFixed(1)}배</button>`).join('');pop('#gkRt',true);$('#gkRtList [aria-pressed=true]').focus()});
+$('#gkRate').addEventListener('click',()=>{if(closing)return;$('#gkRtList').innerHTML=RATES.map(r=>`<button type="button" data-rate="${r}" aria-pressed="${r===PL.rate}">${r.toFixed(1)}배</button>`).join('');pop('#gkRt',true);$('#gkRtList [aria-pressed=true]').focus()});
 $('#gkRtList').addEventListener('click',e=>{const b=e.target.closest('[data-rate]');if(!b)return;PL.rate=Number(b.dataset.rate);ls.set('ksb-rate',String(PL.rate));applyRate();posState();ui();pop('#gkRt',false,'#gkRate')});
-$('#gkMore').addEventListener('click',()=>{const e=PL.ep;if(!e)return;$('#gkInfoB').innerHTML=`<h3>${esc(e.title)}</h3><p class="meta">${esc(epLabel(e,true))} · ${fmt(e.dur)}${endNote(e)?' · '+endNote(e):''}</p>${e.desc?`<p>${esc(e.desc)}</p>`:''}${notesHTML(e)}<p class="meta">${esc(SER[e.series].credit)}</p>`;pop('#gkInfo',true)});
+$('#gkMore').addEventListener('click',()=>{const e=PL.ep;if(!e||closing)return;$('#gkInfoB').innerHTML=`<h3>${esc(e.title)}</h3><p class="meta">${esc(epLabel(e,true))} · ${fmt(e.dur)}${endNote(e)?' · '+endNote(e):''}</p>${e.desc?`<p>${esc(e.desc)}</p>`:''}${notesHTML(e)}<p class="meta">${esc(SER[e.series].credit)}</p>`;pop('#gkInfo',true)});
 readTimer(ls.get('ksb-timer'));
 window.__ksbTimer=T; /* 시험용 관찰 지점(값을 바꾸는 기능 없음) */
 setInterval(()=>{if(T.active){if(!T.expired)checkExpiry();else timerUI()}},1000);
@@ -916,7 +919,7 @@ addEventListener('keydown',e=>{
  }
 });
 $('#gkB').addEventListener('click',()=>seekBy(-15));$('#gkF').addEventListener('click',()=>seekBy(15));
-$('#gkSeek').addEventListener('input',e=>seekTo(Number(e.target.value)));
+$('#gkSeek').addEventListener('input',e=>closing?ui():seekTo(Number(e.target.value)));
 $('#gkPrev').addEventListener('click',()=>step(-1));$('#gkNext').addEventListener('click',()=>step(1));
 $('#gkRe').addEventListener('click',restart);
 $('#gkCont').addEventListener('click',()=>{PL.cont=PL.cont==='one'?'series':'one';ls.set('ksb-cont',PL.cont);ui();toast(PL.cont==='one'?'한 편만 듣고 멈춰요':'같은 작품의 다음 이야기를 이어서 들려줄게요')});

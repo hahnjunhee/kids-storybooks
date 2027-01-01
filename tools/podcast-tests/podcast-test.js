@@ -106,6 +106,31 @@ const T = {
       await p.context().close();
     }
   },
+  async 'M01 등록 규칙과 늦은 응답'() {
+    const like = (l, x) => ({ ...l[0], v: undefined, series: undefined, ...x });
+    const p = await open('#podcast', { seed: { 'ksb-ui-group': 'mythx' }, route: async p => {
+      await p.route('**/classical-mythology/episodes.json', r => r.fulfill({ json: [...MYTH, like(MYTH, { id: 's7e1' })] }));
+      await p.route('**/world-folktales/episodes.json', r => r.fulfill({ json: [...WORLD, like(WORLD, { id: 'wf-x3', num: '21화', series: 'folktales-3' })] }));
+      await p.route('**/starlight-stories/episodes.json', r => r.fulfill({ json: [...STAR, like(STAR, { id: 'st-x3', num: '19화', series: 'starlight-3' }), like(STAR, { id: 'st-new-one', num: '20화' })] }));
+    } });
+    eq('신화 새 시즌은 자동 등록', await p.evaluate(() => [P.byId.get('s7e1').season, GRP.myth.bad]), [7, 0]);
+    eq('등록 안 된 시즌·시리즈 미표기 신규는 제외', await p.evaluate(() => [GRP.world.bad, GRP.starlight.bad, ['wf-x3', 'st-x3', 'st-new-one'].filter(i => P.byId.has(i))]), [1, 2, []]);
+    eq('명시한 시즌 1', await p.evaluate(e => ingest(GRP.world, [e]).out.map(x => x.season), { ...WORLD[0], id: 'wf-explicit', series: 'folktales-1' }), [1]);
+    await p.click('#navHome'); await p.click('#navPod'); await sleep(200); eq('손상된 작품군 값은 지우고 접힘', [await st(p), await ls(p, 'ksb-ui-group')], ['- pod - - -', null]);
+    await p.evaluate(async list => { // 먼저 보낸 요청이 나중에 도착
+      const f = window.fetch, go = []; window.fetch = () => new Promise(r => go.push(d => r(new Response(JSON.stringify(d))))); const a = loadGroup(GRP.korean), b = loadGroup(GRP.korean); go[1](list); await b; go[0](list.slice(0, 1)); await a; window.fetch = f;
+    }, KR); eq('늦은 이전 응답은 버림', await p.evaluate(() => GRP.korean.eps.length), KR.length);
+    return p;
+  },
+  async 'M05 늦은 닫기·닫는 중 조작'() {
+    const p = await open('#myth'); await play(p, 's1e1'); await p.click('#gkOpen'); await sleep(150);
+    eq('닫는 중에는 다른 조작을 받지 않음', await p.evaluate(() => { const t = au.currentTime; document.querySelector('#gkClose').click(); document.querySelector('#gkRe').click(); document.querySelector('#gkRate').click(); document.querySelector('#gkMore').click(); return [au.currentTime >= t, document.querySelectorAll('dialog[open]').length, !!PL.undo]; }), [true, 0, false]);
+    await sleep(300); eq('닫힘', await st(p), '- pod myth S1 mini');
+    await p.click('#gkOpen'); await sleep(150); const n = await p.evaluate(() => { window.__back = history.back.bind(history); window.__n = 0; history.back = () => { window.__n++; }; return history.length; });
+    await p.click('#gkClose'); await p.click('#gkClose'); await sleep(1400); eq('이동이 늦으면 화면만 닫고 다시 되돌리지 않음', [await st(p), await p.evaluate(() => [window.__n, history.length])], ['- pod myth S1 mini', [1, n]]);
+    await p.evaluate(() => window.__back()); await sleep(300); eq('늦게 이동해도 한 단계', [await st(p), await p.evaluate(() => location.hash)], ['- pod myth S1 mini', '#myth']);
+    eq('콘솔 오류', p.errs, []); return p;
+  },
   async 'M02 시즌 선택과 기억'() {
     const p = await open('#myth');
     eq('첫 시즌', await st(p), '- pod myth S1 -');
@@ -154,6 +179,10 @@ const T = {
       ['완청 회차 재청취', { 'ksb-last-ep': 's1e2', 'gk-pos-s1e2': '100', ...done(all) }, ['part', 's1e2']],
       ['마지막 기록 없음: 표시 순서 첫 작품군', { 'gk-pos-kf-none': '5', 'gk-pos-wf-the-drum': '60', 'gk-pos-s3e2': '60' }, ['part', 's3e2']],
       ['새 버전으로 진도가 지워짐', { 'ksb-last-ep': 's1e2', 'gk-pos-s1e2': '60', 'gk-done-s1e2': '1', 'gk-ver-s1e2': '0', 'gk-pos-s1e3': '60' }, ['unknown', null]],
+      ['새 버전 기록은 다른 작품군으로 옮기지 않음', { 'ksb-last-ep': 's1e1', 'gk-pos-s1e1': '60', 'gk-ver-s1e1': '0', ['gk-pos-' + KR[0].id]: '60' }, ['unknown', null]],
+      ['듣지 않은 마지막 회차는 기준이 아님', { 'ksb-last-ep': 's1e1', ['gk-pos-' + KR[0].id]: '60' }, ['part', KR[0].id]],
+      ['듣지 않은 마지막 회차뿐이면 숨김', { 'ksb-last-ep': 's1e1', 'gk-pos-s1e1': '0' }, null],
+      ['두 작품군 부분청취: 마지막 회차 쪽', { 'ksb-last-ep': KR[0].id, ['gk-pos-' + KR[0].id]: '60', 'gk-pos-s1e1': '60' }, ['part', KR[0].id]],
       ['없는 회차', { 'ksb-last-ep': 's99e1' }, ['unknown', null]],
     ];
     for (const [name, seed, want] of cases) {
@@ -172,7 +201,9 @@ const T = {
     eq('상단 카드와 같은 안내 생략', await text(p, '.else') === null || !/S2 · 1화/.test(await text(p, '.else')), true);
     await play(p, 's1e1'); await p.click('#gkMiniX'); await sleep(200);
     eq('미니 ✕ 뒤 세션 없음', await p.evaluate(() => [!!active(), sessionStorage.getItem('ksb-session')]), [false, null]);
-    return p;
+    await p.context().close();
+    const q = await open('', { seed: { 'ksb-last-ep': 's1e2', 'gk-pos-s1e2': '60', ['gk-pos-' + KR[0].id]: '60' }, route: p => p.route('**/classical-mythology/episodes.json', r => r.fulfill({ status: 500 })) });
+    eq('목록 오류면 미확인', (await cand(q)).slice(0, 1), ['unknown']); ok('홈에서 다시 불러오기', await q.$('#contListen [data-retry=myth]')); return q;
   },
   async 'M04 소개는 재생에 영향 없음'() {
     const p = await open('#myth'); await play(p, 's1e1');
@@ -274,7 +305,8 @@ const T = {
     await back(p); eq('그 뒤 Back은 앞 칸(멈춘 재생 화면)', [await st(p), (await snd(p)).paused], ['player pod - - -', true]); await back(p); eq('한 번 더', await st(p), '- pod - - mini'); await p.evaluate(() => history.forward()); await sleep(250); ok('그 뒤 Forward에도 자동 재생 없음', (await snd(p)).paused);
     while ((await st(p)).split(' ')[0] !== '-') await back(p);
     await p.click('#gkMiniX'); eq('✕ 뒤 미디어 세션 정리', await p.evaluate(() => navigator.mediaSession.metadata), null); await p.reload(); await ready(p); eq('✕ 뒤에는 복원 안 함', await st(p), '- pod - - -');
-    eq('콘솔 오류', p.errs, []); return p;
+    eq('콘솔 오류', p.errs, []); await p.context().close();
+    const q = await open('#search'); await back(q); ok('#search 직접 진입 뒤 Back은 이탈', /blank\.html/.test(q.url()), q.url()); return q;
   },
   async 'M05 검색·홈 카드·작은 창'() {
     const p = await open('#search', { seed: { 'ksb-last-ep': 's1e1', 'gk-pos-s1e1': '100' } });
@@ -368,8 +400,9 @@ const T = {
     eq('목록', await low(), []); await p.click('[data-row=s1e4] .ep-open'); await sleep(200); eq('소개', await low(), []); await p.click('#epGo'); await playing(p); await sleep(300); eq('재생 화면', await low(), []); await p.click('#gkScrBtn'); await p.waitForSelector('.say'); eq('대본', await low(), []); return p;
   },
   async 'M08 표지 요청'() {
-    const req = new Set(), p = await open('#myth', { route: p => { p.on('request', r => { if (/classical-mythology\/.*\.(webp|png|jpe?g)/.test(r.url())) req.add(r.url()); }); } }); await sleep(500);
-    const s1 = QUEUE.myth.filter(e => mythKey(e)[0] === 1 && e.cover).length; ok('고른 시즌 표지만', req.size <= s1, { req: req.size, s1 });
+    const req = new Set(), size = []; const p = await open('#myth', { route: p => { p.on('request', r => { if (/classical-mythology\/.*\.(webp|png|jpe?g)/.test(r.url())) req.add(r.url()); }); p.on('requestfinished', r => { if (/classical-mythology\/.*\.(webp|png|jpe?g)/.test(r.url())) size.push(r.sizes().then(x => x.responseBodySize)); }); } }); await sleep(500);
+    console.log('  측정 390×844 신화 첫 화면 — 표지 ' + req.size + '건, ' + (await Promise.all(size)).reduce((a, b) => a + b, 0) + 'B, 문서 높이 ' + await p.evaluate(() => document.documentElement.scrollHeight) + 'px');
+    const s1 = QUEUE.myth.filter(e => mythKey(e)[0] === 1 && e.cover).length; ok('고른 시즌 표지만', req.size > 0 && req.size <= s1, { req: req.size, s1 });
     const q = await open('#myth', { route: p => p.route('**/classical-mythology/**/*.{webp,png,jpg}', r => r.abort()) }); await sleep(300);
     eq('표지 오류는 이모지로', await q.$$eval('[data-row] img', l => l.filter(i => i.getBoundingClientRect().top < innerHeight && !i.naturalWidth && i.complete).length), 0);
     await q.context().close(); return p;
