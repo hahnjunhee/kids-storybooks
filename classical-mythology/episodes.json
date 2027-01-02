@@ -402,6 +402,7 @@
   "title": "괴물 소동 2탄",
   "desc": "티폰부터 영리한 여우까지, 어떤 사연이 있을까요?",
   "emoji": "🐉",
+  "cover": "classical-mythology/covers/s5e3.webp",
   "dur": 659,
   "audio": "classical-mythology/audio/s5e3.opus",
   "script": "classical-mythology/scripts/s5e3.md",
