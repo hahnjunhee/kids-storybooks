@@ -338,6 +338,7 @@
   "title": "예언자들",
   "desc": "앞날을 알 수 있다면 어떤 기분일까요?",
   "emoji": "🔮",
+  "cover": "classical-mythology/covers/s4e7.webp",
   "dur": 634,
   "audio": "classical-mythology/audio/s4e7.opus",
   "script": "classical-mythology/scripts/s4e7.md",
